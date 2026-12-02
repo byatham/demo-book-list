@@ -1,19 +1,22 @@
 
 services:
 
-  # PostgreSQL Database
-  postgres:
-    image: postgres:16
-    container_name: postgres-db
+  # MySQL Database
+  mysql:
+    image: mysql:8.4
+    container_name: mysql-db
     restart: unless-stopped
     environment:
-      POSTGRES_DB: banking_db
-      POSTGRES_USER: banking_user
-      POSTGRES_PASSWORD: PostgresLocal@123
+      MYSQL_ROOT_PASSWORD: root123
+      MYSQL_DATABASE: student_db
+      MYSQL_USER: appuser
+      MYSQL_PASSWORD: app123
+      TZ: Asia/Kolkata
     ports:
-      - "5432:5432"
+      - "3306:3306"
     volumes:
-      - postgres_data:/var/lib/postgresql/data
+      - mysql_data:/var/lib/mysql
+    command: --default-time-zone=+05:30
     networks:
       - monitoring-network
 
@@ -64,41 +67,58 @@ services:
     networks:
       - monitoring-network
 
-   # Splunk Enterprise
+  # Splunk Enterprise
   splunk:
     image: splunk/splunk:latest
     container_name: splunk
     restart: unless-stopped
-
     environment:
       SPLUNK_GENERAL_TERMS: --accept-sgt-current-at-splunk-com
       SPLUNK_START_ARGS: --accept-license
       SPLUNK_PASSWORD: SplunkLocal@123
       SPLUNK_LICENSE_URI: Free
-
     ports:
       - "8000:8000"
       - "8089:8089"
       - "8088:8088"
       - "9997:9997"
-
     volumes:
       - splunk_etc:/opt/splunk/etc
       - splunk_var:/opt/splunk/var
-      - ../logs:/app-logs:ro
+      - ../logs:/app-logs
       - ../splunk/book_api:/opt/splunk/etc/apps/book_api
-
     networks:
       - monitoring-network
 
+  # JMeter Load Testing
+  jmeter:
+    image: justb4/jmeter:latest
+    container_name: jmeter-load-test
+    volumes:
+      - ./jmeter:/tests
+    command:
+      - -n
+      - -t
+      - /tests/BookAPI-Test.jmx
+      - -l
+      - /tests/results/results.jtl
+      - -e
+      - -o
+      - /tests/results/html-report
+    restart: "no"
+    networks:
+      - monitoring-network
+
+# Persistent Volumes
 volumes:
-  postgres_data:
+  mysql_data:
   redis_data:
   prometheus_data:
   grafana_data:
   splunk_etc:
   splunk_var:
 
+# Docker Network
 networks:
   monitoring-network:
     driver: bridge
