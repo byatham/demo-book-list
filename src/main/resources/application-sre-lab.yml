@@ -59,6 +59,9 @@ management:
   metrics:
     tags:
       application: ${spring.application.name}
+    distribution:
+       percentiles-histogram:
+        external.api.latency: true  
 resilience4j:
   circuitbreaker:
     instances:
