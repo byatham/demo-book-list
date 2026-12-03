@@ -4,9 +4,9 @@ spring:
     name: book-api
 
   datasource:
-    url: jdbc:mysql://my-mysql-db.cpsc40oygxnu.ap-south-1.rds.amazonaws.com:3306/student_db?serverTimezone=Asia/Kolkata
-    username: admin
-    password: Admin575801
+    url: jdbc:mysql://localhost:3306/student_db?serverTimezone=Asia/Kolkata
+    username: appuser
+    password: app123
     driver-class-name: com.mysql.cj.jdbc.Driver
 
     hikari:

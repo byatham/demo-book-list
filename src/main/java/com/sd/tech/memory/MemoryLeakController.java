@@ -3,6 +3,8 @@ package com.sd.tech.memory;
 import java.util.ArrayList;
 import java.util.Arrays;
 import java.util.List;
+import java.util.Map;
+import java.util.UUID;
 
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.RequestMapping;
@@ -19,17 +21,20 @@ public class MemoryLeakController {
             new ArrayList<>();
 
     @GetMapping("/leak")
-    public List<String> getUsers() {
+    public Map<String, Object> getUsers() {
 
-        usersCache.addAll(
-            Arrays.asList("Balu", "Yatham", "Hyderabad")
+        for (int i = 0; i < 100; i++) {
+            usersCache.add(UUID.randomUUID().toString());
+        }
+
+        log.info("Total cached entries: {}", usersCache.size());
+
+        return Map.of(
+                "message", "Users added",
+                "totalEntries", usersCache.size()
         );
-
-        log.info("Users added. Total cached entries: {}",
-                usersCache.size());
-
-        return usersCache;
     }
+
 
     @GetMapping("/leakCount")
     public int getCacheCount() {

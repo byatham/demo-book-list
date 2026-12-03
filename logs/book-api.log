@@ -2299,3 +2299,35 @@ Caused by: java.net.SocketTimeoutException: Connect timed out
 	at com.mysql.cj.protocol.StandardSocketFactory.connect(StandardSocketFactory.java:153)
 	at com.mysql.cj.protocol.a.NativeSocketConnection.connect(NativeSocketConnection.java:62)
 	... 62 common frames omitted
+2026-12-03 20:41:48.844 [restartedMain] INFO  [] c.sd.tech.DemoBooksListApplication - Starting DemoBooksListApplication using Java 17.0.7 with PID 21920 (D:\SD-Works\demo-book-list\target\classes started by Lenovo in D:\SD-Works\demo-book-list)
+2026-12-03 20:41:48.847 [restartedMain] DEBUG [] c.sd.tech.DemoBooksListApplication - Running with Spring Boot v3.2.2, Spring v6.1.3
+2026-12-03 20:41:48.848 [restartedMain] INFO  [] c.sd.tech.DemoBooksListApplication - The following 1 profile is active: "sre-lab"
+2026-12-03 20:41:48.910 [restartedMain] INFO  [] o.s.b.d.e.DevToolsPropertyDefaultsPostProcessor - Devtools property defaults active! Set 'spring.devtools.add-properties' to 'false' to disable
+2026-12-03 20:41:48.910 [restartedMain] INFO  [] o.s.b.d.e.DevToolsPropertyDefaultsPostProcessor - For additional web related logging consider setting the 'logging.level.web' property to 'DEBUG'
+2026-12-03 20:41:50.393 [restartedMain] INFO  [] o.s.d.r.c.RepositoryConfigurationDelegate - Bootstrapping Spring Data JPA repositories in DEFAULT mode.
+2026-12-03 20:41:50.468 [restartedMain] INFO  [] o.s.d.r.c.RepositoryConfigurationDelegate - Finished Spring Data repository scanning in 65 ms. Found 1 JPA repository interface.
+2026-12-03 20:41:51.735 [restartedMain] INFO  [] o.s.b.w.e.tomcat.TomcatWebServer - Tomcat initialized with port 8082 (http)
+2026-12-03 20:41:51.748 [restartedMain] INFO  [] o.a.catalina.core.StandardService - Starting service [Tomcat]
+2026-12-03 20:41:51.749 [restartedMain] INFO  [] o.a.catalina.core.StandardEngine - Starting Servlet engine: [Apache Tomcat/10.1.18]
+2026-12-03 20:41:51.845 [restartedMain] INFO  [] o.a.c.c.C.[Tomcat].[localhost].[/] - Initializing Spring embedded WebApplicationContext
+2026-12-03 20:41:51.845 [restartedMain] INFO  [] o.s.b.w.s.c.ServletWebServerApplicationContext - Root WebApplicationContext: initialization completed in 2934 ms
+2026-12-03 20:41:52.229 [restartedMain] DEBUG [] c.s.t.controller.CorrelationIdFilter - Filter 'correlationIdFilter' configured for use
+2026-12-03 20:41:52.230 [restartedMain] DEBUG [] c.s.t.f.RequestCorrelationFilter - Filter 'requestCorrelationFilter' configured for use
+2026-12-03 20:41:52.471 [restartedMain] INFO  [] o.h.jpa.internal.util.LogHelper - HHH000204: Processing PersistenceUnitInfo [name: default]
+2026-12-03 20:41:52.547 [restartedMain] INFO  [] org.hibernate.Version - HHH000412: Hibernate ORM core version 6.4.1.Final
+2026-12-03 20:41:52.593 [restartedMain] INFO  [] o.h.c.i.RegionFactoryInitiator - HHH000026: Second-level cache disabled
+2026-12-03 20:41:52.913 [restartedMain] INFO  [] o.s.o.j.p.SpringPersistenceUnitInfo - No LoadTimeWeaver setup: ignoring JPA class transformer
+2026-12-03 20:41:52.958 [restartedMain] INFO  [] com.zaxxer.hikari.HikariDataSource - StudentHikariPool - Starting...
+2026-12-03 20:41:53.455 [restartedMain] INFO  [] com.zaxxer.hikari.pool.HikariPool - StudentHikariPool - Added connection com.mysql.cj.jdbc.ConnectionImpl@2341295a
+2026-12-03 20:41:53.458 [restartedMain] INFO  [] com.zaxxer.hikari.HikariDataSource - StudentHikariPool - Start completed.
+2026-12-03 20:41:53.526 [restartedMain] WARN  [] org.hibernate.orm.deprecation - HHH90000025: MySQLDialect does not need to be specified explicitly using 'hibernate.dialect' (remove the property setting and it will be selected by default)
+2026-12-03 20:41:54.465 [restartedMain] INFO  [] o.h.e.t.j.p.i.JtaPlatformInitiator - HHH000489: No JTA platform available (set 'hibernate.transaction.jta.platform' to enable JTA platform integration)
+2026-12-03 20:41:54.551 [restartedMain] INFO  [] o.s.o.j.LocalContainerEntityManagerFactoryBean - Initialized JPA EntityManagerFactory for persistence unit 'default'
+2026-12-03 20:41:55.768 [restartedMain] WARN  [] o.s.b.a.o.j.JpaBaseConfiguration$JpaWebConfiguration - spring.jpa.open-in-view is enabled by default. Therefore, database queries may be performed during view rendering. Explicitly configure spring.jpa.open-in-view to disable this warning
+2026-12-03 20:41:57.354 [restartedMain] INFO  [] o.s.b.d.a.OptionalLiveReloadServer - LiveReload server is running on port 35729
+2026-12-03 20:41:57.370 [restartedMain] INFO  [] o.s.b.a.e.web.EndpointLinksResolver - Exposing 8 endpoint(s) beneath base path '/actuator'
+2026-12-03 20:41:57.496 [restartedMain] INFO  [] o.s.b.w.e.tomcat.TomcatWebServer - Tomcat started on port 8082 (http) with context path ''
+2026-12-03 20:41:57.512 [restartedMain] INFO  [] c.sd.tech.DemoBooksListApplication - Started DemoBooksListApplication in 9.263 seconds (process running for 10.456)
+2026-12-03 20:41:57.775 [RMI TCP Connection(3)-127.0.0.1] INFO  [] o.a.c.c.C.[Tomcat].[localhost].[/] - Initializing Spring DispatcherServlet 'dispatcherServlet'
+2026-12-03 20:41:57.775 [RMI TCP Connection(3)-127.0.0.1] INFO  [] o.s.web.servlet.DispatcherServlet - Initializing Servlet 'dispatcherServlet'
+2026-12-03 20:41:57.776 [RMI TCP Connection(3)-127.0.0.1] INFO  [] o.s.web.servlet.DispatcherServlet - Completed initialization in 1 ms

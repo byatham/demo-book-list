@@ -1,0 +1,18 @@
+windows memory troubleshoot:
+	
+	java -Xms256m -Xmx512m -jar demo-book-list.jar
+	
+	jcmd -l
+	
+	where.exe jcmd
+	
+	3. Monitor JVM heap utilization
+	
+	jstat -gcutil 12345 1000
+	
+	jcmd 25696 GC.heap_info
+	
+	jcmd 25696 VM.metaspace
+	
+	
+	
