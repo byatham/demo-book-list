@@ -1,4 +1,3 @@
-
 services:
 
   # MySQL Database
@@ -16,7 +15,7 @@ services:
       - "3306:3306"
     volumes:
       - mysql_data:/var/lib/mysql
-    command: --default-time-zone=+05:30
+    command: ["--default-time-zone=+05:30"]
     networks:
       - monitoring-network
 
@@ -25,7 +24,7 @@ services:
     image: redis:7
     container_name: redis-cache
     restart: unless-stopped
-    command: redis-server --requirepass RedisLocal@123 --appendonly yes
+    command: ["redis-server", "--requirepass", "RedisLocal@123", "--appendonly", "yes"]
     ports:
       - "6379:6379"
     volumes:
@@ -90,21 +89,14 @@ services:
     networks:
       - monitoring-network
 
-  # JMeter Load Testing
-  jmeter:
-    image: justb4/jmeter:latest
-    container_name: jmeter-load-test
+  # Grafana k6 Load Testing
+  # Run on demand with: docker compose --profile testing run --rm k6 run /scripts/loadtest.js
+  k6:
+    image: grafana/k6:latest
+    container_name: k6-load-test
+    working_dir: /scripts
     volumes:
-      - ./jmeter:/tests
-    command:
-      - -n
-      - -t
-      - /tests/BookAPI-Test.jmx
-      - -l
-      - /tests/results/results.jtl
-      - -e
-      - -o
-      - /tests/results/html-report
+      - ./grafana-k6:/scripts:ro
     restart: "no"
     networks:
       - monitoring-network

@@ -1,0 +1,12 @@
+grafana k6 is used to test load capacity of our web application.
+
+docker run --rm -v "${PWD}:/scripts" `grafana/k6 run /loadtest.js
+  
+  
+  
+  
+  
+  execution path: 
+  D:\SD-Works\demo-book-list\monitoring-tools\grafana-k6 cd 
+  
+  cmd: docker run --rm -v "%cd%:/scripts" grafana/k6 run /scripts/loadtest.js

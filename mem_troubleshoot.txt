@@ -15,4 +15,6 @@ windows memory troubleshoot:
 	jcmd 25696 VM.metaspace
 	
 	
+	collect thread dump: 
 	
+	jcmd 3648 GC.heap_dump manual-heapdump.hprof

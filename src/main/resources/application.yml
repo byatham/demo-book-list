@@ -5,6 +5,3 @@ server:
 spring:
   profiles:
     active: sre-lab
-
-  application:
-    name: student-management

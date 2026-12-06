@@ -1,0 +1,428 @@
+{
+  "apiVersion": 1,
+  "groups": [
+    {
+      "orgId": 1,
+      "name": "spring-boot-sre-alerts",
+      "folder": "SRE Alerts",
+      "interval": "1m",
+      "rules": [
+        {
+          "uid": "slo-availability-low",
+          "title": "SLO Violation - Availability below 99.9%",
+          "condition": "B",
+          "data": [
+            {
+              "refId": "A",
+              "relativeTimeRange": {
+                "from": 2592000,
+                "to": 0
+              },
+              "datasourceUid": "ag5e57am01pmoa",
+              "model": {
+                "datasource": {
+                  "type": "prometheus",
+                  "uid": "ag5e57am01pmoa"
+                },
+                "editorMode": "code",
+                "expr": "100 * (sum(increase(http_server_requests_seconds_count{application=\"demo-book-list\",status=~\"2..|3..\"}[30d])) / sum(increase(http_server_requests_seconds_count{application=\"demo-book-list\"}[30d])))",
+                "instant": true,
+                "intervalMs": 1000,
+                "maxDataPoints": 43200,
+                "refId": "A"
+              }
+            },
+            {
+              "refId": "B",
+              "relativeTimeRange": {
+                "from": 0,
+                "to": 0
+              },
+              "datasourceUid": "__expr__",
+              "model": {
+                "conditions": [
+                  {
+                    "evaluator": {
+                      "params": [
+                        99.9
+                      ],
+                      "type": "lt"
+                    },
+                    "operator": {
+                      "type": "and"
+                    },
+                    "query": {
+                      "params": [
+                        "A"
+                      ]
+                    },
+                    "reducer": {
+                      "params": [],
+                      "type": "last"
+                    },
+                    "type": "query"
+                  }
+                ],
+                "datasource": {
+                  "type": "__expr__",
+                  "uid": "__expr__"
+                },
+                "expression": "A",
+                "hide": false,
+                "intervalMs": 1000,
+                "maxDataPoints": 43200,
+                "refId": "B",
+                "type": "classic_conditions"
+              }
+            }
+          ],
+          "noDataState": "NoData",
+          "execErrState": "Error",
+          "for": "5m",
+          "annotations": {
+            "summary": "Availability SLI is below the 99.9% SLO",
+            "description": "30-day rolling availability is below 99.9%. Investigate failed requests and recent deployments."
+          },
+          "labels": {
+            "severity": "warning",
+            "team": "sre",
+            "application": "demo-book-list"
+          },
+          "isPaused": false
+        },
+        {
+          "uid": "slo-error-budget-low",
+          "title": "Critical Error Budget - Remaining below 25%",
+          "condition": "B",
+          "data": [
+            {
+              "refId": "A",
+              "relativeTimeRange": {
+                "from": 2592000,
+                "to": 0
+              },
+              "datasourceUid": "ag5e57am01pmoa",
+              "model": {
+                "datasource": {
+                  "type": "prometheus",
+                  "uid": "ag5e57am01pmoa"
+                },
+                "editorMode": "code",
+                "expr": "clamp(100 * (1 - ((1 - (sum(increase(http_server_requests_seconds_count{application=\"demo-book-list\",status=~\"2..|3..\"}[30d])) / sum(increase(http_server_requests_seconds_count{application=\"demo-book-list\"}[30d])))) / 0.001)), 0, 100)",
+                "instant": true,
+                "intervalMs": 1000,
+                "maxDataPoints": 43200,
+                "refId": "A"
+              }
+            },
+            {
+              "refId": "B",
+              "relativeTimeRange": {
+                "from": 0,
+                "to": 0
+              },
+              "datasourceUid": "__expr__",
+              "model": {
+                "conditions": [
+                  {
+                    "evaluator": {
+                      "params": [
+                        25
+                      ],
+                      "type": "lt"
+                    },
+                    "operator": {
+                      "type": "and"
+                    },
+                    "query": {
+                      "params": [
+                        "A"
+                      ]
+                    },
+                    "reducer": {
+                      "params": [],
+                      "type": "last"
+                    },
+                    "type": "query"
+                  }
+                ],
+                "datasource": {
+                  "type": "__expr__",
+                  "uid": "__expr__"
+                },
+                "expression": "A",
+                "hide": false,
+                "intervalMs": 1000,
+                "maxDataPoints": 43200,
+                "refId": "B",
+                "type": "classic_conditions"
+              }
+            }
+          ],
+          "noDataState": "NoData",
+          "execErrState": "Error",
+          "for": "5m",
+          "annotations": {
+            "summary": "Less than 25% of the 30-day error budget remains",
+            "description": "The remaining availability error budget is below 25%. Review incidents and consider limiting risky releases."
+          },
+          "labels": {
+            "severity": "critical",
+            "team": "sre",
+            "application": "demo-book-list"
+          },
+          "isPaused": false
+        },
+        {
+          "uid": "slo-burn-rate-high",
+          "title": "High Error Budget Burn Rate - above 10x",
+          "condition": "B",
+          "data": [
+            {
+              "refId": "A",
+              "relativeTimeRange": {
+                "from": 300,
+                "to": 0
+              },
+              "datasourceUid": "ag5e57am01pmoa",
+              "model": {
+                "datasource": {
+                  "type": "prometheus",
+                  "uid": "ag5e57am01pmoa"
+                },
+                "editorMode": "code",
+                "expr": "(1 - (sum(rate(http_server_requests_seconds_count{application=\"demo-book-list\",status=~\"2..|3..\"}[5m])) / sum(rate(http_server_requests_seconds_count{application=\"demo-book-list\"}[5m])))) / 0.001",
+                "instant": true,
+                "intervalMs": 1000,
+                "maxDataPoints": 43200,
+                "refId": "A"
+              }
+            },
+            {
+              "refId": "B",
+              "relativeTimeRange": {
+                "from": 0,
+                "to": 0
+              },
+              "datasourceUid": "__expr__",
+              "model": {
+                "conditions": [
+                  {
+                    "evaluator": {
+                      "params": [
+                        10
+                      ],
+                      "type": "gt"
+                    },
+                    "operator": {
+                      "type": "and"
+                    },
+                    "query": {
+                      "params": [
+                        "A"
+                      ]
+                    },
+                    "reducer": {
+                      "params": [],
+                      "type": "last"
+                    },
+                    "type": "query"
+                  }
+                ],
+                "datasource": {
+                  "type": "__expr__",
+                  "uid": "__expr__"
+                },
+                "expression": "A",
+                "hide": false,
+                "intervalMs": 1000,
+                "maxDataPoints": 43200,
+                "refId": "B",
+                "type": "classic_conditions"
+              }
+            }
+          ],
+          "noDataState": "NoData",
+          "execErrState": "Error",
+          "for": "2m",
+          "annotations": {
+            "summary": "Error budget is burning faster than 10x",
+            "description": "The 5-minute error-budget burn rate exceeds 10x. Investigate elevated failed requests immediately."
+          },
+          "labels": {
+            "severity": "critical",
+            "team": "sre",
+            "application": "demo-book-list"
+          },
+          "isPaused": false
+        },
+        {
+          "uid": "api-p95-latency-high",
+          "title": "High API Latency - p95 above 500ms",
+          "condition": "B",
+          "data": [
+            {
+              "refId": "A",
+              "relativeTimeRange": {
+                "from": 300,
+                "to": 0
+              },
+              "datasourceUid": "ag5e57am01pmoa",
+              "model": {
+                "datasource": {
+                  "type": "prometheus",
+                  "uid": "ag5e57am01pmoa"
+                },
+                "editorMode": "code",
+                "expr": "histogram_quantile(0.95, sum by (le) (rate(http_server_requests_seconds_bucket{application=\"demo-book-list\"}[5m])))",
+                "instant": true,
+                "intervalMs": 1000,
+                "maxDataPoints": 43200,
+                "refId": "A"
+              }
+            },
+            {
+              "refId": "B",
+              "relativeTimeRange": {
+                "from": 0,
+                "to": 0
+              },
+              "datasourceUid": "__expr__",
+              "model": {
+                "conditions": [
+                  {
+                    "evaluator": {
+                      "params": [
+                        0.5
+                      ],
+                      "type": "gt"
+                    },
+                    "operator": {
+                      "type": "and"
+                    },
+                    "query": {
+                      "params": [
+                        "A"
+                      ]
+                    },
+                    "reducer": {
+                      "params": [],
+                      "type": "last"
+                    },
+                    "type": "query"
+                  }
+                ],
+                "datasource": {
+                  "type": "__expr__",
+                  "uid": "__expr__"
+                },
+                "expression": "A",
+                "hide": false,
+                "intervalMs": 1000,
+                "maxDataPoints": 43200,
+                "refId": "B",
+                "type": "classic_conditions"
+              }
+            }
+          ],
+          "noDataState": "NoData",
+          "execErrState": "Error",
+          "for": "5m",
+          "annotations": {
+            "summary": "API p95 latency is above 500 ms",
+            "description": "The 5-minute p95 HTTP server latency exceeds 500 ms. Check JVM, database, downstream dependencies and saturation."
+          },
+          "labels": {
+            "severity": "warning",
+            "team": "sre",
+            "application": "demo-book-list"
+          },
+          "isPaused": false
+        },
+        {
+          "uid": "http-5xx-rate-high",
+          "title": "High HTTP 5xx Error Rate - above 5%",
+          "condition": "B",
+          "data": [
+            {
+              "refId": "A",
+              "relativeTimeRange": {
+                "from": 300,
+                "to": 0
+              },
+              "datasourceUid": "ag5e57am01pmoa",
+              "model": {
+                "datasource": {
+                  "type": "prometheus",
+                  "uid": "ag5e57am01pmoa"
+                },
+                "editorMode": "code",
+                "expr": "100 * (sum(rate(http_server_requests_seconds_count{application=\"demo-book-list\",status=~\"5..\"}[5m])) / sum(rate(http_server_requests_seconds_count{application=\"demo-book-list\"}[5m])))",
+                "instant": true,
+                "intervalMs": 1000,
+                "maxDataPoints": 43200,
+                "refId": "A"
+              }
+            },
+            {
+              "refId": "B",
+              "relativeTimeRange": {
+                "from": 0,
+                "to": 0
+              },
+              "datasourceUid": "__expr__",
+              "model": {
+                "conditions": [
+                  {
+                    "evaluator": {
+                      "params": [
+                        5
+                      ],
+                      "type": "gt"
+                    },
+                    "operator": {
+                      "type": "and"
+                    },
+                    "query": {
+                      "params": [
+                        "A"
+                      ]
+                    },
+                    "reducer": {
+                      "params": [],
+                      "type": "last"
+                    },
+                    "type": "query"
+                  }
+                ],
+                "datasource": {
+                  "type": "__expr__",
+                  "uid": "__expr__"
+                },
+                "expression": "A",
+                "hide": false,
+                "intervalMs": 1000,
+                "maxDataPoints": 43200,
+                "refId": "B",
+                "type": "classic_conditions"
+              }
+            }
+          ],
+          "noDataState": "NoData",
+          "execErrState": "Error",
+          "for": "2m",
+          "annotations": {
+            "summary": "HTTP 5xx response rate is above 5%",
+            "description": "The 5-minute HTTP 5xx rate exceeds 5%. Check application logs, dependency health and recent changes."
+          },
+          "labels": {
+            "severity": "critical",
+            "team": "sre",
+            "application": "demo-book-list"
+          },
+          "isPaused": false
+        }
+      ]
+    }
+  ]
+}

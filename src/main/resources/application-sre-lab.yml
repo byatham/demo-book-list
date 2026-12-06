@@ -1,40 +1,36 @@
-
 spring:
   application:
     name: book-api
 
   datasource:
-    url: jdbc:mysql://localhost:3306/student_db?serverTimezone=Asia/Kolkata
-    username: appuser
-    password: app123
+    # Local execution default. When the app runs in Docker Compose, set DB_URL
+    # to jdbc:mysql://mysql:3306/student_db?serverTimezone=Asia/Kolkata
+    url: ${DB_URL:jdbc:mysql://localhost:3306/student_db?serverTimezone=Asia/Kolkata}
+    username: ${DB_USERNAME:appuser}
+    password: ${DB_PASSWORD:app123}
     driver-class-name: com.mysql.cj.jdbc.Driver
 
     hikari:
-      # Connection pool
       pool-name: StudentHikariPool
       maximum-pool-size: 5
       minimum-idle: 1
-
-      # Connection acquisition timeout
       connection-timeout: 5000
       validation-timeout: 3000
-
-      # Idle connection management
       idle-timeout: 600000
       max-lifetime: 1800000
       keepalive-time: 120000
-
-      # Connection leak detection
       leak-detection-threshold: 10000
-
-      # Connection behavior
       auto-commit: true
       initialization-fail-timeout: 1
+      # HikariCP can use JDBC4 isValid(); connection-test-query is retained
+      # here for explicit MySQL validation in this SRE lab.
       connection-test-query: SELECT 1
 
   jpa:
     database-platform: org.hibernate.dialect.MySQLDialect
     hibernate:
+      # Keep 'update' for this existing lab database. For production, prefer
+      # 'validate' and let Flyway own all schema changes.
       ddl-auto: update
     show-sql: false
     properties:
@@ -53,7 +49,6 @@ spring:
 logging:
   file:
     name: logs/book-api.log
-
   level:
     root: INFO
     com.example.student: DEBUG
@@ -61,7 +56,6 @@ logging:
     org.springframework.web: INFO
     org.hibernate.SQL: WARN
     com.zaxxer.hikari: INFO
-
   pattern:
     console: '%d{yyyy-MM-dd HH:mm:ss.SSS} [%thread] %-5level [%X{requestId}] %logger{36} - %msg%n'
     file: '%d{yyyy-MM-dd HH:mm:ss.SSS} [%thread] %-5level [%X{requestId}] %logger{36} - %msg%n'
@@ -86,11 +80,16 @@ management:
         enabled: true
 
   metrics:
+    # Keep the application name used by the existing Grafana alert PromQL.
+    # Override with SRE_APPLICATION_NAME if you later change the alert selector.
     tags:
-      application: ${spring.application.name}
+      application: ${SRE_APPLICATION_NAME:demo-book-list}
     distribution:
       percentiles-histogram:
+        http.server.requests: true
         external.api.latency: true
+      percentiles:
+        http.server.requests: 0.50, 0.95, 0.99
 
 resilience4j:
   circuitbreaker:
