@@ -1,0 +1,52 @@
+{
+    "memory":  "1024",
+    "executionRoleArn":  "arn:aws:iam::097300397607:role/bookEcsTaskExecutionRole",
+    "family":  "book-service-task",
+    "networkMode":  "awsvpc",
+    "requiresCompatibilities":  [
+                                    "FARGATE"
+                                ],
+    "containerDefinitions":  [
+                                 {
+                                     "name":  "book-service",
+                                     "logConfiguration":  {
+                                                              "logDriver":  "awslogs",
+                                                              "options":  {
+                                                                              "awslogs-region":  "ap-south-1",
+                                                                              "awslogs-stream-prefix":  "ecs",
+                                                                              "awslogs-group":  "/ecs/book-service"
+                                                                          }
+                                                          },
+                                     "environment":  [
+                                                         {
+                                                             "value":  "jdbc:postgresql://book-db.cpsc40oygxnu.ap-south-1.rds.amazonaws.com:5432/bookdb",
+                                                             "name":  "DB_URL"
+                                                         },
+                                                         {
+                                                             "value":  "prod",
+                                                             "name":  "SPRING_PROFILES_ACTIVE"
+                                                         }
+                                                     ],
+                                     "essential":  true,
+                                     "secrets":  [
+                                                     {
+                                                         "valueFrom":  "arn:aws:secretsmanager:ap-south-1:097300397607:secret:rds!db-08626e88-357e-4ce3-94b5-35ca049f5e68-FnO43O:username::",
+                                                         "name":  "DB_USERNAME"
+                                                     },
+                                                     {
+                                                         "valueFrom":  "arn:aws:secretsmanager:ap-south-1:097300397607:secret:rds!db-08626e88-357e-4ce3-94b5-35ca049f5e68-FnO43O:password::",
+                                                         "name":  "DB_PASSWORD"
+                                                     }
+                                                 ],
+                                     "image":  "097300397607.dkr.ecr.ap-south-1.amazonaws.com/book-service:1.0",
+                                     "portMappings":  [
+                                                          {
+                                                              "containerPort":  8080,
+                                                              "protocol":  "tcp",
+                                                              "hostPort":  8080
+                                                          }
+                                                      ]
+                                 }
+                             ],
+    "cpu":  "256"
+}
