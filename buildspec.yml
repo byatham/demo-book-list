@@ -1,0 +1,16 @@
+version: 0.2
+ 
+phases:
+  pre_build:
+    commands:
+      - aws ecr get-login-password --region ap-south-1 | docker login --username AWS --password-stdin 097300397607.dkr.ecr.ap-south-1.amazonaws.com
+ 
+  build:
+    commands:
+      - mvn clean package -DskipTests
+      - docker build -t springboot-app:latest .
+      - docker tag springboot-app:latest 097300397607.dkr.ecr.ap-south-1.amazonaws.com/springboot-app:latest
+ 
+  post_build:
+    commands:
+      - docker push 097300397607.dkr.ecr.ap-south-1.amazonaws.com/springboot-app:latest
