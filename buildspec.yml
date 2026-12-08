@@ -1,72 +1,26 @@
 version: 0.2
  
-phases:
-
-  pre_build:
-
-    commands:
-
-      - aws ecr get-login-password --region ap-south-1 | docker login --username AWS --password-stdin YOUR_ACCOUNT_ID.dkr.ecr.ap-south-1.amazonaws.com
- 
-  build:
-
-    commands:
-
-      - mvn clean package -DskipTests
-
-      - docker build -t springboot-app:latest .
-
-      - docker tag springboot-app:latest YOUR_ACCOUNT_ID.dkr.ecr.ap-south-1.amazonaws.com/springboot-app:latest
- 
-  post_build:
-
-    commands:
-
-      - docker push YOUR_ACCOUNT_ID.dkr.ecr.ap-south-1.amazonaws.com/springboot-app:latest
- 
-buildspec.yml
- 
-097300397607
- 
-version: 0.2
- 
 env:
-
   variables:
-
     AWS_DEFAULT_REGION: ap-south-1
-
     ECR_URI: 097300397607.dkr.ecr.ap-south-1.amazonaws.com/book-ecr
-
     IMAGE_TAG: latest
  
 phases:
-
   pre_build:
-
     commands:
-
       - aws ecr get-login-password --region $AWS_DEFAULT_REGION | docker login --username AWS --password-stdin 097300397607.dkr.ecr.ap-south-1.amazonaws.com
  
   build:
-
     commands:
-
       - mvn clean package -DskipTests
-
       - docker build -t $ECR_URI:$IMAGE_TAG .
  
   post_build:
-
     commands:
-
       - docker push $ECR_URI:$IMAGE_TAG
-
       - printf '[{"name":"springboot-container","imageUri":"%s"}]' "$ECR_URI:$IMAGE_TAG" > imagedefinitions.json
  
 artifacts:
-
   files:
-
     - imagedefinitions.json
- 
