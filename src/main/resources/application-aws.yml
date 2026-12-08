@@ -7,6 +7,24 @@ spring:
     username: postgres
     password: bookdb123
     driver-class-name: org.postgresql.Driver
+    # Local execution default. When the app runs in Docker Compose, set DB_URL
+    # to jdbc:mysql://mysql:3306/student_db?serverTimezone=Asia/Kolkata
+
+    hikari:
+      pool-name: StudentHikariPool
+      maximum-pool-size: 5
+      minimum-idle: 1
+      connection-timeout: 5000
+      validation-timeout: 3000
+      idle-timeout: 600000
+      max-lifetime: 1800000
+      keepalive-time: 120000
+      leak-detection-threshold: 10000
+      auto-commit: true
+      initialization-fail-timeout: 1
+      # HikariCP can use JDBC4 isValid(); connection-test-query is retained
+      # here for explicit MySQL validation in this SRE lab.
+      connection-test-query: SELECT 1
 
   jpa:
     hibernate:
