@@ -460,3 +460,7 @@ Caused by: java.sql.SQLSyntaxErrorException: Unknown table 'SEQUENCES' in inform
 2026-12-09 18:18:59.382 [restartedMain] INFO  [] o.s.b.w.e.tomcat.TomcatWebServer - Tomcat started on port 8082 (http) with context path ''
 2026-12-09 18:18:59.391 [restartedMain] INFO  [] c.sd.tech.DemoBooksListApplication - Started DemoBooksListApplication in 2.535 seconds (process running for 159.459)
 2026-12-09 18:18:59.396 [restartedMain] INFO  [] o.s.b.d.a.ConditionEvaluationDeltaLoggingListener - Condition evaluation unchanged
+2026-12-09 18:44:01.767 [File Watcher] INFO  [] o.s.b.d.a.LocalDevToolsAutoConfiguration$RestartingClassPathChangeChangedEventListener - Restarting due to 1 class path change (0 additions, 0 deletions, 1 modification)
+2026-12-09 18:44:01.787 [Thread-7] INFO  [] o.s.o.j.LocalContainerEntityManagerFactoryBean - Closing JPA EntityManagerFactory for persistence unit 'default'
+2026-12-09 18:44:01.788 [Thread-7] INFO  [] com.zaxxer.hikari.HikariDataSource - StudentHikariPool - Shutdown initiated...
+2026-12-09 18:44:01.811 [Thread-7] INFO  [] com.zaxxer.hikari.HikariDataSource - StudentHikariPool - Shutdown completed.
