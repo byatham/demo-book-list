@@ -3,15 +3,15 @@ kind: Service
 
 metadata:
   name: book-api-service
+  namespace: book-api-prod
 
 spec:
-  type: NodePort
+  type: ClusterIP
 
   selector:
     app: book-api
 
   ports:
-    - protocol: TCP
-      port: 8082
-      targetPort: 8082
-      nodePort: 30082
+    - port: 80
+      targetPort: 8080
+      protocol: TCP
