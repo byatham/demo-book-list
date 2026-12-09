@@ -3,12 +3,10 @@ spring:
     name: book-api
 
   datasource:
-    url: jdbc:postgresql://book-db.cpsc40oygxnu.ap-south-1.rds.amazonaws.com:5432/bookdb
-    username: postgres
-    password: bookdb123
-    driver-class-name: org.postgresql.Driver
-    # Local execution default. When the app runs in Docker Compose, set DB_URL
-    # to jdbc:mysql://mysql:3306/student_db?serverTimezone=Asia/Kolkata
+    url: jdbc:mysql://mysql.cpsc40oygxnu.ap-south-1.rds.amazonaws.com:3306/employee_db
+    username: admin
+    password: Yammu123
+    driver-class-name: com.mysql.cj.jdbc.Driver
 
     hikari:
       pool-name: StudentHikariPool
@@ -33,7 +31,7 @@ spring:
     properties:
       hibernate:
         format_sql: true
-    database-platform: org.hibernate.dialect.PostgreSQLDialect
+    database-platform: org.hibernate.dialect.MySQLDialect
 
 
   flyway:
