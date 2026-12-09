@@ -1,0 +1,42 @@
+kubectl apply -f k8s/namespace.yaml
+
+kubectl apply -f k8s/configmap.yaml
+
+kubectl apply -f k8s/deployment.yaml
+
+kubectl apply -f k8s/service.yaml
+
+kubectl apply -f k8s/hpa.yaml
+
+kubectl apply -f k8s/pdb.yaml
+
+kubectl apply -f k8s/ingress.yaml
+
+*********** Check deployment status: ******************
+
+kubectl get pods -n book-api-prod
+
+kubectl get deployments -n book-api-prod
+
+kubectl get services -n book-api-prod
+
+kubectl get ingress -n book-api-prod
+
+kubectl get hpa -n book-api-prod
+
+
+***********  Check application logs: *****************
+
+Check application logs:
+
+kubectl logs -f deployment/book-api -n book-api-prod
+
+*******  pod logs *********
+
+kubectl describe pod POD_NAME -n book-api-prod
+
+******  hpa auto scaling *************
+
+kubectl get hpa -n book-api-prod -w
+
+**************** 
