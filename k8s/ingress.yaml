@@ -1,11 +1,23 @@
 apiVersion: networking.k8s.io/v1
 kind: Ingress
+
 metadata:
   name: book-api-ingress
+  namespace: book-api-prod
+
+  annotations:
+    alb.ingress.kubernetes.io/scheme: internet-facing
+    alb.ingress.kubernetes.io/target-type: ip
+    alb.ingress.kubernetes.io/healthcheck-path: /actuator/health/readiness
+    alb.ingress.kubernetes.io/listen-ports: '[{"HTTPS":443}]'
+    alb.ingress.kubernetes.io/certificate-arn: YOUR_ACM_CERTIFICATE_ARN
+
 spec:
-  ingressClassName: traefik
+  ingressClassName: alb
+
   rules:
-    - http:
+    - host: api.example.com
+      http:
         paths:
           - path: /
             pathType: Prefix
@@ -13,4 +25,4 @@ spec:
               service:
                 name: book-api-service
                 port:
-                  number: 8082
+                  number: 80
