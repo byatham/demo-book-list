@@ -1,0 +1,13 @@
+apiVersion: policy/v1
+kind: PodDisruptionBudget
+
+metadata:
+  name: book-api-pdb
+  namespace: book-api-prod
+
+spec:
+  minAvailable: 2
+
+  selector:
+    matchLabels:
+      app: book-api
