@@ -1,0 +1,216 @@
+open  in power shell and run:
+aws --version
+kubectl version --client
+docker --version
+************************
+
+Configure AWS CLI:
+
+aws configure
+
+- AWS Access Key ID
+- AWS Secret Access Key
+- Default region: ap-south-1
+- Output format: json
+
+********
+
+Verify your account:
+
+aws sts get-caller-identity
+
+*****************
+
+Important: Check whether your EKS cluster already exists
+In an earlier AWS CLI output, you showed:
+- Cluster name: book-service-cluster
+- Region: ap-south-1
+- Status: ACTIVE
+- Registered container instances: 0
+
+
+*****************
+aws eks list-clusters --region ap-south-1
+
+then:
+
+aws eks describe-cluster `
+  --name book-service-cluster `
+  --region ap-south-1 `
+  --query "cluster.{Name:name,Status:status,Version:version,Vpc:resourcesVpcConfig.vpcId}"
+
+***********
+
+Step 4.1 – Create IAM cluster role
+Open IAM → Roles → Create role.
+
+Choose:
+- Trusted entity: AWS service.
+- Use case: EKS.
+- Use the EKS Cluster role use case.
+- Attach AmazonEKSClusterPolicy.
+- Role name: EKSClusterRole.
+Create the role.
+
+This role allows EKS to manage AWS resources required by the cluster.
+Step 4.2 – Create EKS cluster
+Navigate to:
+
+EKS → Clusters → Create cluster.
+
+Enter the following configuration:
+Setting	Recommended value
+Cluster name	book-service-cluster
+Kubernetes version	Current recommended supported version
+Cluster IAM role	EKSClusterRole
+Compute	EKS Standard / managed nodes later
+Authentication	EKS access entries
+IP family	IPv4
+
+For networking:
+Setting	Recommendation
+VPC	Existing suitable VPC or create new
+Subnets	Minimum 2 subnets in different AZs
+Security group	Cluster security group
+API endpoint	Public restricted to your IP for initial learning; private or tightly restricted for production
+
+*************************
+
+Step 5.1 – Create node IAM role
+Create an IAM role with EC2 as the trusted entity.
+
+Attach these policies:
+- AmazonEKSWorkerNodePolicy
+- AmazonEC2ContainerRegistryPullOnly
+- AmazonEKS_CNI_Policy (for a simple initial setup; production can use a separate IAM role for the VPC CNI).
+Name:
+
+EKSNodeGroupRole
+Step 5.2 – Configure node group
+Use these starting settings:
+Configuration	Value
+Node group name	book-service-nodegroup
+IAM role	EKSNodeGroupRole
+Capacity type	On-Demand
+Instance type	t3.medium (learning/small workload starting point)
+Disk size	30 GiB
+Desired nodes	2
+Minimum nodes	2
+Maximum nodes	4
+Subnets	Private subnets across 2 AZs
+
+For production, select instance sizes based on measured application memory, CPU, traffic and workload requirements. t3.medium is not a universal production recommendation.
+
+Click Create.
+
+Wait until the node group status becomes ACTIVE.
+
+AWS documentation: Create a managed node group.
+6. Connect your Windows laptop to EKS
+Now configure kubectl.
+
+Run:
+aws eks update-kubeconfig `
+  --region ap-south-1 `
+  --name book-service-cluster
+
+
+Expected output:
+Added new context arn:aws:eks:...
+to C:\Users\...\ .kube\config
+
+
+Check cluster:
+kubectl get nodes
+
+
+Expected output will look similar to:
+NAME                         STATUS   ROLES
+ip-10-0-1-100.ec2.internal   Ready    <none>
+ip-10-0-2-100.ec2.internal   Ready    <none>
+
+
+Check system pods:
+kubectl get pods -n kube-system
+
+
+Check cluster information:
+kubectl cluster-info
+
+**********************
+
+7. Push your Spring Boot Docker image to Amazon ECR
+
+
+Repository name: book-api
+Visibility: Private
+Image tag mutability: Immutable
+
+*********
+
+docker build -t book-api:v1 .
+
+$ACCOUNT_ID = aws sts get-caller-identity --query Account --output text
+
+$ECR_URI = "$ACCOUNT_ID.dkr.ecr.ap-south-1.amazonaws.com/book-api"
+aws ecr get-login-password --region ap-south-1 |
+docker login --username AWS --password-stdin "$ACCOUNT_ID.dkr.ecr.ap-south-1.amazonaws.com"
+
+docker tag book-api:v1 "${ECR_URI}:v1"
+
+docker push "${ECR_URI}:v1"
+
+aws ecr list-images `
+  --repository-name book-api `
+  --region ap-south-1
+
+
+**************
+
+Update your existing Kubernetes configuration
+You said your Kubernetes YAML files are already available.
+
+You only need to verify that your Deployment references the correct ECR image.
+
+For example:
+containers:
+  - name: book-api
+    image: ACCOUNT_ID.dkr.ecr.ap-south-1.amazonaws.com/book-api:v1
+    ports:
+      - containerPort: 8080
+
+*************
+
+9. Deploy your existing YAML files
+
+kubectl apply -f .\k8s\namespace.yaml
+
+kubectl apply -f .\k8s\configmap.yaml
+
+kubectl apply -f .\k8s\deployment.yaml
+
+kubectl apply -f .\k8s\service.yaml
+
+kubectl apply -f .\k8s\hpa.yaml
+
+kubectl apply -f .\k8s\pdb.yaml
+
+************
+
+11. Verify the application
+
+kubectl get pods -n book-api-prod
+
+kubectl get deployment -n book-api-prod
+
+kubectl get svc -n book-api-prod
+kubectl get hpa -n book-api-prod
+
+kubectl logs -f deployment/book-api -n book-api-prod
+
+kubectl port-forward `
+  service/book-api-service 8080:80 `
+  -n book-api-prod
+
+
+
