@@ -3,5 +3,3 @@ server:
 
 spring:
   profiles: h2
-
-   
