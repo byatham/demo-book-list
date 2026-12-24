@@ -92,47 +92,37 @@ management:
         http.server.requests: 0.50, 0.95, 0.99
 
 resilience4j:
+
   circuitbreaker:
     instances:
-      bookService:
+      upstreamService:
         registerHealthIndicator: true
         slidingWindowType: COUNT_BASED
         slidingWindowSize: 10
         minimumNumberOfCalls: 5
         failureRateThreshold: 50
-        slowCallRateThreshold: 50
-        slowCallDurationThreshold: 3s
-        waitDurationInOpenState: 10s
+        waitDurationInOpenState: 15s
         permittedNumberOfCallsInHalfOpenState: 3
         automaticTransitionFromOpenToHalfOpenEnabled: true
 
   retry:
     instances:
-      bookService:
+      upstreamService:
         maxAttempts: 3
         waitDuration: 1s
-        retryExceptions:
-          - java.lang.RuntimeException
 
   ratelimiter:
     instances:
-      bookService:
+      upstreamService:
         limitForPeriod: 5
         limitRefreshPeriod: 10s
         timeoutDuration: 0s
 
   bulkhead:
     instances:
-      bookService:
+      upstreamService:
         maxConcurrentCalls: 5
         maxWaitDuration: 0s
-
-  timelimiter:
-    instances:
-      bookService:
-        timeoutDuration: 3s
-        cancelRunningFuture: true
-
 springdoc:
   swagger-ui:
     path: /swagger-ui.html

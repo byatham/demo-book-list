@@ -1,0 +1,266 @@
+
+pipeline {
+    agent any
+
+    environment {
+        AWS_REGION     = 'us-east-1'
+        AWS_ACCOUNT_ID = '519019394982'
+
+        S3_BUCKET      = 'amzn-css-buckets'
+        S3_KEY         = 'demo-book-list/app.jar'
+
+        ECR_REPOSITORY = 'demo-book-ecr'
+        ECR_URI        = '519019394982.dkr.ecr.us-east-1.amazonaws.com/demo-book-ecr'
+
+        IMAGE_TAG      = "${BUILD_NUMBER}"
+
+        CONTAINER_NAME = 'demo-book-app'
+        APP_PORT       = '9090'
+        CONTAINER_PORT = '9090'
+    }
+
+    stages {
+
+        // 1. Clone Java source code
+        stage('Clone GitHub Repository') {
+            steps {
+                git branch: 'master',
+                    url: 'https://github.com/byatham/demo-book-list.git'
+            }
+        }
+
+        // 2. Build Java application
+        stage('Build Java Application') {
+            steps {
+                sh '''
+                    set -e
+
+                    echo "Building Java application..."
+
+                    mvn -U clean package -DskipTests=true
+
+                    JAR_FILE=$(find target -maxdepth 1 -type f \
+                        -name '*.jar' \
+                        ! -name 'original-*.jar' \
+                        ! -name '*-original.jar' \
+                        ! -name '*-sources.jar' \
+                        ! -name '*-javadoc.jar' | head -n 1)
+
+                    if [ -z "$JAR_FILE" ]; then
+                        echo "ERROR: Application JAR not found"
+                        exit 1
+                    fi
+
+                    cp "$JAR_FILE" app.jar
+
+                    echo "Application JAR created:"
+                    ls -lh app.jar
+                '''
+            }
+        }
+
+        // 3. Upload JAR to S3
+        stage('Upload JAR to S3') {
+            steps {
+                sh '''
+                    set -e
+
+                    echo "Uploading JAR to S3..."
+
+                    aws s3 cp app.jar \
+                        s3://${S3_BUCKET}/${S3_KEY} \
+                        --region ${AWS_REGION}
+
+                    echo "JAR uploaded successfully"
+                '''
+            }
+        }
+
+        // 4. Download JAR from S3
+        stage('Download JAR from S3') {
+            steps {
+                sh '''
+                    set -e
+
+                    echo "Downloading JAR from S3..."
+
+                    rm -f app.jar
+
+                    aws s3 cp \
+                        s3://${S3_BUCKET}/${S3_KEY} \
+                        app.jar \
+                        --region ${AWS_REGION}
+
+                    test -s app.jar
+
+                    echo "JAR downloaded successfully"
+                    ls -lh app.jar
+                '''
+            }
+        }
+
+        // 5. Build Docker image
+        stage('Build Docker Image') {
+            steps {
+                sh '''
+                    set -e
+
+                    cat > Dockerfile <<'EOF'
+FROM eclipse-temurin:17-jre
+WORKDIR /app
+COPY app.jar app.jar
+EXPOSE 9090
+ENTRYPOINT ["java", "-jar", "app.jar"]
+EOF
+
+                    docker build \
+                        -t ${ECR_URI}:${IMAGE_TAG} \
+                        -t ${ECR_URI}:latest .
+
+                    echo "Docker image built successfully"
+                '''
+            }
+        }
+
+        // 6. Authenticate with ECR
+        stage('Login to Amazon ECR') {
+            steps {
+                sh '''
+                    set -e
+
+                    aws ecr get-login-password \
+                        --region ${AWS_REGION} | \
+                    docker login \
+                        --username AWS \
+                        --password-stdin ${ECR_URI}
+
+                    echo "ECR login successful"
+                '''
+            }
+        }
+
+        // 7. Push Docker image to ECR
+        stage('Push Docker Image to ECR') {
+            steps {
+                sh '''
+                    set -e
+
+                    docker push ${ECR_URI}:${IMAGE_TAG}
+                    docker push ${ECR_URI}:latest
+
+                    echo "Docker image pushed successfully"
+                '''
+            }
+        }
+
+        // 8. Deploy application with RDS credentials
+        stage('Deploy Application on EC2') {
+            steps {
+
+                withCredentials([
+                    usernamePassword(
+                        credentialsId: 'rds-mysql-credentials',
+                        usernameVariable: 'DB_USERNAME',
+                        passwordVariable: 'DB_PASSWORD'
+                    )
+                ]) {
+
+                    sh '''
+                        set -e
+                        set +x
+
+                        echo "Pulling Docker image..."
+
+                        docker pull ${ECR_URI}:${IMAGE_TAG}
+
+                        echo "Stopping previous container..."
+
+                        docker rm -f ${CONTAINER_NAME} || true
+
+                        echo "Starting new Docker container..."
+
+                        docker run -d \
+                            --name ${CONTAINER_NAME} \
+                            --restart unless-stopped \
+                            -p ${APP_PORT}:${CONTAINER_PORT} \
+                            -e SPRING_PROFILES_ACTIVE=aws \
+                            -e DB_USERNAME="$DB_USERNAME" \
+                            -e DB_PASSWORD="$DB_PASSWORD" \
+                            ${ECR_URI}:${IMAGE_TAG}
+
+                        echo "Container started"
+
+                        sleep 20
+
+                        CONTAINER_STATUS=$(docker inspect \
+                            -f '{{.State.Running}}' \
+                            ${CONTAINER_NAME} 2>/dev/null || echo false)
+
+                        if [ "$CONTAINER_STATUS" != "true" ]; then
+                            echo "ERROR: Container failed to start"
+
+                            docker logs ${CONTAINER_NAME} || true
+
+                            exit 1
+                        fi
+
+                        echo "Checking injected credentials..."
+
+                        docker exec ${CONTAINER_NAME} sh -c \
+                            'test -n "$DB_USERNAME" && echo "DB_USERNAME configured"'
+
+                        docker exec ${CONTAINER_NAME} sh -c \
+                            'test -n "$DB_PASSWORD" && echo "DB_PASSWORD configured"'
+
+                        echo "Checking application health..."
+
+                        for i in $(seq 1 12); do
+                            if curl -fsS \
+                                http://localhost:${APP_PORT}/actuator/health; then
+                                echo "Application health check successful"
+                                exit 0
+                            fi
+
+                            echo "Waiting for application startup..."
+                            sleep 5
+                        done
+
+                        echo "ERROR: Application health check failed"
+
+                        docker logs --tail 100 ${CONTAINER_NAME}
+
+                        exit 1
+                    '''
+                }
+            }
+        }
+    }
+
+    post {
+        success {
+            echo '''
+            ========================================
+            CI/CD PIPELINE COMPLETED SUCCESSFULLY
+            ========================================
+            '''
+            echo "Build Number: ${BUILD_NUMBER}"
+            echo "Docker Image: ${ECR_URI}:${IMAGE_TAG}"
+            echo "Application Port: ${APP_PORT}"
+        }
+
+        failure {
+            echo '''
+            ========================================
+            CI/CD PIPELINE FAILED
+            Check Jenkins Console Output
+            ========================================
+            '''
+        }
+
+        always {
+            sh '''
+                docker logout ${ECR_URI} || true
+            '''
+        }
+    }
+}

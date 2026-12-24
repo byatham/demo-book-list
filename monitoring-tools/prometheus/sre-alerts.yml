@@ -1,0 +1,72 @@
+
+groups:
+  - name: book-api-sre-alerts
+
+    rules:
+
+      - alert: HighServerErrorRate
+        expr: |
+          (
+            sum(rate(sre_http_server_requests_seconds_count{
+              outcome="bad"
+            }[5m]))
+            /
+            sum(rate(sre_http_server_requests_seconds_count[5m]))
+          ) > 0.05
+        for: 2m
+        labels:
+          severity: critical
+        annotations:
+          summary: "Book API error rate is above 5%"
+          description: "Investigate failed API requests."
+
+      - alert: HighP95Latency
+        expr: |
+          histogram_quantile(
+            0.95,
+            sum by (le) (
+              rate(sre_http_server_requests_seconds_bucket[5m])
+            )
+          ) > 0.5
+        for: 5m
+        labels:
+          severity: warning
+        annotations:
+          summary: "API p95 latency above 500ms"
+
+      - alert: HighErrorBudgetBurn
+        expr: |
+          (
+            sum(rate(sre_http_server_requests_seconds_count{
+              outcome="bad"
+            }[5m]))
+            /
+            sum(rate(sre_http_server_requests_seconds_count[5m]))
+          ) / 0.001 > 10
+        for: 2m
+        labels:
+          severity: critical
+        annotations:
+          summary: "Error budget is burning 10x faster than allowed"
+
+      - alert: DatabaseConnectionPoolExhausted
+        expr: |
+          hikaricp_connections_pending > 0
+        for: 2m
+        labels:
+          severity: warning
+        annotations:
+          summary: "Threads waiting for database connections"
+
+      - alert: JVMHeapUsageHigh
+        expr: |
+          (
+            sum(jvm_memory_used_bytes{area="heap"})
+            /
+            sum(jvm_memory_max_bytes{area="heap"})
+          ) > 0.85
+        for: 5m
+        labels:
+          severity: critical
+        annotations:
+          summary: "JVM heap usage above 85%"

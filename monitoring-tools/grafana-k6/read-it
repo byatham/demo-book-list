@@ -10,3 +10,7 @@ docker run --rm -v "${PWD}:/scripts" `grafana/k6 run /loadtest.js
   D:\SD-Works\demo-book-list\monitoring-tools\grafana-k6 cd 
   
   cmd: docker run --rm -v "%cd%:/scripts" grafana/k6 run /scripts/loadtest.js
+  
+   D:\SD-Works\demo-book-list\monitoring-tools\grafana-k6>
+  
+   docker run --rm -v "${PWD}:/scripts" grafana/k6 run /scripts/loadtest.js

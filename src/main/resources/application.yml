@@ -1,7 +1,7 @@
-
 server:
-  port: 9090
+  port: 8082
 
 spring:
-  profiles:
-    active: h2
+  profiles: h2
+
+   

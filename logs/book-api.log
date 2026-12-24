@@ -1,466 +1,667 @@
-2026-12-09 18:10:44.942 [main] INFO  [] c.s.t.DemoBooksListApplicationTests - Starting DemoBooksListApplicationTests using Java 17.0.7 with PID 32420 (started by Lenovo in D:\SD-Works\demo-book-list)
-2026-12-09 18:10:44.946 [main] DEBUG [] c.s.t.DemoBooksListApplicationTests - Running with Spring Boot v3.2.2, Spring v6.1.3
-2026-12-09 18:10:44.946 [main] INFO  [] c.s.t.DemoBooksListApplicationTests - The following 1 profile is active: "aws"
-2026-12-09 18:10:46.229 [main] INFO  [] o.s.d.r.c.RepositoryConfigurationDelegate - Bootstrapping Spring Data JPA repositories in DEFAULT mode.
-2026-12-09 18:10:46.294 [main] INFO  [] o.s.d.r.c.RepositoryConfigurationDelegate - Finished Spring Data repository scanning in 54 ms. Found 1 JPA repository interface.
-2026-12-09 18:10:47.525 [main] INFO  [] o.h.jpa.internal.util.LogHelper - HHH000204: Processing PersistenceUnitInfo [name: default]
-2026-12-09 18:10:47.640 [main] INFO  [] org.hibernate.Version - HHH000412: Hibernate ORM core version 6.4.1.Final
-2026-12-09 18:10:47.682 [main] INFO  [] o.h.c.i.RegionFactoryInitiator - HHH000026: Second-level cache disabled
-2026-12-09 18:10:48.010 [main] INFO  [] o.s.o.j.p.SpringPersistenceUnitInfo - No LoadTimeWeaver setup: ignoring JPA class transformer
-2026-12-09 18:10:48.044 [main] INFO  [] com.zaxxer.hikari.HikariDataSource - StudentHikariPool - Starting...
-2026-12-09 18:10:48.579 [main] INFO  [] com.zaxxer.hikari.pool.HikariPool - StudentHikariPool - Added connection com.mysql.cj.jdbc.ConnectionImpl@6b6c0b7c
-2026-12-09 18:10:48.580 [main] INFO  [] com.zaxxer.hikari.HikariDataSource - StudentHikariPool - Start completed.
-2026-12-09 18:10:48.636 [main] WARN  [] org.hibernate.dialect.Dialect - HHH000511: The 8.4.0 version for [org.hibernate.dialect.PostgreSQLDialect] is no longer supported, hence certain features may not work properly. The minimum supported version is 12.0.0. Check the community dialects project for available legacy versions.
-2026-12-09 18:10:48.642 [main] WARN  [] org.hibernate.orm.deprecation - HHH90000025: PostgreSQLDialect does not need to be specified explicitly using 'hibernate.dialect' (remove the property setting and it will be selected by default)
-2026-12-09 18:10:49.466 [main] INFO  [] o.h.e.t.j.p.i.JtaPlatformInitiator - HHH000489: No JTA platform available (set 'hibernate.transaction.jta.platform' to enable JTA platform integration)
-2026-12-09 18:10:49.544 [main] WARN  [] o.h.e.jdbc.spi.SqlExceptionHelper - SQL Error: 1109, SQLState: 42S02
-2026-12-09 18:10:49.544 [main] ERROR [] o.h.e.jdbc.spi.SqlExceptionHelper - Unknown table 'SEQUENCES' in information_schema
-2026-12-09 18:10:49.548 [main] ERROR [] o.s.o.j.LocalContainerEntityManagerFactoryBean - Failed to initialize JPA EntityManagerFactory: [PersistenceUnit: default] Unable to build Hibernate SessionFactory; nested exception is org.hibernate.exception.SQLGrammarException: Unable to build DatabaseInformation [Unknown table 'SEQUENCES' in information_schema] [n/a]
-2026-12-09 18:10:49.549 [main] WARN  [] o.s.w.c.s.GenericWebApplicationContext - Exception encountered during context initialization - cancelling refresh attempt: org.springframework.beans.factory.BeanCreationException: Error creating bean with name 'entityManagerFactory' defined in class path resource [org/springframework/boot/autoconfigure/orm/jpa/HibernateJpaConfiguration.class]: [PersistenceUnit: default] Unable to build Hibernate SessionFactory; nested exception is org.hibernate.exception.SQLGrammarException: Unable to build DatabaseInformation [Unknown table 'SEQUENCES' in information_schema] [n/a]
-2026-12-09 18:10:49.549 [main] INFO  [] com.zaxxer.hikari.HikariDataSource - StudentHikariPool - Shutdown initiated...
-2026-12-09 18:10:49.572 [main] INFO  [] com.zaxxer.hikari.HikariDataSource - StudentHikariPool - Shutdown completed.
-2026-12-09 18:10:49.586 [main] INFO  [] o.s.b.a.l.ConditionEvaluationReportLogger - 
+2026-12-24 18:05:50.921 [main] INFO  [] c.s.t.DemoBooksListApplicationTests - Starting DemoBooksListApplicationTests using Java 17.0.7 with PID 24488 (started by Lenovo in D:\SD-Works\demo-book-list)
+2026-12-24 18:05:50.926 [main] DEBUG [] c.s.t.DemoBooksListApplicationTests - Running with Spring Boot v3.2.2, Spring v6.1.3
+2026-12-24 18:05:50.927 [main] INFO  [] c.s.t.DemoBooksListApplicationTests - The following 1 profile is active: "sre-lab"
+2026-12-24 18:05:52.836 [main] INFO  [] o.s.d.r.c.RepositoryConfigurationDelegate - Bootstrapping Spring Data JPA repositories in DEFAULT mode.
+2026-12-24 18:05:52.907 [main] INFO  [] o.s.d.r.c.RepositoryConfigurationDelegate - Finished Spring Data repository scanning in 59 ms. Found 1 JPA repository interface.
+2026-12-24 18:05:54.480 [main] INFO  [] o.h.jpa.internal.util.LogHelper - HHH000204: Processing PersistenceUnitInfo [name: default]
+2026-12-24 18:05:54.605 [main] INFO  [] org.hibernate.Version - HHH000412: Hibernate ORM core version 6.4.1.Final
+2026-12-24 18:05:54.688 [main] INFO  [] o.h.c.i.RegionFactoryInitiator - HHH000026: Second-level cache disabled
+2026-12-24 18:05:55.177 [main] INFO  [] o.s.o.j.p.SpringPersistenceUnitInfo - No LoadTimeWeaver setup: ignoring JPA class transformer
+2026-12-24 18:05:55.232 [main] INFO  [] com.zaxxer.hikari.HikariDataSource - StudentHikariPool - Starting...
+2026-12-24 18:05:55.719 [main] INFO  [] com.zaxxer.hikari.pool.HikariPool - StudentHikariPool - Added connection com.mysql.cj.jdbc.ConnectionImpl@7348e75e
+2026-12-24 18:05:55.722 [main] INFO  [] com.zaxxer.hikari.HikariDataSource - StudentHikariPool - Start completed.
+2026-12-24 18:05:55.785 [main] WARN  [] org.hibernate.orm.deprecation - HHH90000025: MySQLDialect does not need to be specified explicitly using 'hibernate.dialect' (remove the property setting and it will be selected by default)
+2026-12-24 18:05:56.838 [main] INFO  [] o.h.e.t.j.p.i.JtaPlatformInitiator - HHH000489: No JTA platform available (set 'hibernate.transaction.jta.platform' to enable JTA platform integration)
+2026-12-24 18:05:56.904 [main] INFO  [] o.s.o.j.LocalContainerEntityManagerFactoryBean - Initialized JPA EntityManagerFactory for persistence unit 'default'
+2026-12-24 18:05:59.870 [main] WARN  [] o.s.b.a.o.j.JpaBaseConfiguration$JpaWebConfiguration - spring.jpa.open-in-view is enabled by default. Therefore, database queries may be performed during view rendering. Explicitly configure spring.jpa.open-in-view to disable this warning
+2026-12-24 18:06:01.515 [main] INFO  [] o.s.b.a.e.web.EndpointLinksResolver - Exposing 8 endpoint(s) beneath base path '/actuator'
+2026-12-24 18:06:01.669 [main] INFO  [] c.s.t.DemoBooksListApplicationTests - Started DemoBooksListApplicationTests in 11.206 seconds (process running for 12.688)
+2026-12-24 18:06:02.666 [SpringApplicationShutdownHook] INFO  [] o.s.o.j.LocalContainerEntityManagerFactoryBean - Closing JPA EntityManagerFactory for persistence unit 'default'
+2026-12-24 18:06:02.670 [SpringApplicationShutdownHook] INFO  [] com.zaxxer.hikari.HikariDataSource - StudentHikariPool - Shutdown initiated...
+2026-12-24 18:06:02.677 [SpringApplicationShutdownHook] INFO  [] com.zaxxer.hikari.HikariDataSource - StudentHikariPool - Shutdown completed.
+2026-12-24 18:06:19.135 [restartedMain] INFO  [] c.sd.tech.DemoBooksListApplication - Starting DemoBooksListApplication using Java 17.0.7 with PID 34996 (D:\SD-Works\demo-book-list\target\classes started by Lenovo in D:\SD-Works\demo-book-list)
+2026-12-24 18:06:19.137 [restartedMain] DEBUG [] c.sd.tech.DemoBooksListApplication - Running with Spring Boot v3.2.2, Spring v6.1.3
+2026-12-24 18:06:19.138 [restartedMain] INFO  [] c.sd.tech.DemoBooksListApplication - The following 1 profile is active: "sre-lab"
+2026-12-24 18:06:19.198 [restartedMain] INFO  [] o.s.b.d.e.DevToolsPropertyDefaultsPostProcessor - Devtools property defaults active! Set 'spring.devtools.add-properties' to 'false' to disable
+2026-12-24 18:06:19.198 [restartedMain] INFO  [] o.s.b.d.e.DevToolsPropertyDefaultsPostProcessor - For additional web related logging consider setting the 'logging.level.web' property to 'DEBUG'
+2026-12-24 18:06:20.768 [restartedMain] INFO  [] o.s.d.r.c.RepositoryConfigurationDelegate - Bootstrapping Spring Data JPA repositories in DEFAULT mode.
+2026-12-24 18:06:20.844 [restartedMain] INFO  [] o.s.d.r.c.RepositoryConfigurationDelegate - Finished Spring Data repository scanning in 66 ms. Found 1 JPA repository interface.
+2026-12-24 18:06:22.199 [restartedMain] INFO  [] o.s.b.w.e.tomcat.TomcatWebServer - Tomcat initialized with port 8082 (http)
+2026-12-24 18:06:22.213 [restartedMain] INFO  [] o.a.catalina.core.StandardService - Starting service [Tomcat]
+2026-12-24 18:06:22.213 [restartedMain] INFO  [] o.a.catalina.core.StandardEngine - Starting Servlet engine: [Apache Tomcat/10.1.18]
+2026-12-24 18:06:22.326 [restartedMain] INFO  [] o.a.c.c.C.[Tomcat].[localhost].[/] - Initializing Spring embedded WebApplicationContext
+2026-12-24 18:06:22.326 [restartedMain] INFO  [] o.s.b.w.s.c.ServletWebServerApplicationContext - Root WebApplicationContext: initialization completed in 3128 ms
+2026-12-24 18:06:23.010 [restartedMain] DEBUG [] c.s.t.controller.CorrelationIdFilter - Filter 'correlationIdFilter' configured for use
+2026-12-24 18:06:23.012 [restartedMain] DEBUG [] c.s.tech.controller.SloMetricsFilter - Filter 'sloMetricsFilter' configured for use
+2026-12-24 18:06:23.012 [restartedMain] DEBUG [] c.s.t.f.RequestCorrelationFilter - Filter 'requestCorrelationFilter' configured for use
+2026-12-24 18:06:23.278 [restartedMain] INFO  [] o.h.jpa.internal.util.LogHelper - HHH000204: Processing PersistenceUnitInfo [name: default]
+2026-12-24 18:06:23.345 [restartedMain] INFO  [] org.hibernate.Version - HHH000412: Hibernate ORM core version 6.4.1.Final
+2026-12-24 18:06:23.383 [restartedMain] INFO  [] o.h.c.i.RegionFactoryInitiator - HHH000026: Second-level cache disabled
+2026-12-24 18:06:23.618 [restartedMain] INFO  [] o.s.o.j.p.SpringPersistenceUnitInfo - No LoadTimeWeaver setup: ignoring JPA class transformer
+2026-12-24 18:06:23.649 [restartedMain] INFO  [] com.zaxxer.hikari.HikariDataSource - StudentHikariPool - Starting...
+2026-12-24 18:06:23.999 [restartedMain] INFO  [] com.zaxxer.hikari.pool.HikariPool - StudentHikariPool - Added connection com.mysql.cj.jdbc.ConnectionImpl@55018c22
+2026-12-24 18:06:24.001 [restartedMain] INFO  [] com.zaxxer.hikari.HikariDataSource - StudentHikariPool - Start completed.
+2026-12-24 18:06:24.042 [restartedMain] WARN  [] org.hibernate.orm.deprecation - HHH90000025: MySQLDialect does not need to be specified explicitly using 'hibernate.dialect' (remove the property setting and it will be selected by default)
+2026-12-24 18:06:24.928 [restartedMain] INFO  [] o.h.e.t.j.p.i.JtaPlatformInitiator - HHH000489: No JTA platform available (set 'hibernate.transaction.jta.platform' to enable JTA platform integration)
+2026-12-24 18:06:24.986 [restartedMain] INFO  [] o.s.o.j.LocalContainerEntityManagerFactoryBean - Initialized JPA EntityManagerFactory for persistence unit 'default'
+2026-12-24 18:06:26.549 [restartedMain] WARN  [] o.s.b.a.o.j.JpaBaseConfiguration$JpaWebConfiguration - spring.jpa.open-in-view is enabled by default. Therefore, database queries may be performed during view rendering. Explicitly configure spring.jpa.open-in-view to disable this warning
+2026-12-24 18:06:28.030 [restartedMain] INFO  [] o.s.b.d.a.OptionalLiveReloadServer - LiveReload server is running on port 35729
+2026-12-24 18:06:28.046 [restartedMain] INFO  [] o.s.b.a.e.web.EndpointLinksResolver - Exposing 8 endpoint(s) beneath base path '/actuator'
+2026-12-24 18:06:28.152 [restartedMain] INFO  [] o.s.b.w.e.tomcat.TomcatWebServer - Tomcat started on port 8082 (http) with context path ''
+2026-12-24 18:06:28.169 [restartedMain] INFO  [] c.sd.tech.DemoBooksListApplication - Started DemoBooksListApplication in 9.685 seconds (process running for 10.917)
+2026-12-24 18:06:29.419 [RMI TCP Connection(3)-127.0.0.1] INFO  [] o.a.c.c.C.[Tomcat].[localhost].[/] - Initializing Spring DispatcherServlet 'dispatcherServlet'
+2026-12-24 18:06:29.419 [RMI TCP Connection(3)-127.0.0.1] INFO  [] o.s.web.servlet.DispatcherServlet - Initializing Servlet 'dispatcherServlet'
+2026-12-24 18:06:29.421 [RMI TCP Connection(3)-127.0.0.1] INFO  [] o.s.web.servlet.DispatcherServlet - Completed initialization in 2 ms
+2026-12-24 18:06:58.920 [http-nio-8082-exec-1] INFO  [bdb8a49e-4683-4136-80f1-12ad8cc6d8c2] o.s.api.AbstractOpenApiResource - Init duration for springdoc-openapi is: 710 ms
+2026-12-24 18:12:33.849 [http-nio-8082-exec-3] INFO  [a8923299-b237-40e2-a9b7-fb45392efa76] c.s.tech.memory.MemoryLeakController - Total cached entries: 100
+2026-12-24 18:12:37.292 [http-nio-8082-exec-5] INFO  [49903942-0de4-4d7b-bd73-ddcd0eab2891] c.s.tech.memory.MemoryLeakController - Total cached entries: 200
+2026-12-24 18:12:38.109 [http-nio-8082-exec-4] INFO  [fc154e83-641a-43b3-88d0-9f7925aebf41] c.s.tech.memory.MemoryLeakController - Total cached entries: 300
+2026-12-24 18:12:38.284 [http-nio-8082-exec-8] INFO  [f6ad95d8-698b-4ca2-8c4a-d5aadb8d1e97] c.s.tech.memory.MemoryLeakController - Total cached entries: 400
+2026-12-24 18:12:38.447 [http-nio-8082-exec-6] INFO  [391baac2-3811-4493-b6ce-03901ad5b57b] c.s.tech.memory.MemoryLeakController - Total cached entries: 500
+2026-12-24 18:12:38.619 [http-nio-8082-exec-7] INFO  [d27d1c5a-3b20-45fd-8660-57e4ac6dc193] c.s.tech.memory.MemoryLeakController - Total cached entries: 600
+2026-12-24 18:12:38.847 [http-nio-8082-exec-10] INFO  [dd96bd07-9e39-416a-9056-3dcc24429418] c.s.tech.memory.MemoryLeakController - Total cached entries: 700
+2026-12-24 18:12:38.996 [http-nio-8082-exec-9] INFO  [d50c2bee-bc49-40ac-8a48-6fccde42d17c] c.s.tech.memory.MemoryLeakController - Total cached entries: 800
+2026-12-24 18:12:39.128 [http-nio-8082-exec-1] INFO  [c7a52c87-da94-4eb4-86ca-aae80fb765e3] c.s.tech.memory.MemoryLeakController - Total cached entries: 900
+2026-12-24 18:12:39.323 [http-nio-8082-exec-2] INFO  [7a3cdd1c-cc63-453d-b3dd-9d15a01a279e] c.s.tech.memory.MemoryLeakController - Total cached entries: 1000
+2026-12-24 18:12:39.464 [http-nio-8082-exec-3] INFO  [513c5bee-7a3e-4fbd-8c78-1a772e05e6bb] c.s.tech.memory.MemoryLeakController - Total cached entries: 1100
+2026-12-24 18:12:39.631 [http-nio-8082-exec-5] INFO  [f12528b0-ed03-44fc-8849-249fbe4a77fa] c.s.tech.memory.MemoryLeakController - Total cached entries: 1200
+2026-12-24 18:12:39.791 [http-nio-8082-exec-4] INFO  [ac497ae7-1cb6-4288-8c37-ee0864445dc4] c.s.tech.memory.MemoryLeakController - Total cached entries: 1300
+2026-12-24 18:12:39.955 [http-nio-8082-exec-8] INFO  [1044124a-8efc-48ea-ae50-f8822ddb9664] c.s.tech.memory.MemoryLeakController - Total cached entries: 1400
+2026-12-24 18:12:40.182 [http-nio-8082-exec-6] INFO  [0a08f66e-616e-43e1-8db6-4febb21c4c6d] c.s.tech.memory.MemoryLeakController - Total cached entries: 1500
+2026-12-24 18:13:08.814 [http-nio-8082-exec-9] ERROR [4024575b-a355-4aa6-a534-de4480ce8c6e] c.s.t.c.ErrorSimulationController - ERROR API HIT | Status: 500 | Message: Internal server error | Timestamp: 2026-12-24T18:13:08.814954500
+2026-12-24 18:13:08.817 [http-nio-8082-exec-9] WARN  [4024575b-a355-4aa6-a534-de4480ce8c6e] c.s.t.e.GlobalExceptionHandler - HTTP error: status=500, reason=Internal server error
+2026-12-24 18:13:08.820 [http-nio-8082-exec-9] WARN  [4024575b-a355-4aa6-a534-de4480ce8c6e] o.s.w.s.m.m.a.ExceptionHandlerExceptionResolver - Resolved [org.springframework.web.server.ResponseStatusException: 500 INTERNAL_SERVER_ERROR "Internal server error"]
+2026-12-24 18:13:12.318 [http-nio-8082-exec-1] ERROR [bd463daf-5525-4a47-a02a-2c8c9890fca6] c.s.t.c.ErrorSimulationController - ERROR API HIT | Status: 500 | Message: Internal server error | Timestamp: 2026-12-24T18:13:12.318021900
+2026-12-24 18:13:12.318 [http-nio-8082-exec-1] WARN  [bd463daf-5525-4a47-a02a-2c8c9890fca6] c.s.t.e.GlobalExceptionHandler - HTTP error: status=500, reason=Internal server error
+2026-12-24 18:13:12.321 [http-nio-8082-exec-1] WARN  [bd463daf-5525-4a47-a02a-2c8c9890fca6] o.s.w.s.m.m.a.ExceptionHandlerExceptionResolver - Resolved [org.springframework.web.server.ResponseStatusException: 500 INTERNAL_SERVER_ERROR "Internal server error"]
+2026-12-24 18:13:12.488 [http-nio-8082-exec-2] ERROR [93d44213-3350-4ecf-8e00-64cd03fb7a3b] c.s.t.c.ErrorSimulationController - ERROR API HIT | Status: 500 | Message: Internal server error | Timestamp: 2026-12-24T18:13:12.488299700
+2026-12-24 18:13:12.488 [http-nio-8082-exec-2] WARN  [93d44213-3350-4ecf-8e00-64cd03fb7a3b] c.s.t.e.GlobalExceptionHandler - HTTP error: status=500, reason=Internal server error
+2026-12-24 18:13:12.488 [http-nio-8082-exec-2] WARN  [93d44213-3350-4ecf-8e00-64cd03fb7a3b] o.s.w.s.m.m.a.ExceptionHandlerExceptionResolver - Resolved [org.springframework.web.server.ResponseStatusException: 500 INTERNAL_SERVER_ERROR "Internal server error"]
+2026-12-24 18:13:12.640 [http-nio-8082-exec-3] ERROR [02d8aa5b-c79b-41e2-8798-22887f1eece3] c.s.t.c.ErrorSimulationController - ERROR API HIT | Status: 500 | Message: Internal server error | Timestamp: 2026-12-24T18:13:12.640288600
+2026-12-24 18:13:12.640 [http-nio-8082-exec-3] WARN  [02d8aa5b-c79b-41e2-8798-22887f1eece3] c.s.t.e.GlobalExceptionHandler - HTTP error: status=500, reason=Internal server error
+2026-12-24 18:13:12.642 [http-nio-8082-exec-3] WARN  [02d8aa5b-c79b-41e2-8798-22887f1eece3] o.s.w.s.m.m.a.ExceptionHandlerExceptionResolver - Resolved [org.springframework.web.server.ResponseStatusException: 500 INTERNAL_SERVER_ERROR "Internal server error"]
+2026-12-24 18:13:12.825 [http-nio-8082-exec-5] ERROR [32d25dce-c0b9-41cb-a4f2-fc17817b1770] c.s.t.c.ErrorSimulationController - ERROR API HIT | Status: 500 | Message: Internal server error | Timestamp: 2026-12-24T18:13:12.825400800
+2026-12-24 18:13:12.825 [http-nio-8082-exec-5] WARN  [32d25dce-c0b9-41cb-a4f2-fc17817b1770] c.s.t.e.GlobalExceptionHandler - HTTP error: status=500, reason=Internal server error
+2026-12-24 18:13:12.827 [http-nio-8082-exec-5] WARN  [32d25dce-c0b9-41cb-a4f2-fc17817b1770] o.s.w.s.m.m.a.ExceptionHandlerExceptionResolver - Resolved [org.springframework.web.server.ResponseStatusException: 500 INTERNAL_SERVER_ERROR "Internal server error"]
+2026-12-24 18:13:12.993 [http-nio-8082-exec-4] ERROR [241d1b59-40b1-4cc2-bf84-7684be6d368d] c.s.t.c.ErrorSimulationController - ERROR API HIT | Status: 500 | Message: Internal server error | Timestamp: 2026-12-24T18:13:12.993015900
+2026-12-24 18:13:12.993 [http-nio-8082-exec-4] WARN  [241d1b59-40b1-4cc2-bf84-7684be6d368d] c.s.t.e.GlobalExceptionHandler - HTTP error: status=500, reason=Internal server error
+2026-12-24 18:13:12.995 [http-nio-8082-exec-4] WARN  [241d1b59-40b1-4cc2-bf84-7684be6d368d] o.s.w.s.m.m.a.ExceptionHandlerExceptionResolver - Resolved [org.springframework.web.server.ResponseStatusException: 500 INTERNAL_SERVER_ERROR "Internal server error"]
+2026-12-24 18:13:13.165 [http-nio-8082-exec-8] ERROR [bee1cffa-c356-4eca-8e15-f39f9585ea97] c.s.t.c.ErrorSimulationController - ERROR API HIT | Status: 500 | Message: Internal server error | Timestamp: 2026-12-24T18:13:13.165732500
+2026-12-24 18:13:13.166 [http-nio-8082-exec-8] WARN  [bee1cffa-c356-4eca-8e15-f39f9585ea97] c.s.t.e.GlobalExceptionHandler - HTTP error: status=500, reason=Internal server error
+2026-12-24 18:13:13.166 [http-nio-8082-exec-8] WARN  [bee1cffa-c356-4eca-8e15-f39f9585ea97] o.s.w.s.m.m.a.ExceptionHandlerExceptionResolver - Resolved [org.springframework.web.server.ResponseStatusException: 500 INTERNAL_SERVER_ERROR "Internal server error"]
+2026-12-24 18:13:13.352 [http-nio-8082-exec-6] ERROR [64c0b347-6e39-4960-9c65-0253b0874024] c.s.t.c.ErrorSimulationController - ERROR API HIT | Status: 500 | Message: Internal server error | Timestamp: 2026-12-24T18:13:13.352817800
+2026-12-24 18:13:13.353 [http-nio-8082-exec-6] WARN  [64c0b347-6e39-4960-9c65-0253b0874024] c.s.t.e.GlobalExceptionHandler - HTTP error: status=500, reason=Internal server error
+2026-12-24 18:13:13.355 [http-nio-8082-exec-6] WARN  [64c0b347-6e39-4960-9c65-0253b0874024] o.s.w.s.m.m.a.ExceptionHandlerExceptionResolver - Resolved [org.springframework.web.server.ResponseStatusException: 500 INTERNAL_SERVER_ERROR "Internal server error"]
+2026-12-24 18:13:13.541 [http-nio-8082-exec-7] ERROR [1a0da635-ca93-430d-a9f2-7d9f96241ec8] c.s.t.c.ErrorSimulationController - ERROR API HIT | Status: 500 | Message: Internal server error | Timestamp: 2026-12-24T18:13:13.541796100
+2026-12-24 18:13:13.541 [http-nio-8082-exec-7] WARN  [1a0da635-ca93-430d-a9f2-7d9f96241ec8] c.s.t.e.GlobalExceptionHandler - HTTP error: status=500, reason=Internal server error
+2026-12-24 18:13:13.541 [http-nio-8082-exec-7] WARN  [1a0da635-ca93-430d-a9f2-7d9f96241ec8] o.s.w.s.m.m.a.ExceptionHandlerExceptionResolver - Resolved [org.springframework.web.server.ResponseStatusException: 500 INTERNAL_SERVER_ERROR "Internal server error"]
+2026-12-24 18:13:13.699 [http-nio-8082-exec-10] ERROR [17690b57-6701-4537-90b4-38c0d630a684] c.s.t.c.ErrorSimulationController - ERROR API HIT | Status: 500 | Message: Internal server error | Timestamp: 2026-12-24T18:13:13.699074600
+2026-12-24 18:13:13.699 [http-nio-8082-exec-10] WARN  [17690b57-6701-4537-90b4-38c0d630a684] c.s.t.e.GlobalExceptionHandler - HTTP error: status=500, reason=Internal server error
+2026-12-24 18:13:13.699 [http-nio-8082-exec-10] WARN  [17690b57-6701-4537-90b4-38c0d630a684] o.s.w.s.m.m.a.ExceptionHandlerExceptionResolver - Resolved [org.springframework.web.server.ResponseStatusException: 500 INTERNAL_SERVER_ERROR "Internal server error"]
+2026-12-24 18:13:13.854 [http-nio-8082-exec-9] ERROR [dc31cfa8-f4cd-4c6a-9d02-470cd9b24944] c.s.t.c.ErrorSimulationController - ERROR API HIT | Status: 500 | Message: Internal server error | Timestamp: 2026-12-24T18:13:13.854113100
+2026-12-24 18:13:13.855 [http-nio-8082-exec-9] WARN  [dc31cfa8-f4cd-4c6a-9d02-470cd9b24944] c.s.t.e.GlobalExceptionHandler - HTTP error: status=500, reason=Internal server error
+2026-12-24 18:13:13.855 [http-nio-8082-exec-9] WARN  [dc31cfa8-f4cd-4c6a-9d02-470cd9b24944] o.s.w.s.m.m.a.ExceptionHandlerExceptionResolver - Resolved [org.springframework.web.server.ResponseStatusException: 500 INTERNAL_SERVER_ERROR "Internal server error"]
+2026-12-24 18:13:14.044 [http-nio-8082-exec-1] ERROR [943ef35e-74b0-4e8a-918a-f1c7d97dffeb] c.s.t.c.ErrorSimulationController - ERROR API HIT | Status: 500 | Message: Internal server error | Timestamp: 2026-12-24T18:13:14.044308200
+2026-12-24 18:13:14.045 [http-nio-8082-exec-1] WARN  [943ef35e-74b0-4e8a-918a-f1c7d97dffeb] c.s.t.e.GlobalExceptionHandler - HTTP error: status=500, reason=Internal server error
+2026-12-24 18:13:14.045 [http-nio-8082-exec-1] WARN  [943ef35e-74b0-4e8a-918a-f1c7d97dffeb] o.s.w.s.m.m.a.ExceptionHandlerExceptionResolver - Resolved [org.springframework.web.server.ResponseStatusException: 500 INTERNAL_SERVER_ERROR "Internal server error"]
+2026-12-24 18:13:14.222 [http-nio-8082-exec-2] ERROR [514d0eb7-d70a-44ff-86e3-cde44ad3411a] c.s.t.c.ErrorSimulationController - ERROR API HIT | Status: 500 | Message: Internal server error | Timestamp: 2026-12-24T18:13:14.222347300
+2026-12-24 18:13:14.222 [http-nio-8082-exec-2] WARN  [514d0eb7-d70a-44ff-86e3-cde44ad3411a] c.s.t.e.GlobalExceptionHandler - HTTP error: status=500, reason=Internal server error
+2026-12-24 18:13:14.224 [http-nio-8082-exec-2] WARN  [514d0eb7-d70a-44ff-86e3-cde44ad3411a] o.s.w.s.m.m.a.ExceptionHandlerExceptionResolver - Resolved [org.springframework.web.server.ResponseStatusException: 500 INTERNAL_SERVER_ERROR "Internal server error"]
+2026-12-24 18:13:14.395 [http-nio-8082-exec-3] ERROR [c86d2467-28e0-4a61-a90d-cb11be0ebd57] c.s.t.c.ErrorSimulationController - ERROR API HIT | Status: 500 | Message: Internal server error | Timestamp: 2026-12-24T18:13:14.395846400
+2026-12-24 18:13:14.395 [http-nio-8082-exec-3] WARN  [c86d2467-28e0-4a61-a90d-cb11be0ebd57] c.s.t.e.GlobalExceptionHandler - HTTP error: status=500, reason=Internal server error
+2026-12-24 18:13:14.395 [http-nio-8082-exec-3] WARN  [c86d2467-28e0-4a61-a90d-cb11be0ebd57] o.s.w.s.m.m.a.ExceptionHandlerExceptionResolver - Resolved [org.springframework.web.server.ResponseStatusException: 500 INTERNAL_SERVER_ERROR "Internal server error"]
+2026-12-24 18:13:14.562 [http-nio-8082-exec-5] ERROR [b6d7bf79-72e9-42f7-940f-29b956c7554a] c.s.t.c.ErrorSimulationController - ERROR API HIT | Status: 500 | Message: Internal server error | Timestamp: 2026-12-24T18:13:14.562420600
+2026-12-24 18:13:14.562 [http-nio-8082-exec-5] WARN  [b6d7bf79-72e9-42f7-940f-29b956c7554a] c.s.t.e.GlobalExceptionHandler - HTTP error: status=500, reason=Internal server error
+2026-12-24 18:13:14.562 [http-nio-8082-exec-5] WARN  [b6d7bf79-72e9-42f7-940f-29b956c7554a] o.s.w.s.m.m.a.ExceptionHandlerExceptionResolver - Resolved [org.springframework.web.server.ResponseStatusException: 500 INTERNAL_SERVER_ERROR "Internal server error"]
+2026-12-24 18:13:14.753 [http-nio-8082-exec-4] ERROR [1152fe4d-e746-4d1d-908d-cb2ca3dc1405] c.s.t.c.ErrorSimulationController - ERROR API HIT | Status: 500 | Message: Internal server error | Timestamp: 2026-12-24T18:13:14.753336400
+2026-12-24 18:13:14.754 [http-nio-8082-exec-4] WARN  [1152fe4d-e746-4d1d-908d-cb2ca3dc1405] c.s.t.e.GlobalExceptionHandler - HTTP error: status=500, reason=Internal server error
+2026-12-24 18:13:14.755 [http-nio-8082-exec-4] WARN  [1152fe4d-e746-4d1d-908d-cb2ca3dc1405] o.s.w.s.m.m.a.ExceptionHandlerExceptionResolver - Resolved [org.springframework.web.server.ResponseStatusException: 500 INTERNAL_SERVER_ERROR "Internal server error"]
+2026-12-24 18:13:14.933 [http-nio-8082-exec-8] ERROR [871c92e6-2ae7-48d2-8602-55d134bfdf0d] c.s.t.c.ErrorSimulationController - ERROR API HIT | Status: 500 | Message: Internal server error | Timestamp: 2026-12-24T18:13:14.933684100
+2026-12-24 18:13:14.934 [http-nio-8082-exec-8] WARN  [871c92e6-2ae7-48d2-8602-55d134bfdf0d] c.s.t.e.GlobalExceptionHandler - HTTP error: status=500, reason=Internal server error
+2026-12-24 18:13:14.935 [http-nio-8082-exec-8] WARN  [871c92e6-2ae7-48d2-8602-55d134bfdf0d] o.s.w.s.m.m.a.ExceptionHandlerExceptionResolver - Resolved [org.springframework.web.server.ResponseStatusException: 500 INTERNAL_SERVER_ERROR "Internal server error"]
+2026-12-24 18:13:15.128 [http-nio-8082-exec-6] ERROR [155a615e-29d2-4325-bb17-d608ee3413f6] c.s.t.c.ErrorSimulationController - ERROR API HIT | Status: 500 | Message: Internal server error | Timestamp: 2026-12-24T18:13:15.128425200
+2026-12-24 18:13:15.129 [http-nio-8082-exec-6] WARN  [155a615e-29d2-4325-bb17-d608ee3413f6] c.s.t.e.GlobalExceptionHandler - HTTP error: status=500, reason=Internal server error
+2026-12-24 18:13:15.129 [http-nio-8082-exec-6] WARN  [155a615e-29d2-4325-bb17-d608ee3413f6] o.s.w.s.m.m.a.ExceptionHandlerExceptionResolver - Resolved [org.springframework.web.server.ResponseStatusException: 500 INTERNAL_SERVER_ERROR "Internal server error"]
+2026-12-24 18:13:15.298 [http-nio-8082-exec-7] ERROR [cf8ce236-12be-4994-bd51-bc2dc20c8c8e] c.s.t.c.ErrorSimulationController - ERROR API HIT | Status: 500 | Message: Internal server error | Timestamp: 2026-12-24T18:13:15.298834700
+2026-12-24 18:13:15.298 [http-nio-8082-exec-7] WARN  [cf8ce236-12be-4994-bd51-bc2dc20c8c8e] c.s.t.e.GlobalExceptionHandler - HTTP error: status=500, reason=Internal server error
+2026-12-24 18:13:15.298 [http-nio-8082-exec-7] WARN  [cf8ce236-12be-4994-bd51-bc2dc20c8c8e] o.s.w.s.m.m.a.ExceptionHandlerExceptionResolver - Resolved [org.springframework.web.server.ResponseStatusException: 500 INTERNAL_SERVER_ERROR "Internal server error"]
+2026-12-24 18:13:15.458 [http-nio-8082-exec-10] ERROR [092c9f85-b1df-46f0-a046-f6f792c88569] c.s.t.c.ErrorSimulationController - ERROR API HIT | Status: 500 | Message: Internal server error | Timestamp: 2026-12-24T18:13:15.458191800
+2026-12-24 18:13:15.458 [http-nio-8082-exec-10] WARN  [092c9f85-b1df-46f0-a046-f6f792c88569] c.s.t.e.GlobalExceptionHandler - HTTP error: status=500, reason=Internal server error
+2026-12-24 18:13:15.459 [http-nio-8082-exec-10] WARN  [092c9f85-b1df-46f0-a046-f6f792c88569] o.s.w.s.m.m.a.ExceptionHandlerExceptionResolver - Resolved [org.springframework.web.server.ResponseStatusException: 500 INTERNAL_SERVER_ERROR "Internal server error"]
+2026-12-24 18:13:15.654 [http-nio-8082-exec-9] ERROR [2eed00f3-9596-493e-937b-2d05aaeac010] c.s.t.c.ErrorSimulationController - ERROR API HIT | Status: 500 | Message: Internal server error | Timestamp: 2026-12-24T18:13:15.654983800
+2026-12-24 18:13:15.656 [http-nio-8082-exec-9] WARN  [2eed00f3-9596-493e-937b-2d05aaeac010] c.s.t.e.GlobalExceptionHandler - HTTP error: status=500, reason=Internal server error
+2026-12-24 18:13:15.656 [http-nio-8082-exec-9] WARN  [2eed00f3-9596-493e-937b-2d05aaeac010] o.s.w.s.m.m.a.ExceptionHandlerExceptionResolver - Resolved [org.springframework.web.server.ResponseStatusException: 500 INTERNAL_SERVER_ERROR "Internal server error"]
+2026-12-24 18:13:15.859 [http-nio-8082-exec-1] ERROR [3ed64de2-2350-42fe-8855-31e4d6ce5908] c.s.t.c.ErrorSimulationController - ERROR API HIT | Status: 500 | Message: Internal server error | Timestamp: 2026-12-24T18:13:15.859422600
+2026-12-24 18:13:15.859 [http-nio-8082-exec-1] WARN  [3ed64de2-2350-42fe-8855-31e4d6ce5908] c.s.t.e.GlobalExceptionHandler - HTTP error: status=500, reason=Internal server error
+2026-12-24 18:13:15.860 [http-nio-8082-exec-1] WARN  [3ed64de2-2350-42fe-8855-31e4d6ce5908] o.s.w.s.m.m.a.ExceptionHandlerExceptionResolver - Resolved [org.springframework.web.server.ResponseStatusException: 500 INTERNAL_SERVER_ERROR "Internal server error"]
+2026-12-24 18:13:16.031 [http-nio-8082-exec-2] ERROR [176ebf8a-fb9c-4042-9869-4ba09e352636] c.s.t.c.ErrorSimulationController - ERROR API HIT | Status: 500 | Message: Internal server error | Timestamp: 2026-12-24T18:13:16.031478100
+2026-12-24 18:13:16.032 [http-nio-8082-exec-2] WARN  [176ebf8a-fb9c-4042-9869-4ba09e352636] c.s.t.e.GlobalExceptionHandler - HTTP error: status=500, reason=Internal server error
+2026-12-24 18:13:16.032 [http-nio-8082-exec-2] WARN  [176ebf8a-fb9c-4042-9869-4ba09e352636] o.s.w.s.m.m.a.ExceptionHandlerExceptionResolver - Resolved [org.springframework.web.server.ResponseStatusException: 500 INTERNAL_SERVER_ERROR "Internal server error"]
+2026-12-24 18:13:16.221 [http-nio-8082-exec-3] ERROR [ab2d0216-e96f-4ecc-8174-209003c41ea2] c.s.t.c.ErrorSimulationController - ERROR API HIT | Status: 500 | Message: Internal server error | Timestamp: 2026-12-24T18:13:16.221536300
+2026-12-24 18:13:16.221 [http-nio-8082-exec-3] WARN  [ab2d0216-e96f-4ecc-8174-209003c41ea2] c.s.t.e.GlobalExceptionHandler - HTTP error: status=500, reason=Internal server error
+2026-12-24 18:13:16.221 [http-nio-8082-exec-3] WARN  [ab2d0216-e96f-4ecc-8174-209003c41ea2] o.s.w.s.m.m.a.ExceptionHandlerExceptionResolver - Resolved [org.springframework.web.server.ResponseStatusException: 500 INTERNAL_SERVER_ERROR "Internal server error"]
+2026-12-24 18:13:16.389 [http-nio-8082-exec-5] ERROR [b61ecf77-0565-4627-93b2-dd8e1337cc2f] c.s.t.c.ErrorSimulationController - ERROR API HIT | Status: 500 | Message: Internal server error | Timestamp: 2026-12-24T18:13:16.389024600
+2026-12-24 18:13:16.389 [http-nio-8082-exec-5] WARN  [b61ecf77-0565-4627-93b2-dd8e1337cc2f] c.s.t.e.GlobalExceptionHandler - HTTP error: status=500, reason=Internal server error
+2026-12-24 18:13:16.389 [http-nio-8082-exec-5] WARN  [b61ecf77-0565-4627-93b2-dd8e1337cc2f] o.s.w.s.m.m.a.ExceptionHandlerExceptionResolver - Resolved [org.springframework.web.server.ResponseStatusException: 500 INTERNAL_SERVER_ERROR "Internal server error"]
+2026-12-24 18:13:16.572 [http-nio-8082-exec-4] ERROR [dd13a608-4f6d-4a18-8ed0-0f0d970027a7] c.s.t.c.ErrorSimulationController - ERROR API HIT | Status: 500 | Message: Internal server error | Timestamp: 2026-12-24T18:13:16.572552900
+2026-12-24 18:13:16.572 [http-nio-8082-exec-4] WARN  [dd13a608-4f6d-4a18-8ed0-0f0d970027a7] c.s.t.e.GlobalExceptionHandler - HTTP error: status=500, reason=Internal server error
+2026-12-24 18:13:16.572 [http-nio-8082-exec-4] WARN  [dd13a608-4f6d-4a18-8ed0-0f0d970027a7] o.s.w.s.m.m.a.ExceptionHandlerExceptionResolver - Resolved [org.springframework.web.server.ResponseStatusException: 500 INTERNAL_SERVER_ERROR "Internal server error"]
+2026-12-24 18:13:16.755 [http-nio-8082-exec-8] ERROR [3fb35567-954c-4c8d-9c4d-c30647b8a01e] c.s.t.c.ErrorSimulationController - ERROR API HIT | Status: 500 | Message: Internal server error | Timestamp: 2026-12-24T18:13:16.755515200
+2026-12-24 18:13:16.755 [http-nio-8082-exec-8] WARN  [3fb35567-954c-4c8d-9c4d-c30647b8a01e] c.s.t.e.GlobalExceptionHandler - HTTP error: status=500, reason=Internal server error
+2026-12-24 18:13:16.758 [http-nio-8082-exec-8] WARN  [3fb35567-954c-4c8d-9c4d-c30647b8a01e] o.s.w.s.m.m.a.ExceptionHandlerExceptionResolver - Resolved [org.springframework.web.server.ResponseStatusException: 500 INTERNAL_SERVER_ERROR "Internal server error"]
+2026-12-24 18:13:16.928 [http-nio-8082-exec-6] ERROR [aa446739-a38c-448f-9eb0-ba3c2bc7d4af] c.s.t.c.ErrorSimulationController - ERROR API HIT | Status: 500 | Message: Internal server error | Timestamp: 2026-12-24T18:13:16.928614200
+2026-12-24 18:13:16.930 [http-nio-8082-exec-6] WARN  [aa446739-a38c-448f-9eb0-ba3c2bc7d4af] c.s.t.e.GlobalExceptionHandler - HTTP error: status=500, reason=Internal server error
+2026-12-24 18:13:16.930 [http-nio-8082-exec-6] WARN  [aa446739-a38c-448f-9eb0-ba3c2bc7d4af] o.s.w.s.m.m.a.ExceptionHandlerExceptionResolver - Resolved [org.springframework.web.server.ResponseStatusException: 500 INTERNAL_SERVER_ERROR "Internal server error"]
+2026-12-24 18:13:17.113 [http-nio-8082-exec-7] ERROR [3705b65c-71f1-4457-9bf3-bb9be98778c3] c.s.t.c.ErrorSimulationController - ERROR API HIT | Status: 500 | Message: Internal server error | Timestamp: 2026-12-24T18:13:17.113102
+2026-12-24 18:13:17.113 [http-nio-8082-exec-7] WARN  [3705b65c-71f1-4457-9bf3-bb9be98778c3] c.s.t.e.GlobalExceptionHandler - HTTP error: status=500, reason=Internal server error
+2026-12-24 18:13:17.115 [http-nio-8082-exec-7] WARN  [3705b65c-71f1-4457-9bf3-bb9be98778c3] o.s.w.s.m.m.a.ExceptionHandlerExceptionResolver - Resolved [org.springframework.web.server.ResponseStatusException: 500 INTERNAL_SERVER_ERROR "Internal server error"]
+2026-12-24 18:13:17.332 [http-nio-8082-exec-10] ERROR [aeec5b17-4e0a-435e-8ede-e85d4cd57c3f] c.s.t.c.ErrorSimulationController - ERROR API HIT | Status: 500 | Message: Internal server error | Timestamp: 2026-12-24T18:13:17.332352100
+2026-12-24 18:13:17.334 [http-nio-8082-exec-10] WARN  [aeec5b17-4e0a-435e-8ede-e85d4cd57c3f] c.s.t.e.GlobalExceptionHandler - HTTP error: status=500, reason=Internal server error
+2026-12-24 18:13:17.334 [http-nio-8082-exec-10] WARN  [aeec5b17-4e0a-435e-8ede-e85d4cd57c3f] o.s.w.s.m.m.a.ExceptionHandlerExceptionResolver - Resolved [org.springframework.web.server.ResponseStatusException: 500 INTERNAL_SERVER_ERROR "Internal server error"]
+2026-12-24 18:13:17.987 [http-nio-8082-exec-1] ERROR [a2d9ac44-8897-4d87-92ed-c547ccd87249] c.s.t.c.ErrorSimulationController - ERROR API HIT | Status: 500 | Message: Internal server error | Timestamp: 2026-12-24T18:13:17.987354600
+2026-12-24 18:13:17.989 [http-nio-8082-exec-1] WARN  [a2d9ac44-8897-4d87-92ed-c547ccd87249] c.s.t.e.GlobalExceptionHandler - HTTP error: status=500, reason=Internal server error
+2026-12-24 18:13:17.989 [http-nio-8082-exec-1] WARN  [a2d9ac44-8897-4d87-92ed-c547ccd87249] o.s.w.s.m.m.a.ExceptionHandlerExceptionResolver - Resolved [org.springframework.web.server.ResponseStatusException: 500 INTERNAL_SERVER_ERROR "Internal server error"]
+2026-12-24 18:13:18.193 [http-nio-8082-exec-2] ERROR [dec1e648-73af-472f-90d2-95023145b955] c.s.t.c.ErrorSimulationController - ERROR API HIT | Status: 500 | Message: Internal server error | Timestamp: 2026-12-24T18:13:18.193882800
+2026-12-24 18:13:18.195 [http-nio-8082-exec-2] WARN  [dec1e648-73af-472f-90d2-95023145b955] c.s.t.e.GlobalExceptionHandler - HTTP error: status=500, reason=Internal server error
+2026-12-24 18:13:18.196 [http-nio-8082-exec-2] WARN  [dec1e648-73af-472f-90d2-95023145b955] o.s.w.s.m.m.a.ExceptionHandlerExceptionResolver - Resolved [org.springframework.web.server.ResponseStatusException: 500 INTERNAL_SERVER_ERROR "Internal server error"]
+2026-12-24 18:13:18.398 [http-nio-8082-exec-3] ERROR [150258d4-282f-438f-88d5-3fe63eee3cda] c.s.t.c.ErrorSimulationController - ERROR API HIT | Status: 500 | Message: Internal server error | Timestamp: 2026-12-24T18:13:18.398676900
+2026-12-24 18:13:18.398 [http-nio-8082-exec-3] WARN  [150258d4-282f-438f-88d5-3fe63eee3cda] c.s.t.e.GlobalExceptionHandler - HTTP error: status=500, reason=Internal server error
+2026-12-24 18:13:18.401 [http-nio-8082-exec-3] WARN  [150258d4-282f-438f-88d5-3fe63eee3cda] o.s.w.s.m.m.a.ExceptionHandlerExceptionResolver - Resolved [org.springframework.web.server.ResponseStatusException: 500 INTERNAL_SERVER_ERROR "Internal server error"]
+2026-12-24 18:13:18.594 [http-nio-8082-exec-5] ERROR [20916c9d-8693-4481-b016-c37e84da9fd4] c.s.t.c.ErrorSimulationController - ERROR API HIT | Status: 500 | Message: Internal server error | Timestamp: 2026-12-24T18:13:18.594579300
+2026-12-24 18:13:18.595 [http-nio-8082-exec-5] WARN  [20916c9d-8693-4481-b016-c37e84da9fd4] c.s.t.e.GlobalExceptionHandler - HTTP error: status=500, reason=Internal server error
+2026-12-24 18:13:18.595 [http-nio-8082-exec-5] WARN  [20916c9d-8693-4481-b016-c37e84da9fd4] o.s.w.s.m.m.a.ExceptionHandlerExceptionResolver - Resolved [org.springframework.web.server.ResponseStatusException: 500 INTERNAL_SERVER_ERROR "Internal server error"]
+2026-12-24 18:13:18.770 [http-nio-8082-exec-4] ERROR [1031fe3b-4283-42b0-899c-d4bf74424af7] c.s.t.c.ErrorSimulationController - ERROR API HIT | Status: 500 | Message: Internal server error | Timestamp: 2026-12-24T18:13:18.770847200
+2026-12-24 18:13:18.770 [http-nio-8082-exec-4] WARN  [1031fe3b-4283-42b0-899c-d4bf74424af7] c.s.t.e.GlobalExceptionHandler - HTTP error: status=500, reason=Internal server error
+2026-12-24 18:13:18.770 [http-nio-8082-exec-4] WARN  [1031fe3b-4283-42b0-899c-d4bf74424af7] o.s.w.s.m.m.a.ExceptionHandlerExceptionResolver - Resolved [org.springframework.web.server.ResponseStatusException: 500 INTERNAL_SERVER_ERROR "Internal server error"]
+2026-12-24 18:13:18.942 [http-nio-8082-exec-8] ERROR [e57f2d42-cdd1-4714-8a47-79877d90624b] c.s.t.c.ErrorSimulationController - ERROR API HIT | Status: 500 | Message: Internal server error | Timestamp: 2026-12-24T18:13:18.942220200
+2026-12-24 18:13:18.942 [http-nio-8082-exec-8] WARN  [e57f2d42-cdd1-4714-8a47-79877d90624b] c.s.t.e.GlobalExceptionHandler - HTTP error: status=500, reason=Internal server error
+2026-12-24 18:13:18.944 [http-nio-8082-exec-8] WARN  [e57f2d42-cdd1-4714-8a47-79877d90624b] o.s.w.s.m.m.a.ExceptionHandlerExceptionResolver - Resolved [org.springframework.web.server.ResponseStatusException: 500 INTERNAL_SERVER_ERROR "Internal server error"]
+2026-12-24 18:13:19.128 [http-nio-8082-exec-6] ERROR [8647e207-81a0-4d94-8361-0aa6bae982d8] c.s.t.c.ErrorSimulationController - ERROR API HIT | Status: 500 | Message: Internal server error | Timestamp: 2026-12-24T18:13:19.128513200
+2026-12-24 18:13:19.128 [http-nio-8082-exec-6] WARN  [8647e207-81a0-4d94-8361-0aa6bae982d8] c.s.t.e.GlobalExceptionHandler - HTTP error: status=500, reason=Internal server error
+2026-12-24 18:13:19.130 [http-nio-8082-exec-6] WARN  [8647e207-81a0-4d94-8361-0aa6bae982d8] o.s.w.s.m.m.a.ExceptionHandlerExceptionResolver - Resolved [org.springframework.web.server.ResponseStatusException: 500 INTERNAL_SERVER_ERROR "Internal server error"]
+2026-12-24 18:13:19.323 [http-nio-8082-exec-7] ERROR [424152b6-fffa-45bf-b1d9-1b9e85bbcd58] c.s.t.c.ErrorSimulationController - ERROR API HIT | Status: 500 | Message: Internal server error | Timestamp: 2026-12-24T18:13:19.323566300
+2026-12-24 18:13:19.323 [http-nio-8082-exec-7] WARN  [424152b6-fffa-45bf-b1d9-1b9e85bbcd58] c.s.t.e.GlobalExceptionHandler - HTTP error: status=500, reason=Internal server error
+2026-12-24 18:13:19.323 [http-nio-8082-exec-7] WARN  [424152b6-fffa-45bf-b1d9-1b9e85bbcd58] o.s.w.s.m.m.a.ExceptionHandlerExceptionResolver - Resolved [org.springframework.web.server.ResponseStatusException: 500 INTERNAL_SERVER_ERROR "Internal server error"]
+2026-12-24 18:13:19.488 [http-nio-8082-exec-10] ERROR [eeb9e656-1b31-4262-a438-33cccfbdeee9] c.s.t.c.ErrorSimulationController - ERROR API HIT | Status: 500 | Message: Internal server error | Timestamp: 2026-12-24T18:13:19.488970300
+2026-12-24 18:13:19.489 [http-nio-8082-exec-10] WARN  [eeb9e656-1b31-4262-a438-33cccfbdeee9] c.s.t.e.GlobalExceptionHandler - HTTP error: status=500, reason=Internal server error
+2026-12-24 18:13:19.489 [http-nio-8082-exec-10] WARN  [eeb9e656-1b31-4262-a438-33cccfbdeee9] o.s.w.s.m.m.a.ExceptionHandlerExceptionResolver - Resolved [org.springframework.web.server.ResponseStatusException: 500 INTERNAL_SERVER_ERROR "Internal server error"]
+2026-12-24 18:13:19.698 [http-nio-8082-exec-9] ERROR [436169c5-1fc3-4f52-99d4-775d9e01ec51] c.s.t.c.ErrorSimulationController - ERROR API HIT | Status: 500 | Message: Internal server error | Timestamp: 2026-12-24T18:13:19.698448200
+2026-12-24 18:13:19.698 [http-nio-8082-exec-9] WARN  [436169c5-1fc3-4f52-99d4-775d9e01ec51] c.s.t.e.GlobalExceptionHandler - HTTP error: status=500, reason=Internal server error
+2026-12-24 18:13:19.698 [http-nio-8082-exec-9] WARN  [436169c5-1fc3-4f52-99d4-775d9e01ec51] o.s.w.s.m.m.a.ExceptionHandlerExceptionResolver - Resolved [org.springframework.web.server.ResponseStatusException: 500 INTERNAL_SERVER_ERROR "Internal server error"]
+2026-12-24 18:13:19.898 [http-nio-8082-exec-1] ERROR [47b47612-910a-4780-8bc6-b8774a313589] c.s.t.c.ErrorSimulationController - ERROR API HIT | Status: 500 | Message: Internal server error | Timestamp: 2026-12-24T18:13:19.898172500
+2026-12-24 18:13:19.899 [http-nio-8082-exec-1] WARN  [47b47612-910a-4780-8bc6-b8774a313589] c.s.t.e.GlobalExceptionHandler - HTTP error: status=500, reason=Internal server error
+2026-12-24 18:13:19.900 [http-nio-8082-exec-1] WARN  [47b47612-910a-4780-8bc6-b8774a313589] o.s.w.s.m.m.a.ExceptionHandlerExceptionResolver - Resolved [org.springframework.web.server.ResponseStatusException: 500 INTERNAL_SERVER_ERROR "Internal server error"]
+2026-12-24 18:13:20.111 [http-nio-8082-exec-2] ERROR [3f6aa96f-8b70-4715-bb7f-9aeb4837d360] c.s.t.c.ErrorSimulationController - ERROR API HIT | Status: 500 | Message: Internal server error | Timestamp: 2026-12-24T18:13:20.111739300
+2026-12-24 18:13:20.111 [http-nio-8082-exec-2] WARN  [3f6aa96f-8b70-4715-bb7f-9aeb4837d360] c.s.t.e.GlobalExceptionHandler - HTTP error: status=500, reason=Internal server error
+2026-12-24 18:13:20.111 [http-nio-8082-exec-2] WARN  [3f6aa96f-8b70-4715-bb7f-9aeb4837d360] o.s.w.s.m.m.a.ExceptionHandlerExceptionResolver - Resolved [org.springframework.web.server.ResponseStatusException: 500 INTERNAL_SERVER_ERROR "Internal server error"]
+2026-12-24 18:13:20.320 [http-nio-8082-exec-3] ERROR [eb94f694-ff06-4a1e-9432-a9e5f711579a] c.s.t.c.ErrorSimulationController - ERROR API HIT | Status: 500 | Message: Internal server error | Timestamp: 2026-12-24T18:13:20.320885300
+2026-12-24 18:13:20.322 [http-nio-8082-exec-3] WARN  [eb94f694-ff06-4a1e-9432-a9e5f711579a] c.s.t.e.GlobalExceptionHandler - HTTP error: status=500, reason=Internal server error
+2026-12-24 18:13:20.322 [http-nio-8082-exec-3] WARN  [eb94f694-ff06-4a1e-9432-a9e5f711579a] o.s.w.s.m.m.a.ExceptionHandlerExceptionResolver - Resolved [org.springframework.web.server.ResponseStatusException: 500 INTERNAL_SERVER_ERROR "Internal server error"]
+2026-12-24 18:13:20.493 [http-nio-8082-exec-5] ERROR [0f2da1a5-e238-4967-bd5e-39029c4e6099] c.s.t.c.ErrorSimulationController - ERROR API HIT | Status: 500 | Message: Internal server error | Timestamp: 2026-12-24T18:13:20.493059
+2026-12-24 18:13:20.494 [http-nio-8082-exec-5] WARN  [0f2da1a5-e238-4967-bd5e-39029c4e6099] c.s.t.e.GlobalExceptionHandler - HTTP error: status=500, reason=Internal server error
+2026-12-24 18:13:20.494 [http-nio-8082-exec-5] WARN  [0f2da1a5-e238-4967-bd5e-39029c4e6099] o.s.w.s.m.m.a.ExceptionHandlerExceptionResolver - Resolved [org.springframework.web.server.ResponseStatusException: 500 INTERNAL_SERVER_ERROR "Internal server error"]
+2026-12-24 18:13:20.687 [http-nio-8082-exec-4] ERROR [77cb55b4-6a5e-4383-bf77-c5f1879f7789] c.s.t.c.ErrorSimulationController - ERROR API HIT | Status: 500 | Message: Internal server error | Timestamp: 2026-12-24T18:13:20.687087
+2026-12-24 18:13:20.687 [http-nio-8082-exec-4] WARN  [77cb55b4-6a5e-4383-bf77-c5f1879f7789] c.s.t.e.GlobalExceptionHandler - HTTP error: status=500, reason=Internal server error
+2026-12-24 18:13:20.689 [http-nio-8082-exec-4] WARN  [77cb55b4-6a5e-4383-bf77-c5f1879f7789] o.s.w.s.m.m.a.ExceptionHandlerExceptionResolver - Resolved [org.springframework.web.server.ResponseStatusException: 500 INTERNAL_SERVER_ERROR "Internal server error"]
+2026-12-24 18:13:20.884 [http-nio-8082-exec-8] ERROR [5aa91c7e-59ae-4595-a7af-6b4751a32279] c.s.t.c.ErrorSimulationController - ERROR API HIT | Status: 500 | Message: Internal server error | Timestamp: 2026-12-24T18:13:20.884777900
+2026-12-24 18:13:20.886 [http-nio-8082-exec-8] WARN  [5aa91c7e-59ae-4595-a7af-6b4751a32279] c.s.t.e.GlobalExceptionHandler - HTTP error: status=500, reason=Internal server error
+2026-12-24 18:13:20.886 [http-nio-8082-exec-8] WARN  [5aa91c7e-59ae-4595-a7af-6b4751a32279] o.s.w.s.m.m.a.ExceptionHandlerExceptionResolver - Resolved [org.springframework.web.server.ResponseStatusException: 500 INTERNAL_SERVER_ERROR "Internal server error"]
+2026-12-24 18:13:21.084 [http-nio-8082-exec-6] ERROR [39ad695c-45b5-4080-97e6-362e3c6ffb61] c.s.t.c.ErrorSimulationController - ERROR API HIT | Status: 500 | Message: Internal server error | Timestamp: 2026-12-24T18:13:21.084750
+2026-12-24 18:13:21.086 [http-nio-8082-exec-6] WARN  [39ad695c-45b5-4080-97e6-362e3c6ffb61] c.s.t.e.GlobalExceptionHandler - HTTP error: status=500, reason=Internal server error
+2026-12-24 18:13:21.086 [http-nio-8082-exec-6] WARN  [39ad695c-45b5-4080-97e6-362e3c6ffb61] o.s.w.s.m.m.a.ExceptionHandlerExceptionResolver - Resolved [org.springframework.web.server.ResponseStatusException: 500 INTERNAL_SERVER_ERROR "Internal server error"]
+2026-12-24 18:13:21.304 [http-nio-8082-exec-7] ERROR [e0a5c2e0-6ce7-4a58-8e6d-35f2b45c4c8f] c.s.t.c.ErrorSimulationController - ERROR API HIT | Status: 500 | Message: Internal server error | Timestamp: 2026-12-24T18:13:21.304675600
+2026-12-24 18:13:21.305 [http-nio-8082-exec-7] WARN  [e0a5c2e0-6ce7-4a58-8e6d-35f2b45c4c8f] c.s.t.e.GlobalExceptionHandler - HTTP error: status=500, reason=Internal server error
+2026-12-24 18:13:21.305 [http-nio-8082-exec-7] WARN  [e0a5c2e0-6ce7-4a58-8e6d-35f2b45c4c8f] o.s.w.s.m.m.a.ExceptionHandlerExceptionResolver - Resolved [org.springframework.web.server.ResponseStatusException: 500 INTERNAL_SERVER_ERROR "Internal server error"]
+2026-12-24 18:13:21.474 [http-nio-8082-exec-10] ERROR [0a7c5686-6ce7-43de-8324-4a9467d0d59d] c.s.t.c.ErrorSimulationController - ERROR API HIT | Status: 500 | Message: Internal server error | Timestamp: 2026-12-24T18:13:21.474735800
+2026-12-24 18:13:21.476 [http-nio-8082-exec-10] WARN  [0a7c5686-6ce7-43de-8324-4a9467d0d59d] c.s.t.e.GlobalExceptionHandler - HTTP error: status=500, reason=Internal server error
+2026-12-24 18:13:21.476 [http-nio-8082-exec-10] WARN  [0a7c5686-6ce7-43de-8324-4a9467d0d59d] o.s.w.s.m.m.a.ExceptionHandlerExceptionResolver - Resolved [org.springframework.web.server.ResponseStatusException: 500 INTERNAL_SERVER_ERROR "Internal server error"]
+2026-12-24 18:13:21.667 [http-nio-8082-exec-9] ERROR [373730f6-2df2-4a7e-8658-531d1338d40b] c.s.t.c.ErrorSimulationController - ERROR API HIT | Status: 500 | Message: Internal server error | Timestamp: 2026-12-24T18:13:21.667309400
+2026-12-24 18:13:21.667 [http-nio-8082-exec-9] WARN  [373730f6-2df2-4a7e-8658-531d1338d40b] c.s.t.e.GlobalExceptionHandler - HTTP error: status=500, reason=Internal server error
+2026-12-24 18:13:21.667 [http-nio-8082-exec-9] WARN  [373730f6-2df2-4a7e-8658-531d1338d40b] o.s.w.s.m.m.a.ExceptionHandlerExceptionResolver - Resolved [org.springframework.web.server.ResponseStatusException: 500 INTERNAL_SERVER_ERROR "Internal server error"]
+2026-12-24 18:13:21.844 [http-nio-8082-exec-1] ERROR [783e2d35-2440-433c-bf3c-a34956f2dd98] c.s.t.c.ErrorSimulationController - ERROR API HIT | Status: 500 | Message: Internal server error | Timestamp: 2026-12-24T18:13:21.844910200
+2026-12-24 18:13:21.844 [http-nio-8082-exec-1] WARN  [783e2d35-2440-433c-bf3c-a34956f2dd98] c.s.t.e.GlobalExceptionHandler - HTTP error: status=500, reason=Internal server error
+2026-12-24 18:13:21.844 [http-nio-8082-exec-1] WARN  [783e2d35-2440-433c-bf3c-a34956f2dd98] o.s.w.s.m.m.a.ExceptionHandlerExceptionResolver - Resolved [org.springframework.web.server.ResponseStatusException: 500 INTERNAL_SERVER_ERROR "Internal server error"]
+2026-12-24 18:13:22.056 [http-nio-8082-exec-2] ERROR [437c0b69-800f-43ff-b0fe-1ede8cbceb50] c.s.t.c.ErrorSimulationController - ERROR API HIT | Status: 500 | Message: Internal server error | Timestamp: 2026-12-24T18:13:22.056500500
+2026-12-24 18:13:22.059 [http-nio-8082-exec-2] WARN  [437c0b69-800f-43ff-b0fe-1ede8cbceb50] c.s.t.e.GlobalExceptionHandler - HTTP error: status=500, reason=Internal server error
+2026-12-24 18:13:22.059 [http-nio-8082-exec-2] WARN  [437c0b69-800f-43ff-b0fe-1ede8cbceb50] o.s.w.s.m.m.a.ExceptionHandlerExceptionResolver - Resolved [org.springframework.web.server.ResponseStatusException: 500 INTERNAL_SERVER_ERROR "Internal server error"]
+2026-12-24 18:15:38.477 [http-nio-8082-exec-2] ERROR [3d232ea8-b496-414e-bdb9-cbf2327d45a6] c.s.t.c.ErrorSimulationController - ERROR API HIT | Status: 400 | Message: Invalid request parameters | Timestamp: 2026-12-24T18:15:38.477134800
+2026-12-24 18:15:38.477 [http-nio-8082-exec-2] WARN  [3d232ea8-b496-414e-bdb9-cbf2327d45a6] c.s.t.e.GlobalExceptionHandler - HTTP error: status=400, reason=Invalid request parameters
+2026-12-24 18:15:38.478 [http-nio-8082-exec-2] WARN  [3d232ea8-b496-414e-bdb9-cbf2327d45a6] o.s.w.s.m.m.a.ExceptionHandlerExceptionResolver - Resolved [org.springframework.web.server.ResponseStatusException: 400 BAD_REQUEST "Invalid request parameters"]
+2026-12-24 18:15:40.089 [http-nio-8082-exec-3] ERROR [4c534a4a-4a92-4c99-9861-bdc6a050626f] c.s.t.c.ErrorSimulationController - ERROR API HIT | Status: 400 | Message: Invalid request parameters | Timestamp: 2026-12-24T18:15:40.089341100
+2026-12-24 18:15:40.089 [http-nio-8082-exec-3] WARN  [4c534a4a-4a92-4c99-9861-bdc6a050626f] c.s.t.e.GlobalExceptionHandler - HTTP error: status=400, reason=Invalid request parameters
+2026-12-24 18:15:40.091 [http-nio-8082-exec-3] WARN  [4c534a4a-4a92-4c99-9861-bdc6a050626f] o.s.w.s.m.m.a.ExceptionHandlerExceptionResolver - Resolved [org.springframework.web.server.ResponseStatusException: 400 BAD_REQUEST "Invalid request parameters"]
+2026-12-24 18:15:40.875 [http-nio-8082-exec-5] ERROR [90fb3705-ab78-41ed-866f-e99046a5ad7a] c.s.t.c.ErrorSimulationController - ERROR API HIT | Status: 400 | Message: Invalid request parameters | Timestamp: 2026-12-24T18:15:40.875313
+2026-12-24 18:15:40.875 [http-nio-8082-exec-5] WARN  [90fb3705-ab78-41ed-866f-e99046a5ad7a] c.s.t.e.GlobalExceptionHandler - HTTP error: status=400, reason=Invalid request parameters
+2026-12-24 18:15:40.877 [http-nio-8082-exec-5] WARN  [90fb3705-ab78-41ed-866f-e99046a5ad7a] o.s.w.s.m.m.a.ExceptionHandlerExceptionResolver - Resolved [org.springframework.web.server.ResponseStatusException: 400 BAD_REQUEST "Invalid request parameters"]
+2026-12-24 18:15:46.620 [http-nio-8082-exec-4] ERROR [7d714df3-faf4-41ce-9a8c-62f9dd05ccd4] c.s.t.c.ErrorSimulationController - ERROR API HIT | Status: 400 | Message: Invalid request parameters | Timestamp: 2026-12-24T18:15:46.620485800
+2026-12-24 18:15:46.620 [http-nio-8082-exec-4] WARN  [7d714df3-faf4-41ce-9a8c-62f9dd05ccd4] c.s.t.e.GlobalExceptionHandler - HTTP error: status=400, reason=Invalid request parameters
+2026-12-24 18:15:46.620 [http-nio-8082-exec-4] WARN  [7d714df3-faf4-41ce-9a8c-62f9dd05ccd4] o.s.w.s.m.m.a.ExceptionHandlerExceptionResolver - Resolved [org.springframework.web.server.ResponseStatusException: 400 BAD_REQUEST "Invalid request parameters"]
+2026-12-24 18:15:46.840 [http-nio-8082-exec-8] ERROR [e12f5bf9-a894-4f26-aab2-32f2571cadfe] c.s.t.c.ErrorSimulationController - ERROR API HIT | Status: 400 | Message: Invalid request parameters | Timestamp: 2026-12-24T18:15:46.840956500
+2026-12-24 18:15:46.840 [http-nio-8082-exec-8] WARN  [e12f5bf9-a894-4f26-aab2-32f2571cadfe] c.s.t.e.GlobalExceptionHandler - HTTP error: status=400, reason=Invalid request parameters
+2026-12-24 18:15:46.840 [http-nio-8082-exec-8] WARN  [e12f5bf9-a894-4f26-aab2-32f2571cadfe] o.s.w.s.m.m.a.ExceptionHandlerExceptionResolver - Resolved [org.springframework.web.server.ResponseStatusException: 400 BAD_REQUEST "Invalid request parameters"]
+2026-12-24 18:15:46.993 [http-nio-8082-exec-6] ERROR [ce1cd941-f00b-495b-92d9-673102a390a4] c.s.t.c.ErrorSimulationController - ERROR API HIT | Status: 400 | Message: Invalid request parameters | Timestamp: 2026-12-24T18:15:46.993491600
+2026-12-24 18:15:46.993 [http-nio-8082-exec-6] WARN  [ce1cd941-f00b-495b-92d9-673102a390a4] c.s.t.e.GlobalExceptionHandler - HTTP error: status=400, reason=Invalid request parameters
+2026-12-24 18:15:46.993 [http-nio-8082-exec-6] WARN  [ce1cd941-f00b-495b-92d9-673102a390a4] o.s.w.s.m.m.a.ExceptionHandlerExceptionResolver - Resolved [org.springframework.web.server.ResponseStatusException: 400 BAD_REQUEST "Invalid request parameters"]
+2026-12-24 18:15:47.170 [http-nio-8082-exec-7] ERROR [6d87ae4f-be98-471b-a628-18c487017442] c.s.t.c.ErrorSimulationController - ERROR API HIT | Status: 400 | Message: Invalid request parameters | Timestamp: 2026-12-24T18:15:47.170074700
+2026-12-24 18:15:47.170 [http-nio-8082-exec-7] WARN  [6d87ae4f-be98-471b-a628-18c487017442] c.s.t.e.GlobalExceptionHandler - HTTP error: status=400, reason=Invalid request parameters
+2026-12-24 18:15:47.172 [http-nio-8082-exec-7] WARN  [6d87ae4f-be98-471b-a628-18c487017442] o.s.w.s.m.m.a.ExceptionHandlerExceptionResolver - Resolved [org.springframework.web.server.ResponseStatusException: 400 BAD_REQUEST "Invalid request parameters"]
+2026-12-24 18:15:47.361 [http-nio-8082-exec-10] ERROR [8d262e5f-8183-4852-8042-1110f2221be8] c.s.t.c.ErrorSimulationController - ERROR API HIT | Status: 400 | Message: Invalid request parameters | Timestamp: 2026-12-24T18:15:47.361113200
+2026-12-24 18:15:47.361 [http-nio-8082-exec-10] WARN  [8d262e5f-8183-4852-8042-1110f2221be8] c.s.t.e.GlobalExceptionHandler - HTTP error: status=400, reason=Invalid request parameters
+2026-12-24 18:15:47.362 [http-nio-8082-exec-10] WARN  [8d262e5f-8183-4852-8042-1110f2221be8] o.s.w.s.m.m.a.ExceptionHandlerExceptionResolver - Resolved [org.springframework.web.server.ResponseStatusException: 400 BAD_REQUEST "Invalid request parameters"]
+2026-12-24 18:15:47.528 [http-nio-8082-exec-9] ERROR [63ea5628-48ef-426b-aead-2628cd240e98] c.s.t.c.ErrorSimulationController - ERROR API HIT | Status: 400 | Message: Invalid request parameters | Timestamp: 2026-12-24T18:15:47.528111200
+2026-12-24 18:15:47.528 [http-nio-8082-exec-9] WARN  [63ea5628-48ef-426b-aead-2628cd240e98] c.s.t.e.GlobalExceptionHandler - HTTP error: status=400, reason=Invalid request parameters
+2026-12-24 18:15:47.529 [http-nio-8082-exec-9] WARN  [63ea5628-48ef-426b-aead-2628cd240e98] o.s.w.s.m.m.a.ExceptionHandlerExceptionResolver - Resolved [org.springframework.web.server.ResponseStatusException: 400 BAD_REQUEST "Invalid request parameters"]
+2026-12-24 18:15:47.678 [http-nio-8082-exec-1] ERROR [7beef217-15cd-42f1-bf4c-5ed72f2b5d78] c.s.t.c.ErrorSimulationController - ERROR API HIT | Status: 400 | Message: Invalid request parameters | Timestamp: 2026-12-24T18:15:47.678239500
+2026-12-24 18:15:47.678 [http-nio-8082-exec-1] WARN  [7beef217-15cd-42f1-bf4c-5ed72f2b5d78] c.s.t.e.GlobalExceptionHandler - HTTP error: status=400, reason=Invalid request parameters
+2026-12-24 18:15:47.678 [http-nio-8082-exec-1] WARN  [7beef217-15cd-42f1-bf4c-5ed72f2b5d78] o.s.w.s.m.m.a.ExceptionHandlerExceptionResolver - Resolved [org.springframework.web.server.ResponseStatusException: 400 BAD_REQUEST "Invalid request parameters"]
+2026-12-24 18:15:47.905 [http-nio-8082-exec-3] ERROR [288f2421-6d50-442c-a4ea-2bf49e76a4ac] c.s.t.c.ErrorSimulationController - ERROR API HIT | Status: 400 | Message: Invalid request parameters | Timestamp: 2026-12-24T18:15:47.905748400
+2026-12-24 18:15:47.905 [http-nio-8082-exec-3] WARN  [288f2421-6d50-442c-a4ea-2bf49e76a4ac] c.s.t.e.GlobalExceptionHandler - HTTP error: status=400, reason=Invalid request parameters
+2026-12-24 18:15:47.908 [http-nio-8082-exec-3] WARN  [288f2421-6d50-442c-a4ea-2bf49e76a4ac] o.s.w.s.m.m.a.ExceptionHandlerExceptionResolver - Resolved [org.springframework.web.server.ResponseStatusException: 400 BAD_REQUEST "Invalid request parameters"]
+2026-12-24 18:29:21.807 [File Watcher] INFO  [] o.s.b.d.a.LocalDevToolsAutoConfiguration$RestartingClassPathChangeChangedEventListener - Restarting due to 1 class path change (0 additions, 0 deletions, 1 modification)
+2026-12-24 18:29:21.926 [Thread-5] INFO  [] o.s.o.j.LocalContainerEntityManagerFactoryBean - Closing JPA EntityManagerFactory for persistence unit 'default'
+2026-12-24 18:29:21.964 [Thread-5] INFO  [] com.zaxxer.hikari.HikariDataSource - StudentHikariPool - Shutdown initiated...
+2026-12-24 18:29:21.981 [Thread-5] INFO  [] com.zaxxer.hikari.HikariDataSource - StudentHikariPool - Shutdown completed.
+2026-12-24 18:29:22.331 [restartedMain] INFO  [] c.sd.tech.DemoBooksListApplication - Starting DemoBooksListApplication using Java 17.0.7 with PID 34996 (D:\SD-Works\demo-book-list\target\classes started by Lenovo in D:\SD-Works\demo-book-list)
+2026-12-24 18:29:22.331 [restartedMain] DEBUG [] c.sd.tech.DemoBooksListApplication - Running with Spring Boot v3.2.2, Spring v6.1.3
+2026-12-24 18:29:22.331 [restartedMain] INFO  [] c.sd.tech.DemoBooksListApplication - The following 1 profile is active: "sre-lab"
+2026-12-24 18:29:22.911 [restartedMain] INFO  [] o.s.d.r.c.RepositoryConfigurationDelegate - Bootstrapping Spring Data JPA repositories in DEFAULT mode.
+2026-12-24 18:29:22.926 [restartedMain] INFO  [] o.s.d.r.c.RepositoryConfigurationDelegate - Finished Spring Data repository scanning in 14 ms. Found 1 JPA repository interface.
+2026-12-24 18:29:23.339 [restartedMain] INFO  [] o.s.b.w.e.tomcat.TomcatWebServer - Tomcat initialized with port 8082 (http)
+2026-12-24 18:29:23.340 [restartedMain] INFO  [] o.a.catalina.core.StandardService - Starting service [Tomcat]
+2026-12-24 18:29:23.340 [restartedMain] INFO  [] o.a.catalina.core.StandardEngine - Starting Servlet engine: [Apache Tomcat/10.1.18]
+2026-12-24 18:29:23.397 [restartedMain] INFO  [] o.a.c.c.C.[Tomcat].[localhost].[/] - Initializing Spring embedded WebApplicationContext
+2026-12-24 18:29:23.397 [restartedMain] INFO  [] o.s.b.w.s.c.ServletWebServerApplicationContext - Root WebApplicationContext: initialization completed in 1062 ms
+2026-12-24 18:29:23.850 [restartedMain] DEBUG [] c.s.t.controller.CorrelationIdFilter - Filter 'correlationIdFilter' configured for use
+2026-12-24 18:29:23.850 [restartedMain] DEBUG [] c.s.tech.controller.SloMetricsFilter - Filter 'sloMetricsFilter' configured for use
+2026-12-24 18:29:23.851 [restartedMain] DEBUG [] c.s.t.f.RequestCorrelationFilter - Filter 'requestCorrelationFilter' configured for use
+2026-12-24 18:29:23.982 [restartedMain] INFO  [] o.h.jpa.internal.util.LogHelper - HHH000204: Processing PersistenceUnitInfo [name: default]
+2026-12-24 18:29:23.988 [restartedMain] INFO  [] o.h.c.i.RegionFactoryInitiator - HHH000026: Second-level cache disabled
+2026-12-24 18:29:23.995 [restartedMain] INFO  [] o.s.o.j.p.SpringPersistenceUnitInfo - No LoadTimeWeaver setup: ignoring JPA class transformer
+2026-12-24 18:29:23.997 [restartedMain] INFO  [] com.zaxxer.hikari.HikariDataSource - StudentHikariPool - Starting...
+2026-12-24 18:29:24.160 [restartedMain] INFO  [] com.zaxxer.hikari.pool.HikariPool - StudentHikariPool - Added connection com.mysql.cj.jdbc.ConnectionImpl@232bdf35
+2026-12-24 18:29:24.160 [restartedMain] INFO  [] com.zaxxer.hikari.HikariDataSource - StudentHikariPool - Start completed.
+2026-12-24 18:29:24.164 [restartedMain] WARN  [] org.hibernate.orm.deprecation - HHH90000025: MySQLDialect does not need to be specified explicitly using 'hibernate.dialect' (remove the property setting and it will be selected by default)
+2026-12-24 18:29:24.218 [restartedMain] INFO  [] o.h.e.t.j.p.i.JtaPlatformInitiator - HHH000489: No JTA platform available (set 'hibernate.transaction.jta.platform' to enable JTA platform integration)
+2026-12-24 18:29:24.312 [restartedMain] INFO  [] o.s.o.j.LocalContainerEntityManagerFactoryBean - Initialized JPA EntityManagerFactory for persistence unit 'default'
+2026-12-24 18:29:25.418 [restartedMain] WARN  [] o.s.b.a.o.j.JpaBaseConfiguration$JpaWebConfiguration - spring.jpa.open-in-view is enabled by default. Therefore, database queries may be performed during view rendering. Explicitly configure spring.jpa.open-in-view to disable this warning
+2026-12-24 18:29:26.916 [restartedMain] INFO  [] o.s.b.d.a.OptionalLiveReloadServer - LiveReload server is running on port 35729
+2026-12-24 18:29:26.934 [restartedMain] INFO  [] o.s.b.a.e.web.EndpointLinksResolver - Exposing 8 endpoint(s) beneath base path '/actuator'
+2026-12-24 18:29:27.003 [restartedMain] INFO  [] o.s.b.w.e.tomcat.TomcatWebServer - Tomcat started on port 8082 (http) with context path ''
+2026-12-24 18:29:27.017 [restartedMain] INFO  [] c.sd.tech.DemoBooksListApplication - Started DemoBooksListApplication in 4.741 seconds (process running for 1389.765)
+2026-12-24 18:29:27.025 [restartedMain] INFO  [] o.s.b.d.a.ConditionEvaluationDeltaLoggingListener - Condition evaluation delta:
 
-Error starting ApplicationContext. To display the condition evaluation report re-run your application with 'debug' enabled.
-2026-12-09 18:10:49.605 [main] ERROR [] o.s.boot.SpringApplication - Application run failed
-org.springframework.beans.factory.BeanCreationException: Error creating bean with name 'entityManagerFactory' defined in class path resource [org/springframework/boot/autoconfigure/orm/jpa/HibernateJpaConfiguration.class]: [PersistenceUnit: default] Unable to build Hibernate SessionFactory; nested exception is org.hibernate.exception.SQLGrammarException: Unable to build DatabaseInformation [Unknown table 'SEQUENCES' in information_schema] [n/a]
-	at org.springframework.beans.factory.support.AbstractAutowireCapableBeanFactory.initializeBean(AbstractAutowireCapableBeanFactory.java:1773)
-	at org.springframework.beans.factory.support.AbstractAutowireCapableBeanFactory.doCreateBean(AbstractAutowireCapableBeanFactory.java:599)
-	at org.springframework.beans.factory.support.AbstractAutowireCapableBeanFactory.createBean(AbstractAutowireCapableBeanFactory.java:521)
-	at org.springframework.beans.factory.support.AbstractBeanFactory.lambda$doGetBean$0(AbstractBeanFactory.java:325)
-	at org.springframework.beans.factory.support.DefaultSingletonBeanRegistry.getSingleton(DefaultSingletonBeanRegistry.java:234)
-	at org.springframework.beans.factory.support.AbstractBeanFactory.doGetBean(AbstractBeanFactory.java:323)
-	at org.springframework.beans.factory.support.AbstractBeanFactory.getBean(AbstractBeanFactory.java:199)
-	at org.springframework.context.support.AbstractApplicationContext.getBean(AbstractApplicationContext.java:1231)
-	at org.springframework.context.support.AbstractApplicationContext.finishBeanFactoryInitialization(AbstractApplicationContext.java:949)
-	at org.springframework.context.support.AbstractApplicationContext.refresh(AbstractApplicationContext.java:624)
-	at org.springframework.boot.SpringApplication.refresh(SpringApplication.java:754)
-	at org.springframework.boot.SpringApplication.refreshContext(SpringApplication.java:456)
-	at org.springframework.boot.SpringApplication.run(SpringApplication.java:334)
-	at org.springframework.boot.test.context.SpringBootContextLoader.lambda$loadContext$3(SpringBootContextLoader.java:137)
-	at org.springframework.util.function.ThrowingSupplier.get(ThrowingSupplier.java:58)
-	at org.springframework.util.function.ThrowingSupplier.get(ThrowingSupplier.java:46)
-	at org.springframework.boot.SpringApplication.withHook(SpringApplication.java:1454)
-	at org.springframework.boot.test.context.SpringBootContextLoader$ContextLoaderHook.run(SpringBootContextLoader.java:552)
-	at org.springframework.boot.test.context.SpringBootContextLoader.loadContext(SpringBootContextLoader.java:137)
-	at org.springframework.boot.test.context.SpringBootContextLoader.loadContext(SpringBootContextLoader.java:108)
-	at org.springframework.test.context.cache.DefaultCacheAwareContextLoaderDelegate.loadContextInternal(DefaultCacheAwareContextLoaderDelegate.java:225)
-	at org.springframework.test.context.cache.DefaultCacheAwareContextLoaderDelegate.loadContext(DefaultCacheAwareContextLoaderDelegate.java:152)
-	at org.springframework.test.context.support.DefaultTestContext.getApplicationContext(DefaultTestContext.java:130)
-	at org.springframework.test.context.web.ServletTestExecutionListener.setUpRequestContextIfNecessary(ServletTestExecutionListener.java:191)
-	at org.springframework.test.context.web.ServletTestExecutionListener.prepareTestInstance(ServletTestExecutionListener.java:130)
-	at org.springframework.test.context.TestContextManager.prepareTestInstance(TestContextManager.java:260)
-	at org.springframework.test.context.junit.jupiter.SpringExtension.postProcessTestInstance(SpringExtension.java:163)
-	at org.junit.jupiter.engine.descriptor.ClassBasedTestDescriptor.lambda$invokeTestInstancePostProcessors$10(ClassBasedTestDescriptor.java:378)
-	at org.junit.jupiter.engine.descriptor.ClassBasedTestDescriptor.executeAndMaskThrowable(ClassBasedTestDescriptor.java:383)
-	at org.junit.jupiter.engine.descriptor.ClassBasedTestDescriptor.lambda$invokeTestInstancePostProcessors$11(ClassBasedTestDescriptor.java:378)
-	at java.base/java.util.stream.ReferencePipeline$3$1.accept(ReferencePipeline.java:197)
-	at java.base/java.util.stream.ReferencePipeline$2$1.accept(ReferencePipeline.java:179)
-	at java.base/java.util.ArrayList$ArrayListSpliterator.forEachRemaining(ArrayList.java:1625)
-	at java.base/java.util.stream.AbstractPipeline.copyInto(AbstractPipeline.java:509)
-	at java.base/java.util.stream.AbstractPipeline.wrapAndCopyInto(AbstractPipeline.java:499)
-	at java.base/java.util.stream.StreamSpliterators$WrappingSpliterator.forEachRemaining(StreamSpliterators.java:310)
-	at java.base/java.util.stream.Streams$ConcatSpliterator.forEachRemaining(Streams.java:735)
-	at java.base/java.util.stream.Streams$ConcatSpliterator.forEachRemaining(Streams.java:734)
-	at java.base/java.util.stream.ReferencePipeline$Head.forEach(ReferencePipeline.java:762)
-	at org.junit.jupiter.engine.descriptor.ClassBasedTestDescriptor.invokeTestInstancePostProcessors(ClassBasedTestDescriptor.java:377)
-	at org.junit.jupiter.engine.descriptor.ClassBasedTestDescriptor.lambda$instantiateAndPostProcessTestInstance$6(ClassBasedTestDescriptor.java:290)
-	at org.junit.platform.engine.support.hierarchical.ThrowableCollector.execute(ThrowableCollector.java:73)
-	at org.junit.jupiter.engine.descriptor.ClassBasedTestDescriptor.instantiateAndPostProcessTestInstance(ClassBasedTestDescriptor.java:289)
-	at org.junit.jupiter.engine.descriptor.ClassBasedTestDescriptor.lambda$testInstancesProvider$4(ClassBasedTestDescriptor.java:279)
-	at java.base/java.util.Optional.orElseGet(Optional.java:364)
-	at org.junit.jupiter.engine.descriptor.ClassBasedTestDescriptor.lambda$testInstancesProvider$5(ClassBasedTestDescriptor.java:278)
-	at org.junit.jupiter.engine.execution.TestInstancesProvider.getTestInstances(TestInstancesProvider.java:31)
-	at org.junit.jupiter.engine.descriptor.TestMethodTestDescriptor.lambda$prepare$0(TestMethodTestDescriptor.java:106)
-	at org.junit.platform.engine.support.hierarchical.ThrowableCollector.execute(ThrowableCollector.java:73)
-	at org.junit.jupiter.engine.descriptor.TestMethodTestDescriptor.prepare(TestMethodTestDescriptor.java:105)
-	at org.junit.jupiter.engine.descriptor.TestMethodTestDescriptor.prepare(TestMethodTestDescriptor.java:69)
-	at org.junit.platform.engine.support.hierarchical.NodeTestTask.lambda$prepare$2(NodeTestTask.java:123)
-	at org.junit.platform.engine.support.hierarchical.ThrowableCollector.execute(ThrowableCollector.java:73)
-	at org.junit.platform.engine.support.hierarchical.NodeTestTask.prepare(NodeTestTask.java:123)
-	at org.junit.platform.engine.support.hierarchical.NodeTestTask.execute(NodeTestTask.java:90)
-	at java.base/java.util.ArrayList.forEach(ArrayList.java:1511)
-	at org.junit.platform.engine.support.hierarchical.SameThreadHierarchicalTestExecutorService.invokeAll(SameThreadHierarchicalTestExecutorService.java:41)
-	at org.junit.platform.engine.support.hierarchical.NodeTestTask.lambda$executeRecursively$6(NodeTestTask.java:155)
-	at org.junit.platform.engine.support.hierarchical.ThrowableCollector.execute(ThrowableCollector.java:73)
-	at org.junit.platform.engine.support.hierarchical.NodeTestTask.lambda$executeRecursively$8(NodeTestTask.java:141)
-	at org.junit.platform.engine.support.hierarchical.Node.around(Node.java:137)
-	at org.junit.platform.engine.support.hierarchical.NodeTestTask.lambda$executeRecursively$9(NodeTestTask.java:139)
-	at org.junit.platform.engine.support.hierarchical.ThrowableCollector.execute(ThrowableCollector.java:73)
-	at org.junit.platform.engine.support.hierarchical.NodeTestTask.executeRecursively(NodeTestTask.java:138)
-	at org.junit.platform.engine.support.hierarchical.NodeTestTask.execute(NodeTestTask.java:95)
-	at java.base/java.util.ArrayList.forEach(ArrayList.java:1511)
-	at org.junit.platform.engine.support.hierarchical.SameThreadHierarchicalTestExecutorService.invokeAll(SameThreadHierarchicalTestExecutorService.java:41)
-	at org.junit.platform.engine.support.hierarchical.NodeTestTask.lambda$executeRecursively$6(NodeTestTask.java:155)
-	at org.junit.platform.engine.support.hierarchical.ThrowableCollector.execute(ThrowableCollector.java:73)
-	at org.junit.platform.engine.support.hierarchical.NodeTestTask.lambda$executeRecursively$8(NodeTestTask.java:141)
-	at org.junit.platform.engine.support.hierarchical.Node.around(Node.java:137)
-	at org.junit.platform.engine.support.hierarchical.NodeTestTask.lambda$executeRecursively$9(NodeTestTask.java:139)
-	at org.junit.platform.engine.support.hierarchical.ThrowableCollector.execute(ThrowableCollector.java:73)
-	at org.junit.platform.engine.support.hierarchical.NodeTestTask.executeRecursively(NodeTestTask.java:138)
-	at org.junit.platform.engine.support.hierarchical.NodeTestTask.execute(NodeTestTask.java:95)
-	at org.junit.platform.engine.support.hierarchical.SameThreadHierarchicalTestExecutorService.submit(SameThreadHierarchicalTestExecutorService.java:35)
-	at org.junit.platform.engine.support.hierarchical.HierarchicalTestExecutor.execute(HierarchicalTestExecutor.java:57)
-	at org.junit.platform.engine.support.hierarchical.HierarchicalTestEngine.execute(HierarchicalTestEngine.java:54)
-	at org.junit.platform.launcher.core.EngineExecutionOrchestrator.execute(EngineExecutionOrchestrator.java:198)
-	at org.junit.platform.launcher.core.EngineExecutionOrchestrator.execute(EngineExecutionOrchestrator.java:169)
-	at org.junit.platform.launcher.core.EngineExecutionOrchestrator.execute(EngineExecutionOrchestrator.java:93)
-	at org.junit.platform.launcher.core.EngineExecutionOrchestrator.lambda$execute$0(EngineExecutionOrchestrator.java:58)
-	at org.junit.platform.launcher.core.EngineExecutionOrchestrator.withInterceptedStreams(EngineExecutionOrchestrator.java:141)
-	at org.junit.platform.launcher.core.EngineExecutionOrchestrator.execute(EngineExecutionOrchestrator.java:57)
-	at org.junit.platform.launcher.core.DefaultLauncher.execute(DefaultLauncher.java:103)
-	at org.junit.platform.launcher.core.DefaultLauncher.execute(DefaultLauncher.java:85)
-	at org.junit.platform.launcher.core.DelegatingLauncher.execute(DelegatingLauncher.java:47)
-	at org.apache.maven.surefire.junitplatform.LazyLauncher.execute(LazyLauncher.java:56)
-	at org.apache.maven.surefire.junitplatform.JUnitPlatformProvider.execute(JUnitPlatformProvider.java:184)
-	at org.apache.maven.surefire.junitplatform.JUnitPlatformProvider.invokeAllTests(JUnitPlatformProvider.java:148)
-	at org.apache.maven.surefire.junitplatform.JUnitPlatformProvider.invoke(JUnitPlatformProvider.java:122)
-	at org.apache.maven.surefire.booter.ForkedBooter.runSuitesInProcess(ForkedBooter.java:385)
-	at org.apache.maven.surefire.booter.ForkedBooter.execute(ForkedBooter.java:162)
-	at org.apache.maven.surefire.booter.ForkedBooter.run(ForkedBooter.java:507)
-	at org.apache.maven.surefire.booter.ForkedBooter.main(ForkedBooter.java:495)
-Caused by: jakarta.persistence.PersistenceException: [PersistenceUnit: default] Unable to build Hibernate SessionFactory; nested exception is org.hibernate.exception.SQLGrammarException: Unable to build DatabaseInformation [Unknown table 'SEQUENCES' in information_schema] [n/a]
-	at org.springframework.orm.jpa.AbstractEntityManagerFactoryBean.buildNativeEntityManagerFactory(AbstractEntityManagerFactoryBean.java:421)
-	at org.springframework.orm.jpa.AbstractEntityManagerFactoryBean.afterPropertiesSet(AbstractEntityManagerFactoryBean.java:396)
-	at org.springframework.orm.jpa.LocalContainerEntityManagerFactoryBean.afterPropertiesSet(LocalContainerEntityManagerFactoryBean.java:352)
-	at org.springframework.beans.factory.support.AbstractAutowireCapableBeanFactory.invokeInitMethods(AbstractAutowireCapableBeanFactory.java:1820)
-	at org.springframework.beans.factory.support.AbstractAutowireCapableBeanFactory.initializeBean(AbstractAutowireCapableBeanFactory.java:1769)
-	... 94 common frames omitted
-Caused by: org.hibernate.exception.SQLGrammarException: Unable to build DatabaseInformation [Unknown table 'SEQUENCES' in information_schema] [n/a]
-	at org.hibernate.exception.internal.SQLExceptionTypeDelegate.convert(SQLExceptionTypeDelegate.java:66)
-	at org.hibernate.exception.internal.StandardSQLExceptionConverter.convert(StandardSQLExceptionConverter.java:58)
-	at org.hibernate.engine.jdbc.spi.SqlExceptionHelper.convert(SqlExceptionHelper.java:108)
-	at org.hibernate.engine.jdbc.spi.SqlExceptionHelper.convert(SqlExceptionHelper.java:94)
-	at org.hibernate.tool.schema.internal.Helper.buildDatabaseInformation(Helper.java:194)
-	at org.hibernate.tool.schema.internal.AbstractSchemaMigrator.doMigration(AbstractSchemaMigrator.java:98)
-	at org.hibernate.tool.schema.spi.SchemaManagementToolCoordinator.performDatabaseAction(SchemaManagementToolCoordinator.java:286)
-	at org.hibernate.tool.schema.spi.SchemaManagementToolCoordinator.lambda$process$5(SchemaManagementToolCoordinator.java:145)
-	at java.base/java.util.HashMap.forEach(HashMap.java:1421)
-	at org.hibernate.tool.schema.spi.SchemaManagementToolCoordinator.process(SchemaManagementToolCoordinator.java:142)
-	at org.hibernate.boot.internal.SessionFactoryObserverForSchemaExport.sessionFactoryCreated(SessionFactoryObserverForSchemaExport.java:37)
-	at org.hibernate.internal.SessionFactoryObserverChain.sessionFactoryCreated(SessionFactoryObserverChain.java:35)
-	at org.hibernate.internal.SessionFactoryImpl.<init>(SessionFactoryImpl.java:315)
-	at org.hibernate.boot.internal.SessionFactoryBuilderImpl.build(SessionFactoryBuilderImpl.java:450)
-	at org.hibernate.jpa.boot.internal.EntityManagerFactoryBuilderImpl.build(EntityManagerFactoryBuilderImpl.java:1507)
-	at org.springframework.orm.jpa.vendor.SpringHibernateJpaPersistenceProvider.createContainerEntityManagerFactory(SpringHibernateJpaPersistenceProvider.java:75)
-	at org.springframework.orm.jpa.LocalContainerEntityManagerFactoryBean.createNativeEntityManagerFactory(LocalContainerEntityManagerFactoryBean.java:376)
-	at org.springframework.orm.jpa.AbstractEntityManagerFactoryBean.buildNativeEntityManagerFactory(AbstractEntityManagerFactoryBean.java:409)
-	... 98 common frames omitted
-Caused by: java.sql.SQLSyntaxErrorException: Unknown table 'SEQUENCES' in information_schema
-	at com.mysql.cj.jdbc.exceptions.SQLError.createSQLException(SQLError.java:121)
-	at com.mysql.cj.jdbc.exceptions.SQLExceptionsMapping.translateException(SQLExceptionsMapping.java:122)
-	at com.mysql.cj.jdbc.ClientPreparedStatement.executeInternal(ClientPreparedStatement.java:912)
-	at com.mysql.cj.jdbc.ClientPreparedStatement.executeQuery(ClientPreparedStatement.java:968)
-	at com.zaxxer.hikari.pool.ProxyPreparedStatement.executeQuery(ProxyPreparedStatement.java:52)
-	at com.zaxxer.hikari.pool.HikariProxyPreparedStatement.executeQuery(HikariProxyPreparedStatement.java)
-	at org.hibernate.tool.schema.extract.spi.ExtractionContext.getQueryResults(ExtractionContext.java:49)
-	at org.hibernate.tool.schema.extract.internal.SequenceInformationExtractorLegacyImpl.extractMetadata(SequenceInformationExtractorLegacyImpl.java:39)
-	at org.hibernate.tool.schema.extract.internal.DatabaseInformationImpl.initializeSequences(DatabaseInformationImpl.java:66)
-	at org.hibernate.tool.schema.extract.internal.DatabaseInformationImpl.<init>(DatabaseInformationImpl.java:60)
-	at org.hibernate.tool.schema.internal.Helper.buildDatabaseInformation(Helper.java:185)
-	... 111 common frames omitted
-2026-12-09 18:10:49.618 [main] WARN  [] o.s.test.context.TestContextManager - Caught exception while allowing TestExecutionListener [org.springframework.test.context.web.ServletTestExecutionListener] to prepare test instance [com.sd.tech.DemoBooksListApplicationTests@100d071]
-java.lang.IllegalStateException: Failed to load ApplicationContext for [WebMergedContextConfiguration@2e10f765 testClass = com.sd.tech.DemoBooksListApplicationTests, locations = [], classes = [com.sd.tech.DemoBooksListApplication], contextInitializerClasses = [], activeProfiles = [], propertySourceDescriptors = [], propertySourceProperties = ["org.springframework.boot.test.context.SpringBootTestContextBootstrapper=true"], contextCustomizers = [org.springframework.boot.test.context.filter.ExcludeFilterContextCustomizer@344f4dea, org.springframework.boot.test.json.DuplicateJsonObjectContextCustomizerFactory$DuplicateJsonObjectContextCustomizer@53de625d, org.springframework.boot.test.mock.mockito.MockitoContextCustomizer@0, org.springframework.boot.test.web.client.TestRestTemplateContextCustomizer@74f5ce22, org.springframework.boot.test.autoconfigure.actuate.observability.ObservabilityContextCustomizerFactory$DisableObservabilityContextCustomizer@1f, org.springframework.boot.test.autoconfigure.properties.PropertyMappingContextCustomizer@0, org.springframework.boot.test.autoconfigure.web.servlet.WebDriverContextCustomizer@176b3f44, org.springframework.boot.test.context.SpringBootTestAnnotation@e08b0025], resourceBasePath = "src/main/webapp", contextLoader = org.springframework.boot.test.context.SpringBootContextLoader, parent = null]
-	at org.springframework.test.context.cache.DefaultCacheAwareContextLoaderDelegate.loadContext(DefaultCacheAwareContextLoaderDelegate.java:180)
-	at org.springframework.test.context.support.DefaultTestContext.getApplicationContext(DefaultTestContext.java:130)
-	at org.springframework.test.context.web.ServletTestExecutionListener.setUpRequestContextIfNecessary(ServletTestExecutionListener.java:191)
-	at org.springframework.test.context.web.ServletTestExecutionListener.prepareTestInstance(ServletTestExecutionListener.java:130)
-	at org.springframework.test.context.TestContextManager.prepareTestInstance(TestContextManager.java:260)
-	at org.springframework.test.context.junit.jupiter.SpringExtension.postProcessTestInstance(SpringExtension.java:163)
-	at org.junit.jupiter.engine.descriptor.ClassBasedTestDescriptor.lambda$invokeTestInstancePostProcessors$10(ClassBasedTestDescriptor.java:378)
-	at org.junit.jupiter.engine.descriptor.ClassBasedTestDescriptor.executeAndMaskThrowable(ClassBasedTestDescriptor.java:383)
-	at org.junit.jupiter.engine.descriptor.ClassBasedTestDescriptor.lambda$invokeTestInstancePostProcessors$11(ClassBasedTestDescriptor.java:378)
-	at java.base/java.util.stream.ReferencePipeline$3$1.accept(ReferencePipeline.java:197)
-	at java.base/java.util.stream.ReferencePipeline$2$1.accept(ReferencePipeline.java:179)
-	at java.base/java.util.ArrayList$ArrayListSpliterator.forEachRemaining(ArrayList.java:1625)
-	at java.base/java.util.stream.AbstractPipeline.copyInto(AbstractPipeline.java:509)
-	at java.base/java.util.stream.AbstractPipeline.wrapAndCopyInto(AbstractPipeline.java:499)
-	at java.base/java.util.stream.StreamSpliterators$WrappingSpliterator.forEachRemaining(StreamSpliterators.java:310)
-	at java.base/java.util.stream.Streams$ConcatSpliterator.forEachRemaining(Streams.java:735)
-	at java.base/java.util.stream.Streams$ConcatSpliterator.forEachRemaining(Streams.java:734)
-	at java.base/java.util.stream.ReferencePipeline$Head.forEach(ReferencePipeline.java:762)
-	at org.junit.jupiter.engine.descriptor.ClassBasedTestDescriptor.invokeTestInstancePostProcessors(ClassBasedTestDescriptor.java:377)
-	at org.junit.jupiter.engine.descriptor.ClassBasedTestDescriptor.lambda$instantiateAndPostProcessTestInstance$6(ClassBasedTestDescriptor.java:290)
-	at org.junit.platform.engine.support.hierarchical.ThrowableCollector.execute(ThrowableCollector.java:73)
-	at org.junit.jupiter.engine.descriptor.ClassBasedTestDescriptor.instantiateAndPostProcessTestInstance(ClassBasedTestDescriptor.java:289)
-	at org.junit.jupiter.engine.descriptor.ClassBasedTestDescriptor.lambda$testInstancesProvider$4(ClassBasedTestDescriptor.java:279)
-	at java.base/java.util.Optional.orElseGet(Optional.java:364)
-	at org.junit.jupiter.engine.descriptor.ClassBasedTestDescriptor.lambda$testInstancesProvider$5(ClassBasedTestDescriptor.java:278)
-	at org.junit.jupiter.engine.execution.TestInstancesProvider.getTestInstances(TestInstancesProvider.java:31)
-	at org.junit.jupiter.engine.descriptor.TestMethodTestDescriptor.lambda$prepare$0(TestMethodTestDescriptor.java:106)
-	at org.junit.platform.engine.support.hierarchical.ThrowableCollector.execute(ThrowableCollector.java:73)
-	at org.junit.jupiter.engine.descriptor.TestMethodTestDescriptor.prepare(TestMethodTestDescriptor.java:105)
-	at org.junit.jupiter.engine.descriptor.TestMethodTestDescriptor.prepare(TestMethodTestDescriptor.java:69)
-	at org.junit.platform.engine.support.hierarchical.NodeTestTask.lambda$prepare$2(NodeTestTask.java:123)
-	at org.junit.platform.engine.support.hierarchical.ThrowableCollector.execute(ThrowableCollector.java:73)
-	at org.junit.platform.engine.support.hierarchical.NodeTestTask.prepare(NodeTestTask.java:123)
-	at org.junit.platform.engine.support.hierarchical.NodeTestTask.execute(NodeTestTask.java:90)
-	at java.base/java.util.ArrayList.forEach(ArrayList.java:1511)
-	at org.junit.platform.engine.support.hierarchical.SameThreadHierarchicalTestExecutorService.invokeAll(SameThreadHierarchicalTestExecutorService.java:41)
-	at org.junit.platform.engine.support.hierarchical.NodeTestTask.lambda$executeRecursively$6(NodeTestTask.java:155)
-	at org.junit.platform.engine.support.hierarchical.ThrowableCollector.execute(ThrowableCollector.java:73)
-	at org.junit.platform.engine.support.hierarchical.NodeTestTask.lambda$executeRecursively$8(NodeTestTask.java:141)
-	at org.junit.platform.engine.support.hierarchical.Node.around(Node.java:137)
-	at org.junit.platform.engine.support.hierarchical.NodeTestTask.lambda$executeRecursively$9(NodeTestTask.java:139)
-	at org.junit.platform.engine.support.hierarchical.ThrowableCollector.execute(ThrowableCollector.java:73)
-	at org.junit.platform.engine.support.hierarchical.NodeTestTask.executeRecursively(NodeTestTask.java:138)
-	at org.junit.platform.engine.support.hierarchical.NodeTestTask.execute(NodeTestTask.java:95)
-	at java.base/java.util.ArrayList.forEach(ArrayList.java:1511)
-	at org.junit.platform.engine.support.hierarchical.SameThreadHierarchicalTestExecutorService.invokeAll(SameThreadHierarchicalTestExecutorService.java:41)
-	at org.junit.platform.engine.support.hierarchical.NodeTestTask.lambda$executeRecursively$6(NodeTestTask.java:155)
-	at org.junit.platform.engine.support.hierarchical.ThrowableCollector.execute(ThrowableCollector.java:73)
-	at org.junit.platform.engine.support.hierarchical.NodeTestTask.lambda$executeRecursively$8(NodeTestTask.java:141)
-	at org.junit.platform.engine.support.hierarchical.Node.around(Node.java:137)
-	at org.junit.platform.engine.support.hierarchical.NodeTestTask.lambda$executeRecursively$9(NodeTestTask.java:139)
-	at org.junit.platform.engine.support.hierarchical.ThrowableCollector.execute(ThrowableCollector.java:73)
-	at org.junit.platform.engine.support.hierarchical.NodeTestTask.executeRecursively(NodeTestTask.java:138)
-	at org.junit.platform.engine.support.hierarchical.NodeTestTask.execute(NodeTestTask.java:95)
-	at org.junit.platform.engine.support.hierarchical.SameThreadHierarchicalTestExecutorService.submit(SameThreadHierarchicalTestExecutorService.java:35)
-	at org.junit.platform.engine.support.hierarchical.HierarchicalTestExecutor.execute(HierarchicalTestExecutor.java:57)
-	at org.junit.platform.engine.support.hierarchical.HierarchicalTestEngine.execute(HierarchicalTestEngine.java:54)
-	at org.junit.platform.launcher.core.EngineExecutionOrchestrator.execute(EngineExecutionOrchestrator.java:198)
-	at org.junit.platform.launcher.core.EngineExecutionOrchestrator.execute(EngineExecutionOrchestrator.java:169)
-	at org.junit.platform.launcher.core.EngineExecutionOrchestrator.execute(EngineExecutionOrchestrator.java:93)
-	at org.junit.platform.launcher.core.EngineExecutionOrchestrator.lambda$execute$0(EngineExecutionOrchestrator.java:58)
-	at org.junit.platform.launcher.core.EngineExecutionOrchestrator.withInterceptedStreams(EngineExecutionOrchestrator.java:141)
-	at org.junit.platform.launcher.core.EngineExecutionOrchestrator.execute(EngineExecutionOrchestrator.java:57)
-	at org.junit.platform.launcher.core.DefaultLauncher.execute(DefaultLauncher.java:103)
-	at org.junit.platform.launcher.core.DefaultLauncher.execute(DefaultLauncher.java:85)
-	at org.junit.platform.launcher.core.DelegatingLauncher.execute(DelegatingLauncher.java:47)
-	at org.apache.maven.surefire.junitplatform.LazyLauncher.execute(LazyLauncher.java:56)
-	at org.apache.maven.surefire.junitplatform.JUnitPlatformProvider.execute(JUnitPlatformProvider.java:184)
-	at org.apache.maven.surefire.junitplatform.JUnitPlatformProvider.invokeAllTests(JUnitPlatformProvider.java:148)
-	at org.apache.maven.surefire.junitplatform.JUnitPlatformProvider.invoke(JUnitPlatformProvider.java:122)
-	at org.apache.maven.surefire.booter.ForkedBooter.runSuitesInProcess(ForkedBooter.java:385)
-	at org.apache.maven.surefire.booter.ForkedBooter.execute(ForkedBooter.java:162)
-	at org.apache.maven.surefire.booter.ForkedBooter.run(ForkedBooter.java:507)
-	at org.apache.maven.surefire.booter.ForkedBooter.main(ForkedBooter.java:495)
-Caused by: org.springframework.beans.factory.BeanCreationException: Error creating bean with name 'entityManagerFactory' defined in class path resource [org/springframework/boot/autoconfigure/orm/jpa/HibernateJpaConfiguration.class]: [PersistenceUnit: default] Unable to build Hibernate SessionFactory; nested exception is org.hibernate.exception.SQLGrammarException: Unable to build DatabaseInformation [Unknown table 'SEQUENCES' in information_schema] [n/a]
-	at org.springframework.beans.factory.support.AbstractAutowireCapableBeanFactory.initializeBean(AbstractAutowireCapableBeanFactory.java:1773)
-	at org.springframework.beans.factory.support.AbstractAutowireCapableBeanFactory.doCreateBean(AbstractAutowireCapableBeanFactory.java:599)
-	at org.springframework.beans.factory.support.AbstractAutowireCapableBeanFactory.createBean(AbstractAutowireCapableBeanFactory.java:521)
-	at org.springframework.beans.factory.support.AbstractBeanFactory.lambda$doGetBean$0(AbstractBeanFactory.java:325)
-	at org.springframework.beans.factory.support.DefaultSingletonBeanRegistry.getSingleton(DefaultSingletonBeanRegistry.java:234)
-	at org.springframework.beans.factory.support.AbstractBeanFactory.doGetBean(AbstractBeanFactory.java:323)
-	at org.springframework.beans.factory.support.AbstractBeanFactory.getBean(AbstractBeanFactory.java:199)
-	at org.springframework.context.support.AbstractApplicationContext.getBean(AbstractApplicationContext.java:1231)
-	at org.springframework.context.support.AbstractApplicationContext.finishBeanFactoryInitialization(AbstractApplicationContext.java:949)
-	at org.springframework.context.support.AbstractApplicationContext.refresh(AbstractApplicationContext.java:624)
-	at org.springframework.boot.SpringApplication.refresh(SpringApplication.java:754)
-	at org.springframework.boot.SpringApplication.refreshContext(SpringApplication.java:456)
-	at org.springframework.boot.SpringApplication.run(SpringApplication.java:334)
-	at org.springframework.boot.test.context.SpringBootContextLoader.lambda$loadContext$3(SpringBootContextLoader.java:137)
-	at org.springframework.util.function.ThrowingSupplier.get(ThrowingSupplier.java:58)
-	at org.springframework.util.function.ThrowingSupplier.get(ThrowingSupplier.java:46)
-	at org.springframework.boot.SpringApplication.withHook(SpringApplication.java:1454)
-	at org.springframework.boot.test.context.SpringBootContextLoader$ContextLoaderHook.run(SpringBootContextLoader.java:552)
-	at org.springframework.boot.test.context.SpringBootContextLoader.loadContext(SpringBootContextLoader.java:137)
-	at org.springframework.boot.test.context.SpringBootContextLoader.loadContext(SpringBootContextLoader.java:108)
-	at org.springframework.test.context.cache.DefaultCacheAwareContextLoaderDelegate.loadContextInternal(DefaultCacheAwareContextLoaderDelegate.java:225)
-	at org.springframework.test.context.cache.DefaultCacheAwareContextLoaderDelegate.loadContext(DefaultCacheAwareContextLoaderDelegate.java:152)
-	... 73 common frames omitted
-Caused by: jakarta.persistence.PersistenceException: [PersistenceUnit: default] Unable to build Hibernate SessionFactory; nested exception is org.hibernate.exception.SQLGrammarException: Unable to build DatabaseInformation [Unknown table 'SEQUENCES' in information_schema] [n/a]
-	at org.springframework.orm.jpa.AbstractEntityManagerFactoryBean.buildNativeEntityManagerFactory(AbstractEntityManagerFactoryBean.java:421)
-	at org.springframework.orm.jpa.AbstractEntityManagerFactoryBean.afterPropertiesSet(AbstractEntityManagerFactoryBean.java:396)
-	at org.springframework.orm.jpa.LocalContainerEntityManagerFactoryBean.afterPropertiesSet(LocalContainerEntityManagerFactoryBean.java:352)
-	at org.springframework.beans.factory.support.AbstractAutowireCapableBeanFactory.invokeInitMethods(AbstractAutowireCapableBeanFactory.java:1820)
-	at org.springframework.beans.factory.support.AbstractAutowireCapableBeanFactory.initializeBean(AbstractAutowireCapableBeanFactory.java:1769)
-	... 94 common frames omitted
-Caused by: org.hibernate.exception.SQLGrammarException: Unable to build DatabaseInformation [Unknown table 'SEQUENCES' in information_schema] [n/a]
-	at org.hibernate.exception.internal.SQLExceptionTypeDelegate.convert(SQLExceptionTypeDelegate.java:66)
-	at org.hibernate.exception.internal.StandardSQLExceptionConverter.convert(StandardSQLExceptionConverter.java:58)
-	at org.hibernate.engine.jdbc.spi.SqlExceptionHelper.convert(SqlExceptionHelper.java:108)
-	at org.hibernate.engine.jdbc.spi.SqlExceptionHelper.convert(SqlExceptionHelper.java:94)
-	at org.hibernate.tool.schema.internal.Helper.buildDatabaseInformation(Helper.java:194)
-	at org.hibernate.tool.schema.internal.AbstractSchemaMigrator.doMigration(AbstractSchemaMigrator.java:98)
-	at org.hibernate.tool.schema.spi.SchemaManagementToolCoordinator.performDatabaseAction(SchemaManagementToolCoordinator.java:286)
-	at org.hibernate.tool.schema.spi.SchemaManagementToolCoordinator.lambda$process$5(SchemaManagementToolCoordinator.java:145)
-	at java.base/java.util.HashMap.forEach(HashMap.java:1421)
-	at org.hibernate.tool.schema.spi.SchemaManagementToolCoordinator.process(SchemaManagementToolCoordinator.java:142)
-	at org.hibernate.boot.internal.SessionFactoryObserverForSchemaExport.sessionFactoryCreated(SessionFactoryObserverForSchemaExport.java:37)
-	at org.hibernate.internal.SessionFactoryObserverChain.sessionFactoryCreated(SessionFactoryObserverChain.java:35)
-	at org.hibernate.internal.SessionFactoryImpl.<init>(SessionFactoryImpl.java:315)
-	at org.hibernate.boot.internal.SessionFactoryBuilderImpl.build(SessionFactoryBuilderImpl.java:450)
-	at org.hibernate.jpa.boot.internal.EntityManagerFactoryBuilderImpl.build(EntityManagerFactoryBuilderImpl.java:1507)
-	at org.springframework.orm.jpa.vendor.SpringHibernateJpaPersistenceProvider.createContainerEntityManagerFactory(SpringHibernateJpaPersistenceProvider.java:75)
-	at org.springframework.orm.jpa.LocalContainerEntityManagerFactoryBean.createNativeEntityManagerFactory(LocalContainerEntityManagerFactoryBean.java:376)
-	at org.springframework.orm.jpa.AbstractEntityManagerFactoryBean.buildNativeEntityManagerFactory(AbstractEntityManagerFactoryBean.java:409)
-	... 98 common frames omitted
-Caused by: java.sql.SQLSyntaxErrorException: Unknown table 'SEQUENCES' in information_schema
-	at com.mysql.cj.jdbc.exceptions.SQLError.createSQLException(SQLError.java:121)
-	at com.mysql.cj.jdbc.exceptions.SQLExceptionsMapping.translateException(SQLExceptionsMapping.java:122)
-	at com.mysql.cj.jdbc.ClientPreparedStatement.executeInternal(ClientPreparedStatement.java:912)
-	at com.mysql.cj.jdbc.ClientPreparedStatement.executeQuery(ClientPreparedStatement.java:968)
-	at com.zaxxer.hikari.pool.ProxyPreparedStatement.executeQuery(ProxyPreparedStatement.java:52)
-	at com.zaxxer.hikari.pool.HikariProxyPreparedStatement.executeQuery(HikariProxyPreparedStatement.java)
-	at org.hibernate.tool.schema.extract.spi.ExtractionContext.getQueryResults(ExtractionContext.java:49)
-	at org.hibernate.tool.schema.extract.internal.SequenceInformationExtractorLegacyImpl.extractMetadata(SequenceInformationExtractorLegacyImpl.java:39)
-	at org.hibernate.tool.schema.extract.internal.DatabaseInformationImpl.initializeSequences(DatabaseInformationImpl.java:66)
-	at org.hibernate.tool.schema.extract.internal.DatabaseInformationImpl.<init>(DatabaseInformationImpl.java:60)
-	at org.hibernate.tool.schema.internal.Helper.buildDatabaseInformation(Helper.java:185)
-	... 111 common frames omitted
-2026-12-09 18:12:55.677 [restartedMain] INFO  [] c.sd.tech.DemoBooksListApplication - Starting DemoBooksListApplication using Java 17.0.7 with PID 11428 (D:\SD-Works\demo-book-list\target\classes started by Lenovo in D:\SD-Works\demo-book-list)
-2026-12-09 18:12:55.679 [restartedMain] DEBUG [] c.sd.tech.DemoBooksListApplication - Running with Spring Boot v3.2.2, Spring v6.1.3
-2026-12-09 18:12:55.680 [restartedMain] INFO  [] c.sd.tech.DemoBooksListApplication - The following 1 profile is active: "aws"
-2026-12-09 18:12:55.719 [restartedMain] INFO  [] o.s.b.d.e.DevToolsPropertyDefaultsPostProcessor - Devtools property defaults active! Set 'spring.devtools.add-properties' to 'false' to disable
-2026-12-09 18:12:55.719 [restartedMain] INFO  [] o.s.b.d.e.DevToolsPropertyDefaultsPostProcessor - For additional web related logging consider setting the 'logging.level.web' property to 'DEBUG'
-2026-12-09 18:12:56.619 [restartedMain] INFO  [] o.s.d.r.c.RepositoryConfigurationDelegate - Bootstrapping Spring Data JPA repositories in DEFAULT mode.
-2026-12-09 18:12:56.665 [restartedMain] INFO  [] o.s.d.r.c.RepositoryConfigurationDelegate - Finished Spring Data repository scanning in 38 ms. Found 1 JPA repository interface.
-2026-12-09 18:12:57.431 [restartedMain] INFO  [] o.s.b.w.e.tomcat.TomcatWebServer - Tomcat initialized with port 8082 (http)
-2026-12-09 18:12:57.442 [restartedMain] INFO  [] o.a.catalina.core.StandardService - Starting service [Tomcat]
-2026-12-09 18:12:57.442 [restartedMain] INFO  [] o.a.catalina.core.StandardEngine - Starting Servlet engine: [Apache Tomcat/10.1.18]
-2026-12-09 18:12:57.497 [restartedMain] INFO  [] o.a.c.c.C.[Tomcat].[localhost].[/] - Initializing Spring embedded WebApplicationContext
-2026-12-09 18:12:57.497 [restartedMain] INFO  [] o.s.b.w.s.c.ServletWebServerApplicationContext - Root WebApplicationContext: initialization completed in 1778 ms
-2026-12-09 18:12:57.737 [restartedMain] DEBUG [] c.s.t.controller.CorrelationIdFilter - Filter 'correlationIdFilter' configured for use
-2026-12-09 18:12:57.738 [restartedMain] DEBUG [] c.s.t.f.RequestCorrelationFilter - Filter 'requestCorrelationFilter' configured for use
-2026-12-09 18:12:57.884 [restartedMain] INFO  [] o.h.jpa.internal.util.LogHelper - HHH000204: Processing PersistenceUnitInfo [name: default]
-2026-12-09 18:12:57.934 [restartedMain] INFO  [] org.hibernate.Version - HHH000412: Hibernate ORM core version 6.4.1.Final
-2026-12-09 18:12:57.967 [restartedMain] INFO  [] o.h.c.i.RegionFactoryInitiator - HHH000026: Second-level cache disabled
-2026-12-09 18:12:58.159 [restartedMain] INFO  [] o.s.o.j.p.SpringPersistenceUnitInfo - No LoadTimeWeaver setup: ignoring JPA class transformer
-2026-12-09 18:12:58.185 [restartedMain] INFO  [] com.zaxxer.hikari.HikariDataSource - StudentHikariPool - Starting...
-2026-12-09 18:12:58.655 [restartedMain] INFO  [] com.zaxxer.hikari.pool.HikariPool - StudentHikariPool - Added connection com.mysql.cj.jdbc.ConnectionImpl@4bf66646
-2026-12-09 18:12:58.656 [restartedMain] INFO  [] com.zaxxer.hikari.HikariDataSource - StudentHikariPool - Start completed.
-2026-12-09 18:12:58.697 [restartedMain] WARN  [] org.hibernate.dialect.Dialect - HHH000511: The 8.4.0 version for [org.hibernate.dialect.PostgreSQLDialect] is no longer supported, hence certain features may not work properly. The minimum supported version is 12.0.0. Check the community dialects project for available legacy versions.
-2026-12-09 18:12:58.701 [restartedMain] WARN  [] org.hibernate.orm.deprecation - HHH90000025: PostgreSQLDialect does not need to be specified explicitly using 'hibernate.dialect' (remove the property setting and it will be selected by default)
-2026-12-09 18:12:59.390 [restartedMain] INFO  [] o.h.e.t.j.p.i.JtaPlatformInitiator - HHH000489: No JTA platform available (set 'hibernate.transaction.jta.platform' to enable JTA platform integration)
-2026-12-09 18:12:59.461 [restartedMain] WARN  [] o.h.e.jdbc.spi.SqlExceptionHelper - SQL Error: 1109, SQLState: 42S02
-2026-12-09 18:12:59.462 [restartedMain] ERROR [] o.h.e.jdbc.spi.SqlExceptionHelper - Unknown table 'SEQUENCES' in information_schema
-2026-12-09 18:12:59.467 [restartedMain] ERROR [] o.s.o.j.LocalContainerEntityManagerFactoryBean - Failed to initialize JPA EntityManagerFactory: [PersistenceUnit: default] Unable to build Hibernate SessionFactory; nested exception is org.hibernate.exception.SQLGrammarException: Unable to build DatabaseInformation [Unknown table 'SEQUENCES' in information_schema] [n/a]
-2026-12-09 18:12:59.467 [restartedMain] WARN  [] o.s.b.w.s.c.AnnotationConfigServletWebServerApplicationContext - Exception encountered during context initialization - cancelling refresh attempt: org.springframework.beans.factory.BeanCreationException: Error creating bean with name 'entityManagerFactory' defined in class path resource [org/springframework/boot/autoconfigure/orm/jpa/HibernateJpaConfiguration.class]: [PersistenceUnit: default] Unable to build Hibernate SessionFactory; nested exception is org.hibernate.exception.SQLGrammarException: Unable to build DatabaseInformation [Unknown table 'SEQUENCES' in information_schema] [n/a]
-2026-12-09 18:12:59.469 [restartedMain] INFO  [] com.zaxxer.hikari.HikariDataSource - StudentHikariPool - Shutdown initiated...
-2026-12-09 18:12:59.488 [restartedMain] INFO  [] com.zaxxer.hikari.HikariDataSource - StudentHikariPool - Shutdown completed.
-2026-12-09 18:12:59.489 [restartedMain] INFO  [] o.a.catalina.core.StandardService - Stopping service [Tomcat]
-2026-12-09 18:12:59.509 [restartedMain] INFO  [] o.s.b.a.l.ConditionEvaluationReportLogger - 
 
-Error starting ApplicationContext. To display the condition evaluation report re-run your application with 'debug' enabled.
-2026-12-09 18:12:59.531 [restartedMain] ERROR [] o.s.boot.SpringApplication - Application run failed
-org.springframework.beans.factory.BeanCreationException: Error creating bean with name 'entityManagerFactory' defined in class path resource [org/springframework/boot/autoconfigure/orm/jpa/HibernateJpaConfiguration.class]: [PersistenceUnit: default] Unable to build Hibernate SessionFactory; nested exception is org.hibernate.exception.SQLGrammarException: Unable to build DatabaseInformation [Unknown table 'SEQUENCES' in information_schema] [n/a]
-	at org.springframework.beans.factory.support.AbstractAutowireCapableBeanFactory.initializeBean(AbstractAutowireCapableBeanFactory.java:1773)
-	at org.springframework.beans.factory.support.AbstractAutowireCapableBeanFactory.doCreateBean(AbstractAutowireCapableBeanFactory.java:599)
-	at org.springframework.beans.factory.support.AbstractAutowireCapableBeanFactory.createBean(AbstractAutowireCapableBeanFactory.java:521)
-	at org.springframework.beans.factory.support.AbstractBeanFactory.lambda$doGetBean$0(AbstractBeanFactory.java:325)
-	at org.springframework.beans.factory.support.DefaultSingletonBeanRegistry.getSingleton(DefaultSingletonBeanRegistry.java:234)
-	at org.springframework.beans.factory.support.AbstractBeanFactory.doGetBean(AbstractBeanFactory.java:323)
-	at org.springframework.beans.factory.support.AbstractBeanFactory.getBean(AbstractBeanFactory.java:199)
-	at org.springframework.context.support.AbstractApplicationContext.getBean(AbstractApplicationContext.java:1231)
-	at org.springframework.context.support.AbstractApplicationContext.finishBeanFactoryInitialization(AbstractApplicationContext.java:949)
-	at org.springframework.context.support.AbstractApplicationContext.refresh(AbstractApplicationContext.java:624)
-	at org.springframework.boot.web.servlet.context.ServletWebServerApplicationContext.refresh(ServletWebServerApplicationContext.java:146)
-	at org.springframework.boot.SpringApplication.refresh(SpringApplication.java:754)
-	at org.springframework.boot.SpringApplication.refreshContext(SpringApplication.java:456)
-	at org.springframework.boot.SpringApplication.run(SpringApplication.java:334)
-	at org.springframework.boot.SpringApplication.run(SpringApplication.java:1354)
-	at org.springframework.boot.SpringApplication.run(SpringApplication.java:1343)
-	at com.sd.tech.DemoBooksListApplication.main(DemoBooksListApplication.java:15)
-	at java.base/jdk.internal.reflect.NativeMethodAccessorImpl.invoke0(Native Method)
-	at java.base/jdk.internal.reflect.NativeMethodAccessorImpl.invoke(NativeMethodAccessorImpl.java:77)
-	at java.base/jdk.internal.reflect.DelegatingMethodAccessorImpl.invoke(DelegatingMethodAccessorImpl.java:43)
-	at java.base/java.lang.reflect.Method.invoke(Method.java:568)
-	at org.springframework.boot.devtools.restart.RestartLauncher.run(RestartLauncher.java:50)
-Caused by: jakarta.persistence.PersistenceException: [PersistenceUnit: default] Unable to build Hibernate SessionFactory; nested exception is org.hibernate.exception.SQLGrammarException: Unable to build DatabaseInformation [Unknown table 'SEQUENCES' in information_schema] [n/a]
-	at org.springframework.orm.jpa.AbstractEntityManagerFactoryBean.buildNativeEntityManagerFactory(AbstractEntityManagerFactoryBean.java:421)
-	at org.springframework.orm.jpa.AbstractEntityManagerFactoryBean.afterPropertiesSet(AbstractEntityManagerFactoryBean.java:396)
-	at org.springframework.orm.jpa.LocalContainerEntityManagerFactoryBean.afterPropertiesSet(LocalContainerEntityManagerFactoryBean.java:352)
-	at org.springframework.beans.factory.support.AbstractAutowireCapableBeanFactory.invokeInitMethods(AbstractAutowireCapableBeanFactory.java:1820)
-	at org.springframework.beans.factory.support.AbstractAutowireCapableBeanFactory.initializeBean(AbstractAutowireCapableBeanFactory.java:1769)
-	... 21 common frames omitted
-Caused by: org.hibernate.exception.SQLGrammarException: Unable to build DatabaseInformation [Unknown table 'SEQUENCES' in information_schema] [n/a]
-	at org.hibernate.exception.internal.SQLExceptionTypeDelegate.convert(SQLExceptionTypeDelegate.java:66)
-	at org.hibernate.exception.internal.StandardSQLExceptionConverter.convert(StandardSQLExceptionConverter.java:58)
-	at org.hibernate.engine.jdbc.spi.SqlExceptionHelper.convert(SqlExceptionHelper.java:108)
-	at org.hibernate.engine.jdbc.spi.SqlExceptionHelper.convert(SqlExceptionHelper.java:94)
-	at org.hibernate.tool.schema.internal.Helper.buildDatabaseInformation(Helper.java:194)
-	at org.hibernate.tool.schema.internal.AbstractSchemaMigrator.doMigration(AbstractSchemaMigrator.java:98)
-	at org.hibernate.tool.schema.spi.SchemaManagementToolCoordinator.performDatabaseAction(SchemaManagementToolCoordinator.java:286)
-	at org.hibernate.tool.schema.spi.SchemaManagementToolCoordinator.lambda$process$5(SchemaManagementToolCoordinator.java:145)
-	at java.base/java.util.HashMap.forEach(HashMap.java:1421)
-	at org.hibernate.tool.schema.spi.SchemaManagementToolCoordinator.process(SchemaManagementToolCoordinator.java:142)
-	at org.hibernate.boot.internal.SessionFactoryObserverForSchemaExport.sessionFactoryCreated(SessionFactoryObserverForSchemaExport.java:37)
-	at org.hibernate.internal.SessionFactoryObserverChain.sessionFactoryCreated(SessionFactoryObserverChain.java:35)
-	at org.hibernate.internal.SessionFactoryImpl.<init>(SessionFactoryImpl.java:315)
-	at org.hibernate.boot.internal.SessionFactoryBuilderImpl.build(SessionFactoryBuilderImpl.java:450)
-	at org.hibernate.jpa.boot.internal.EntityManagerFactoryBuilderImpl.build(EntityManagerFactoryBuilderImpl.java:1507)
-	at org.springframework.orm.jpa.vendor.SpringHibernateJpaPersistenceProvider.createContainerEntityManagerFactory(SpringHibernateJpaPersistenceProvider.java:75)
-	at org.springframework.orm.jpa.LocalContainerEntityManagerFactoryBean.createNativeEntityManagerFactory(LocalContainerEntityManagerFactoryBean.java:376)
-	at org.springframework.orm.jpa.AbstractEntityManagerFactoryBean.buildNativeEntityManagerFactory(AbstractEntityManagerFactoryBean.java:409)
-	... 25 common frames omitted
-Caused by: java.sql.SQLSyntaxErrorException: Unknown table 'SEQUENCES' in information_schema
-	at com.mysql.cj.jdbc.exceptions.SQLError.createSQLException(SQLError.java:121)
-	at com.mysql.cj.jdbc.exceptions.SQLExceptionsMapping.translateException(SQLExceptionsMapping.java:122)
-	at com.mysql.cj.jdbc.ClientPreparedStatement.executeInternal(ClientPreparedStatement.java:912)
-	at com.mysql.cj.jdbc.ClientPreparedStatement.executeQuery(ClientPreparedStatement.java:968)
-	at com.zaxxer.hikari.pool.ProxyPreparedStatement.executeQuery(ProxyPreparedStatement.java:52)
-	at com.zaxxer.hikari.pool.HikariProxyPreparedStatement.executeQuery(HikariProxyPreparedStatement.java)
-	at org.hibernate.tool.schema.extract.spi.ExtractionContext.getQueryResults(ExtractionContext.java:49)
-	at org.hibernate.tool.schema.extract.internal.SequenceInformationExtractorLegacyImpl.extractMetadata(SequenceInformationExtractorLegacyImpl.java:39)
-	at org.hibernate.tool.schema.extract.internal.DatabaseInformationImpl.initializeSequences(DatabaseInformationImpl.java:66)
-	at org.hibernate.tool.schema.extract.internal.DatabaseInformationImpl.<init>(DatabaseInformationImpl.java:60)
-	at org.hibernate.tool.schema.internal.Helper.buildDatabaseInformation(Helper.java:185)
-	... 38 common frames omitted
-2026-12-09 18:16:21.074 [restartedMain] INFO  [] c.sd.tech.DemoBooksListApplication - Starting DemoBooksListApplication using Java 17.0.7 with PID 20044 (D:\SD-Works\demo-book-list\target\classes started by Lenovo in D:\SD-Works\demo-book-list)
-2026-12-09 18:16:21.075 [restartedMain] DEBUG [] c.sd.tech.DemoBooksListApplication - Running with Spring Boot v3.2.2, Spring v6.1.3
-2026-12-09 18:16:21.075 [restartedMain] INFO  [] c.sd.tech.DemoBooksListApplication - The following 1 profile is active: "aws"
-2026-12-09 18:16:21.118 [restartedMain] INFO  [] o.s.b.d.e.DevToolsPropertyDefaultsPostProcessor - Devtools property defaults active! Set 'spring.devtools.add-properties' to 'false' to disable
-2026-12-09 18:16:21.118 [restartedMain] INFO  [] o.s.b.d.e.DevToolsPropertyDefaultsPostProcessor - For additional web related logging consider setting the 'logging.level.web' property to 'DEBUG'
-2026-12-09 18:16:22.117 [restartedMain] INFO  [] o.s.d.r.c.RepositoryConfigurationDelegate - Bootstrapping Spring Data JPA repositories in DEFAULT mode.
-2026-12-09 18:16:22.168 [restartedMain] INFO  [] o.s.d.r.c.RepositoryConfigurationDelegate - Finished Spring Data repository scanning in 42 ms. Found 1 JPA repository interface.
-2026-12-09 18:16:23.017 [restartedMain] INFO  [] o.s.b.w.e.tomcat.TomcatWebServer - Tomcat initialized with port 8082 (http)
-2026-12-09 18:16:23.028 [restartedMain] INFO  [] o.a.catalina.core.StandardService - Starting service [Tomcat]
-2026-12-09 18:16:23.028 [restartedMain] INFO  [] o.a.catalina.core.StandardEngine - Starting Servlet engine: [Apache Tomcat/10.1.18]
-2026-12-09 18:16:23.093 [restartedMain] INFO  [] o.a.c.c.C.[Tomcat].[localhost].[/] - Initializing Spring embedded WebApplicationContext
-2026-12-09 18:16:23.093 [restartedMain] INFO  [] o.s.b.w.s.c.ServletWebServerApplicationContext - Root WebApplicationContext: initialization completed in 1975 ms
-2026-12-09 18:16:23.341 [restartedMain] DEBUG [] c.s.t.controller.CorrelationIdFilter - Filter 'correlationIdFilter' configured for use
-2026-12-09 18:16:23.342 [restartedMain] DEBUG [] c.s.t.f.RequestCorrelationFilter - Filter 'requestCorrelationFilter' configured for use
-2026-12-09 18:16:23.505 [restartedMain] INFO  [] o.h.jpa.internal.util.LogHelper - HHH000204: Processing PersistenceUnitInfo [name: default]
-2026-12-09 18:16:23.577 [restartedMain] INFO  [] org.hibernate.Version - HHH000412: Hibernate ORM core version 6.4.1.Final
-2026-12-09 18:16:23.616 [restartedMain] INFO  [] o.h.c.i.RegionFactoryInitiator - HHH000026: Second-level cache disabled
-2026-12-09 18:16:23.876 [restartedMain] INFO  [] o.s.o.j.p.SpringPersistenceUnitInfo - No LoadTimeWeaver setup: ignoring JPA class transformer
-2026-12-09 18:16:23.906 [restartedMain] INFO  [] com.zaxxer.hikari.HikariDataSource - StudentHikariPool - Starting...
-2026-12-09 18:16:24.386 [restartedMain] INFO  [] com.zaxxer.hikari.pool.HikariPool - StudentHikariPool - Added connection com.mysql.cj.jdbc.ConnectionImpl@be3fbed
-2026-12-09 18:16:24.388 [restartedMain] INFO  [] com.zaxxer.hikari.HikariDataSource - StudentHikariPool - Start completed.
-2026-12-09 18:16:24.455 [restartedMain] WARN  [] org.hibernate.orm.deprecation - HHH90000025: MySQLDialect does not need to be specified explicitly using 'hibernate.dialect' (remove the property setting and it will be selected by default)
-2026-12-09 18:16:25.193 [restartedMain] INFO  [] o.h.e.t.j.p.i.JtaPlatformInitiator - HHH000489: No JTA platform available (set 'hibernate.transaction.jta.platform' to enable JTA platform integration)
-2026-12-09 18:16:25.526 [restartedMain] INFO  [] o.s.o.j.LocalContainerEntityManagerFactoryBean - Initialized JPA EntityManagerFactory for persistence unit 'default'
-2026-12-09 18:16:26.497 [restartedMain] WARN  [] o.s.b.a.o.j.JpaBaseConfiguration$JpaWebConfiguration - spring.jpa.open-in-view is enabled by default. Therefore, database queries may be performed during view rendering. Explicitly configure spring.jpa.open-in-view to disable this warning
-2026-12-09 18:16:27.693 [restartedMain] INFO  [] o.s.b.d.a.OptionalLiveReloadServer - LiveReload server is running on port 35729
-2026-12-09 18:16:27.705 [restartedMain] INFO  [] o.s.b.a.e.web.EndpointLinksResolver - Exposing 8 endpoint(s) beneath base path '/actuator'
-2026-12-09 18:16:27.798 [restartedMain] INFO  [] o.s.b.w.e.tomcat.TomcatWebServer - Tomcat started on port 8082 (http) with context path ''
-2026-12-09 18:16:27.812 [restartedMain] INFO  [] c.sd.tech.DemoBooksListApplication - Started DemoBooksListApplication in 7.133 seconds (process running for 7.88)
-2026-12-09 18:16:28.169 [RMI TCP Connection(3)-127.0.0.1] INFO  [] o.a.c.c.C.[Tomcat].[localhost].[/] - Initializing Spring DispatcherServlet 'dispatcherServlet'
-2026-12-09 18:16:28.169 [RMI TCP Connection(3)-127.0.0.1] INFO  [] o.s.web.servlet.DispatcherServlet - Initializing Servlet 'dispatcherServlet'
-2026-12-09 18:16:28.170 [RMI TCP Connection(3)-127.0.0.1] INFO  [] o.s.web.servlet.DispatcherServlet - Completed initialization in 1 ms
-2026-12-09 18:18:56.736 [File Watcher] INFO  [] o.s.b.d.a.LocalDevToolsAutoConfiguration$RestartingClassPathChangeChangedEventListener - Restarting due to 3 class path changes (3 additions, 0 deletions, 0 modifications)
-2026-12-09 18:18:56.767 [Thread-5] INFO  [] o.s.o.j.LocalContainerEntityManagerFactoryBean - Closing JPA EntityManagerFactory for persistence unit 'default'
-2026-12-09 18:18:56.770 [Thread-5] INFO  [] com.zaxxer.hikari.HikariDataSource - StudentHikariPool - Shutdown initiated...
-2026-12-09 18:18:56.789 [Thread-5] INFO  [] com.zaxxer.hikari.HikariDataSource - StudentHikariPool - Shutdown completed.
-2026-12-09 18:18:56.884 [restartedMain] INFO  [] c.sd.tech.DemoBooksListApplication - Starting DemoBooksListApplication using Java 17.0.7 with PID 20044 (D:\SD-Works\demo-book-list\target\classes started by Lenovo in D:\SD-Works\demo-book-list)
-2026-12-09 18:18:56.884 [restartedMain] DEBUG [] c.sd.tech.DemoBooksListApplication - Running with Spring Boot v3.2.2, Spring v6.1.3
-2026-12-09 18:18:56.884 [restartedMain] INFO  [] c.sd.tech.DemoBooksListApplication - The following 1 profile is active: "aws"
-2026-12-09 18:18:57.186 [restartedMain] INFO  [] o.s.d.r.c.RepositoryConfigurationDelegate - Bootstrapping Spring Data JPA repositories in DEFAULT mode.
-2026-12-09 18:18:57.195 [restartedMain] INFO  [] o.s.d.r.c.RepositoryConfigurationDelegate - Finished Spring Data repository scanning in 8 ms. Found 1 JPA repository interface.
-2026-12-09 18:18:57.391 [restartedMain] INFO  [] o.s.b.w.e.tomcat.TomcatWebServer - Tomcat initialized with port 8082 (http)
-2026-12-09 18:18:57.391 [restartedMain] INFO  [] o.a.catalina.core.StandardService - Starting service [Tomcat]
-2026-12-09 18:18:57.391 [restartedMain] INFO  [] o.a.catalina.core.StandardEngine - Starting Servlet engine: [Apache Tomcat/10.1.18]
-2026-12-09 18:18:57.418 [restartedMain] INFO  [] o.a.c.c.C.[Tomcat].[localhost].[/] - Initializing Spring embedded WebApplicationContext
-2026-12-09 18:18:57.418 [restartedMain] INFO  [] o.s.b.w.s.c.ServletWebServerApplicationContext - Root WebApplicationContext: initialization completed in 533 ms
-2026-12-09 18:18:57.562 [restartedMain] DEBUG [] c.s.t.controller.CorrelationIdFilter - Filter 'correlationIdFilter' configured for use
-2026-12-09 18:18:57.562 [restartedMain] DEBUG [] c.s.t.f.RequestCorrelationFilter - Filter 'requestCorrelationFilter' configured for use
-2026-12-09 18:18:57.631 [restartedMain] INFO  [] o.h.jpa.internal.util.LogHelper - HHH000204: Processing PersistenceUnitInfo [name: default]
-2026-12-09 18:18:57.633 [restartedMain] INFO  [] o.h.c.i.RegionFactoryInitiator - HHH000026: Second-level cache disabled
-2026-12-09 18:18:57.636 [restartedMain] INFO  [] o.s.o.j.p.SpringPersistenceUnitInfo - No LoadTimeWeaver setup: ignoring JPA class transformer
-2026-12-09 18:18:57.637 [restartedMain] INFO  [] com.zaxxer.hikari.HikariDataSource - StudentHikariPool - Starting...
-2026-12-09 18:18:57.860 [restartedMain] INFO  [] com.zaxxer.hikari.pool.HikariPool - StudentHikariPool - Added connection com.mysql.cj.jdbc.ConnectionImpl@10712e3f
-2026-12-09 18:18:57.860 [restartedMain] INFO  [] com.zaxxer.hikari.HikariDataSource - StudentHikariPool - Start completed.
-2026-12-09 18:18:57.878 [restartedMain] WARN  [] org.hibernate.orm.deprecation - HHH90000025: MySQLDialect does not need to be specified explicitly using 'hibernate.dialect' (remove the property setting and it will be selected by default)
-2026-12-09 18:18:57.910 [restartedMain] INFO  [] o.h.e.t.j.p.i.JtaPlatformInitiator - HHH000489: No JTA platform available (set 'hibernate.transaction.jta.platform' to enable JTA platform integration)
-2026-12-09 18:18:57.951 [restartedMain] INFO  [] o.s.o.j.LocalContainerEntityManagerFactoryBean - Initialized JPA EntityManagerFactory for persistence unit 'default'
-2026-12-09 18:18:58.483 [restartedMain] WARN  [] o.s.b.a.o.j.JpaBaseConfiguration$JpaWebConfiguration - spring.jpa.open-in-view is enabled by default. Therefore, database queries may be performed during view rendering. Explicitly configure spring.jpa.open-in-view to disable this warning
-2026-12-09 18:18:59.329 [restartedMain] INFO  [] o.s.b.d.a.OptionalLiveReloadServer - LiveReload server is running on port 35729
-2026-12-09 18:18:59.339 [restartedMain] INFO  [] o.s.b.a.e.web.EndpointLinksResolver - Exposing 8 endpoint(s) beneath base path '/actuator'
-2026-12-09 18:18:59.382 [restartedMain] INFO  [] o.s.b.w.e.tomcat.TomcatWebServer - Tomcat started on port 8082 (http) with context path ''
-2026-12-09 18:18:59.391 [restartedMain] INFO  [] c.sd.tech.DemoBooksListApplication - Started DemoBooksListApplication in 2.535 seconds (process running for 159.459)
-2026-12-09 18:18:59.396 [restartedMain] INFO  [] o.s.b.d.a.ConditionEvaluationDeltaLoggingListener - Condition evaluation unchanged
-2026-12-09 18:44:01.767 [File Watcher] INFO  [] o.s.b.d.a.LocalDevToolsAutoConfiguration$RestartingClassPathChangeChangedEventListener - Restarting due to 1 class path change (0 additions, 0 deletions, 1 modification)
-2026-12-09 18:44:01.787 [Thread-7] INFO  [] o.s.o.j.LocalContainerEntityManagerFactoryBean - Closing JPA EntityManagerFactory for persistence unit 'default'
-2026-12-09 18:44:01.788 [Thread-7] INFO  [] com.zaxxer.hikari.HikariDataSource - StudentHikariPool - Shutdown initiated...
-2026-12-09 18:44:01.811 [Thread-7] INFO  [] com.zaxxer.hikari.HikariDataSource - StudentHikariPool - Shutdown completed.
+==========================
+CONDITION EVALUATION DELTA
+==========================
+
+
+Positive matches:
+-----------------
+
+   OtlpTracingConfigurations.ConnectionDetails#otlpTracingConnectionDetails matched:
+      - @ConditionalOnProperty (management.otlp.tracing.endpoint) matched (OnPropertyCondition)
+      - @ConditionalOnMissingBean (types: org.springframework.boot.actuate.autoconfigure.tracing.otlp.OtlpTracingConnectionDetails; SearchStrategy: all) did not find any beans (OnBeanCondition)
+
+   OtlpTracingConfigurations.Exporters#otlpHttpSpanExporter matched:
+      - @ConditionalOnProperty (management.tracing.enabled) matched (OnPropertyCondition)
+      - @ConditionalOnBean (types: org.springframework.boot.actuate.autoconfigure.tracing.otlp.OtlpTracingConnectionDetails; SearchStrategy: all) found bean 'otlpTracingConnectionDetails'; @ConditionalOnMissingBean (types: io.opentelemetry.exporter.otlp.http.trace.OtlpHttpSpanExporter,io.opentelemetry.exporter.otlp.trace.OtlpGrpcSpanExporter; SearchStrategy: all) did not find any beans (OnBeanCondition)
+
+
+Negative matches:
+-----------------
+
+    None
+
+
+Exclusions:
+-----------
+
+    None
+
+
+Unconditional classes:
+----------------------
+
+    None
+
+
+
+2026-12-24 18:29:32.673 [http-nio-8082-exec-1] INFO  [] o.a.c.c.C.[Tomcat].[localhost].[/] - Initializing Spring DispatcherServlet 'dispatcherServlet'
+2026-12-24 18:29:32.673 [http-nio-8082-exec-1] INFO  [] o.s.web.servlet.DispatcherServlet - Initializing Servlet 'dispatcherServlet'
+2026-12-24 18:29:32.675 [http-nio-8082-exec-1] INFO  [] o.s.web.servlet.DispatcherServlet - Completed initialization in 2 ms
+2026-12-24 18:37:37.442 [File Watcher] INFO  [] o.s.b.d.a.LocalDevToolsAutoConfiguration$RestartingClassPathChangeChangedEventListener - Restarting due to 1 class path change (0 additions, 0 deletions, 1 modification)
+2026-12-24 18:37:37.476 [Thread-7] INFO  [] o.s.o.j.LocalContainerEntityManagerFactoryBean - Closing JPA EntityManagerFactory for persistence unit 'default'
+2026-12-24 18:37:37.477 [Thread-7] INFO  [] com.zaxxer.hikari.HikariDataSource - StudentHikariPool - Shutdown initiated...
+2026-12-24 18:37:37.486 [Thread-7] INFO  [] com.zaxxer.hikari.HikariDataSource - StudentHikariPool - Shutdown completed.
+2026-12-24 18:37:37.608 [restartedMain] INFO  [] c.sd.tech.DemoBooksListApplication - Starting DemoBooksListApplication using Java 17.0.7 with PID 34996 (D:\SD-Works\demo-book-list\target\classes started by Lenovo in D:\SD-Works\demo-book-list)
+2026-12-24 18:37:37.609 [restartedMain] DEBUG [] c.sd.tech.DemoBooksListApplication - Running with Spring Boot v3.2.2, Spring v6.1.3
+2026-12-24 18:37:37.609 [restartedMain] INFO  [] c.sd.tech.DemoBooksListApplication - The following 1 profile is active: "sre-lab"
+2026-12-24 18:37:38.123 [restartedMain] INFO  [] o.s.d.r.c.RepositoryConfigurationDelegate - Bootstrapping Spring Data JPA repositories in DEFAULT mode.
+2026-12-24 18:37:38.137 [restartedMain] INFO  [] o.s.d.r.c.RepositoryConfigurationDelegate - Finished Spring Data repository scanning in 13 ms. Found 1 JPA repository interface.
+2026-12-24 18:37:38.463 [restartedMain] INFO  [] o.s.b.w.e.tomcat.TomcatWebServer - Tomcat initialized with port 8082 (http)
+2026-12-24 18:37:38.464 [restartedMain] INFO  [] o.a.catalina.core.StandardService - Starting service [Tomcat]
+2026-12-24 18:37:38.464 [restartedMain] INFO  [] o.a.catalina.core.StandardEngine - Starting Servlet engine: [Apache Tomcat/10.1.18]
+2026-12-24 18:37:38.529 [restartedMain] INFO  [] o.a.c.c.C.[Tomcat].[localhost].[/] - Initializing Spring embedded WebApplicationContext
+2026-12-24 18:37:38.529 [restartedMain] INFO  [] o.s.b.w.s.c.ServletWebServerApplicationContext - Root WebApplicationContext: initialization completed in 918 ms
+2026-12-24 18:37:38.992 [restartedMain] DEBUG [] c.s.t.controller.CorrelationIdFilter - Filter 'correlationIdFilter' configured for use
+2026-12-24 18:37:38.992 [restartedMain] DEBUG [] c.s.tech.controller.SloMetricsFilter - Filter 'sloMetricsFilter' configured for use
+2026-12-24 18:37:38.992 [restartedMain] DEBUG [] c.s.t.f.RequestCorrelationFilter - Filter 'requestCorrelationFilter' configured for use
+2026-12-24 18:37:39.166 [restartedMain] INFO  [] o.h.jpa.internal.util.LogHelper - HHH000204: Processing PersistenceUnitInfo [name: default]
+2026-12-24 18:37:39.169 [restartedMain] INFO  [] o.h.c.i.RegionFactoryInitiator - HHH000026: Second-level cache disabled
+2026-12-24 18:37:39.173 [restartedMain] INFO  [] o.s.o.j.p.SpringPersistenceUnitInfo - No LoadTimeWeaver setup: ignoring JPA class transformer
+2026-12-24 18:37:39.174 [restartedMain] INFO  [] com.zaxxer.hikari.HikariDataSource - StudentHikariPool - Starting...
+2026-12-24 18:37:39.250 [restartedMain] INFO  [] com.zaxxer.hikari.pool.HikariPool - StudentHikariPool - Added connection com.mysql.cj.jdbc.ConnectionImpl@5998f22e
+2026-12-24 18:37:39.250 [restartedMain] INFO  [] com.zaxxer.hikari.HikariDataSource - StudentHikariPool - Start completed.
+2026-12-24 18:37:39.251 [restartedMain] WARN  [] org.hibernate.orm.deprecation - HHH90000025: MySQLDialect does not need to be specified explicitly using 'hibernate.dialect' (remove the property setting and it will be selected by default)
+2026-12-24 18:37:39.297 [restartedMain] INFO  [] o.h.e.t.j.p.i.JtaPlatformInitiator - HHH000489: No JTA platform available (set 'hibernate.transaction.jta.platform' to enable JTA platform integration)
+2026-12-24 18:37:39.316 [restartedMain] INFO  [] o.s.o.j.LocalContainerEntityManagerFactoryBean - Initialized JPA EntityManagerFactory for persistence unit 'default'
+2026-12-24 18:37:40.443 [restartedMain] WARN  [] o.s.b.a.o.j.JpaBaseConfiguration$JpaWebConfiguration - spring.jpa.open-in-view is enabled by default. Therefore, database queries may be performed during view rendering. Explicitly configure spring.jpa.open-in-view to disable this warning
+2026-12-24 18:37:41.883 [restartedMain] INFO  [] o.s.b.d.a.OptionalLiveReloadServer - LiveReload server is running on port 35729
+2026-12-24 18:37:41.908 [restartedMain] INFO  [] o.s.b.a.e.web.EndpointLinksResolver - Exposing 1 endpoint(s) beneath base path '/actuator'
+2026-12-24 18:37:41.983 [restartedMain] INFO  [] o.s.b.w.e.tomcat.TomcatWebServer - Tomcat started on port 8082 (http) with context path ''
+2026-12-24 18:37:42.002 [restartedMain] INFO  [] c.sd.tech.DemoBooksListApplication - Started DemoBooksListApplication in 4.424 seconds (process running for 1884.75)
+2026-12-24 18:37:42.006 [restartedMain] INFO  [] o.s.b.d.a.ConditionEvaluationDeltaLoggingListener - Condition evaluation unchanged
+2026-12-24 18:37:43.321 [File Watcher] INFO  [] o.s.b.d.a.LocalDevToolsAutoConfiguration$RestartingClassPathChangeChangedEventListener - Restarting due to 1 class path change (0 additions, 0 deletions, 1 modification)
+2026-12-24 18:37:43.350 [Thread-11] INFO  [] o.s.o.j.LocalContainerEntityManagerFactoryBean - Closing JPA EntityManagerFactory for persistence unit 'default'
+2026-12-24 18:37:43.352 [Thread-11] INFO  [] com.zaxxer.hikari.HikariDataSource - StudentHikariPool - Shutdown initiated...
+2026-12-24 18:37:43.355 [Thread-11] INFO  [] com.zaxxer.hikari.HikariDataSource - StudentHikariPool - Shutdown completed.
+2026-12-24 18:37:43.488 [restartedMain] INFO  [] c.sd.tech.DemoBooksListApplication - Starting DemoBooksListApplication using Java 17.0.7 with PID 34996 (D:\SD-Works\demo-book-list\target\classes started by Lenovo in D:\SD-Works\demo-book-list)
+2026-12-24 18:37:43.489 [restartedMain] DEBUG [] c.sd.tech.DemoBooksListApplication - Running with Spring Boot v3.2.2, Spring v6.1.3
+2026-12-24 18:37:43.489 [restartedMain] INFO  [] c.sd.tech.DemoBooksListApplication - The following 1 profile is active: "sre-lab"
+2026-12-24 18:37:44.042 [restartedMain] INFO  [] o.s.d.r.c.RepositoryConfigurationDelegate - Bootstrapping Spring Data JPA repositories in DEFAULT mode.
+2026-12-24 18:37:44.059 [restartedMain] INFO  [] o.s.d.r.c.RepositoryConfigurationDelegate - Finished Spring Data repository scanning in 16 ms. Found 1 JPA repository interface.
+2026-12-24 18:37:44.423 [restartedMain] INFO  [] o.s.b.w.e.tomcat.TomcatWebServer - Tomcat initialized with port 8082 (http)
+2026-12-24 18:37:44.425 [restartedMain] INFO  [] o.a.catalina.core.StandardService - Starting service [Tomcat]
+2026-12-24 18:37:44.425 [restartedMain] INFO  [] o.a.catalina.core.StandardEngine - Starting Servlet engine: [Apache Tomcat/10.1.18]
+2026-12-24 18:37:44.501 [restartedMain] INFO  [] o.a.c.c.C.[Tomcat].[localhost].[/] - Initializing Spring embedded WebApplicationContext
+2026-12-24 18:37:44.501 [restartedMain] INFO  [] o.s.b.w.s.c.ServletWebServerApplicationContext - Root WebApplicationContext: initialization completed in 1011 ms
+2026-12-24 18:37:44.952 [restartedMain] DEBUG [] c.s.t.controller.CorrelationIdFilter - Filter 'correlationIdFilter' configured for use
+2026-12-24 18:37:44.953 [restartedMain] DEBUG [] c.s.tech.controller.SloMetricsFilter - Filter 'sloMetricsFilter' configured for use
+2026-12-24 18:37:44.953 [restartedMain] DEBUG [] c.s.t.f.RequestCorrelationFilter - Filter 'requestCorrelationFilter' configured for use
+2026-12-24 18:37:45.079 [restartedMain] INFO  [] o.h.jpa.internal.util.LogHelper - HHH000204: Processing PersistenceUnitInfo [name: default]
+2026-12-24 18:37:45.082 [restartedMain] INFO  [] o.h.c.i.RegionFactoryInitiator - HHH000026: Second-level cache disabled
+2026-12-24 18:37:45.087 [restartedMain] INFO  [] o.s.o.j.p.SpringPersistenceUnitInfo - No LoadTimeWeaver setup: ignoring JPA class transformer
+2026-12-24 18:37:45.088 [restartedMain] INFO  [] com.zaxxer.hikari.HikariDataSource - StudentHikariPool - Starting...
+2026-12-24 18:37:45.158 [restartedMain] INFO  [] com.zaxxer.hikari.pool.HikariPool - StudentHikariPool - Added connection com.mysql.cj.jdbc.ConnectionImpl@156135bb
+2026-12-24 18:37:45.158 [restartedMain] INFO  [] com.zaxxer.hikari.HikariDataSource - StudentHikariPool - Start completed.
+2026-12-24 18:37:45.162 [restartedMain] WARN  [] org.hibernate.orm.deprecation - HHH90000025: MySQLDialect does not need to be specified explicitly using 'hibernate.dialect' (remove the property setting and it will be selected by default)
+2026-12-24 18:37:45.205 [restartedMain] INFO  [] o.h.e.t.j.p.i.JtaPlatformInitiator - HHH000489: No JTA platform available (set 'hibernate.transaction.jta.platform' to enable JTA platform integration)
+2026-12-24 18:37:45.218 [restartedMain] INFO  [] o.s.o.j.LocalContainerEntityManagerFactoryBean - Initialized JPA EntityManagerFactory for persistence unit 'default'
+2026-12-24 18:37:46.429 [restartedMain] WARN  [] o.s.b.a.o.j.JpaBaseConfiguration$JpaWebConfiguration - spring.jpa.open-in-view is enabled by default. Therefore, database queries may be performed during view rendering. Explicitly configure spring.jpa.open-in-view to disable this warning
+2026-12-24 18:37:48.254 [restartedMain] INFO  [] o.s.b.d.a.OptionalLiveReloadServer - LiveReload server is running on port 35729
+2026-12-24 18:37:48.274 [restartedMain] INFO  [] o.s.b.a.e.web.EndpointLinksResolver - Exposing 16 endpoint(s) beneath base path '/actuator'
+2026-12-24 18:37:48.342 [restartedMain] INFO  [] o.s.b.w.e.tomcat.TomcatWebServer - Tomcat started on port 8082 (http) with context path ''
+2026-12-24 18:37:48.354 [restartedMain] INFO  [] c.sd.tech.DemoBooksListApplication - Started DemoBooksListApplication in 4.897 seconds (process running for 1891.104)
+2026-12-24 18:37:48.358 [restartedMain] INFO  [] o.s.b.d.a.ConditionEvaluationDeltaLoggingListener - Condition evaluation delta:
+
+
+==========================
+CONDITION EVALUATION DELTA
+==========================
+
+
+Positive matches:
+-----------------
+
+   EnvironmentEndpointAutoConfiguration#environmentEndpointWebExtension matched:
+      - @ConditionalOnBean (types: org.springframework.boot.actuate.env.EnvironmentEndpoint; SearchStrategy: all) found bean 'environmentEndpoint'; @ConditionalOnMissingBean (types: org.springframework.boot.actuate.env.EnvironmentEndpointWebExtension; SearchStrategy: all) did not find any beans (OnBeanCondition)
+      - @ConditionalOnAvailableEndpoint marked as exposed by a 'management.endpoints.web.exposure' property (OnAvailableEndpointCondition)
+
+
+Negative matches:
+-----------------
+
+    None
+
+
+Exclusions:
+-----------
+
+    None
+
+
+Unconditional classes:
+----------------------
+
+    None
+
+
+
+2026-12-24 18:38:02.607 [http-nio-8082-exec-1] INFO  [] o.a.c.c.C.[Tomcat].[localhost].[/] - Initializing Spring DispatcherServlet 'dispatcherServlet'
+2026-12-24 18:38:02.607 [http-nio-8082-exec-1] INFO  [] o.s.web.servlet.DispatcherServlet - Initializing Servlet 'dispatcherServlet'
+2026-12-24 18:38:02.609 [http-nio-8082-exec-1] INFO  [] o.s.web.servlet.DispatcherServlet - Completed initialization in 2 ms
+2026-12-24 18:39:44.146 [http-nio-8082-exec-10] INFO  [fa58f9ce-05ca-4930-9abf-7adc3a1dfb39] com.sd.tech.service.JsonFileService - JSON File Data: {
+  "customers" : [ {
+    "id" : 101,
+    "name" : "Rahul Sharma",
+    "gender" : "Male",
+    "age" : 28,
+    "email" : "rahul@example.com",
+    "city" : "Hyderabad",
+    "accountType" : "SAVINGS",
+    "balance" : 50000
+  }, {
+    "id" : 102,
+    "name" : "Priya Reddy",
+    "gender" : "Female",
+    "age" : 26,
+    "email" : "priya@example.com",
+    "city" : "Bangalore",
+    "accountType" : "CURRENT",
+    "balance" : 75000
+  }, {
+    "id" : 103,
+    "name" : "Arjun Kumar",
+    "gender" : "Male",
+    "age" : 32,
+    "email" : "arjun@example.com",
+    "city" : "Chennai",
+    "accountType" : "SAVINGS",
+    "balance" : 62000
+  }, {
+    "id" : 104,
+    "name" : "Sneha Patel",
+    "gender" : "Female",
+    "age" : 29,
+    "email" : "sneha@example.com",
+    "city" : "Mumbai",
+    "accountType" : "SAVINGS",
+    "balance" : 85000
+  }, {
+    "id" : 105,
+    "name" : "Vikram Singh",
+    "gender" : "Male",
+    "age" : 35,
+    "email" : "vikram@example.com",
+    "city" : "Delhi",
+    "accountType" : "CURRENT",
+    "balance" : 120000
+  }, {
+    "id" : 106,
+    "name" : "Ananya Rao",
+    "gender" : "Female",
+    "age" : 24,
+    "email" : "ananya@example.com",
+    "city" : "Hyderabad",
+    "accountType" : "SAVINGS",
+    "balance" : 45000
+  }, {
+    "id" : 107,
+    "name" : "Karthik Reddy",
+    "gender" : "Male",
+    "age" : 30,
+    "email" : "karthik@example.com",
+    "city" : "Pune",
+    "accountType" : "CURRENT",
+    "balance" : 95000
+  }, {
+    "id" : 108,
+    "name" : "Divya Sharma",
+    "gender" : "Female",
+    "age" : 27,
+    "email" : "divya@example.com",
+    "city" : "Bangalore",
+    "accountType" : "SAVINGS",
+    "balance" : 58000
+  }, {
+    "id" : 109,
+    "name" : "Suresh Kumar",
+    "gender" : "Male",
+    "age" : 40,
+    "email" : "suresh@example.com",
+    "city" : "Chennai",
+    "accountType" : "CURRENT",
+    "balance" : 150000
+  }, {
+    "id" : 110,
+    "name" : "Meera Nair",
+    "gender" : "Female",
+    "age" : 31,
+    "email" : "meera@example.com",
+    "city" : "Kochi",
+    "accountType" : "SAVINGS",
+    "balance" : 72000
+  } ]
+}
+2026-12-24 18:39:48.557 [http-nio-8082-exec-3] INFO  [f86a3bf0-cf0f-4ded-99fc-3d62cbb74f58] c.s.tech.memory.MemoryLeakController - Total cached entries: 100
+2026-12-24 18:39:49.581 [http-nio-8082-exec-2] INFO  [400d8eca-12db-4419-b89e-192630f8592e] c.s.tech.memory.MemoryLeakController - Total cached entries: 200
+2026-12-24 18:39:57.298 [http-nio-8082-exec-4] INFO  [0c22061c-c913-40a0-a23b-d42c626ccfd2] com.sd.tech.service.UpstreamService - Calling upstream API: https://httpbin.org/get
+2026-12-24 18:40:00.363 [http-nio-8082-exec-5] INFO  [857463a1-4970-4465-83ea-72d1c2cd68b9] com.sd.tech.service.UpstreamService - Calling upstream API: https://httpbin.org/get
+2026-12-24 18:58:53.288 [File Watcher] INFO  [] o.s.b.d.a.LocalDevToolsAutoConfiguration$RestartingClassPathChangeChangedEventListener - Restarting due to 2 class path changes (0 additions, 0 deletions, 2 modifications)
+2026-12-24 18:58:53.343 [Thread-15] INFO  [] o.s.o.j.LocalContainerEntityManagerFactoryBean - Closing JPA EntityManagerFactory for persistence unit 'default'
+2026-12-24 18:58:53.351 [Thread-15] INFO  [] com.zaxxer.hikari.HikariDataSource - StudentHikariPool - Shutdown initiated...
+2026-12-24 18:58:53.355 [Thread-15] INFO  [] com.zaxxer.hikari.HikariDataSource - StudentHikariPool - Shutdown completed.
+2026-12-24 18:58:53.635 [restartedMain] INFO  [] c.sd.tech.DemoBooksListApplication - Starting DemoBooksListApplication using Java 17.0.7 with PID 34996 (D:\SD-Works\demo-book-list\target\classes started by Lenovo in D:\SD-Works\demo-book-list)
+2026-12-24 18:58:53.635 [restartedMain] DEBUG [] c.sd.tech.DemoBooksListApplication - Running with Spring Boot v3.2.2, Spring v6.1.3
+2026-12-24 18:58:53.635 [restartedMain] INFO  [] c.sd.tech.DemoBooksListApplication - The following 1 profile is active: "sre-lab"
+2026-12-24 18:58:54.376 [restartedMain] INFO  [] o.s.d.r.c.RepositoryConfigurationDelegate - Bootstrapping Spring Data JPA repositories in DEFAULT mode.
+2026-12-24 18:58:54.390 [restartedMain] INFO  [] o.s.d.r.c.RepositoryConfigurationDelegate - Finished Spring Data repository scanning in 14 ms. Found 1 JPA repository interface.
+2026-12-24 18:58:54.823 [restartedMain] INFO  [] o.s.b.w.e.tomcat.TomcatWebServer - Tomcat initialized with port 8082 (http)
+2026-12-24 18:58:54.824 [restartedMain] INFO  [] o.a.catalina.core.StandardService - Starting service [Tomcat]
+2026-12-24 18:58:54.824 [restartedMain] INFO  [] o.a.catalina.core.StandardEngine - Starting Servlet engine: [Apache Tomcat/10.1.18]
+2026-12-24 18:58:54.884 [restartedMain] INFO  [] o.a.c.c.C.[Tomcat].[localhost].[/] - Initializing Spring embedded WebApplicationContext
+2026-12-24 18:58:54.884 [restartedMain] INFO  [] o.s.b.w.s.c.ServletWebServerApplicationContext - Root WebApplicationContext: initialization completed in 1246 ms
+2026-12-24 18:58:55.453 [restartedMain] DEBUG [] c.s.t.controller.CorrelationIdFilter - Filter 'correlationIdFilter' configured for use
+2026-12-24 18:58:55.453 [restartedMain] DEBUG [] c.s.tech.controller.SloMetricsFilter - Filter 'sloMetricsFilter' configured for use
+2026-12-24 18:58:55.454 [restartedMain] DEBUG [] c.s.t.f.RequestCorrelationFilter - Filter 'requestCorrelationFilter' configured for use
+2026-12-24 18:58:55.619 [restartedMain] INFO  [] o.h.jpa.internal.util.LogHelper - HHH000204: Processing PersistenceUnitInfo [name: default]
+2026-12-24 18:58:55.624 [restartedMain] INFO  [] o.h.c.i.RegionFactoryInitiator - HHH000026: Second-level cache disabled
+2026-12-24 18:58:55.629 [restartedMain] INFO  [] o.s.o.j.p.SpringPersistenceUnitInfo - No LoadTimeWeaver setup: ignoring JPA class transformer
+2026-12-24 18:58:55.631 [restartedMain] INFO  [] com.zaxxer.hikari.HikariDataSource - StudentHikariPool - Starting...
+2026-12-24 18:58:55.752 [restartedMain] INFO  [] com.zaxxer.hikari.pool.HikariPool - StudentHikariPool - Added connection com.mysql.cj.jdbc.ConnectionImpl@52d0bd70
+2026-12-24 18:58:55.752 [restartedMain] INFO  [] com.zaxxer.hikari.HikariDataSource - StudentHikariPool - Start completed.
+2026-12-24 18:58:55.754 [restartedMain] WARN  [] org.hibernate.orm.deprecation - HHH90000025: MySQLDialect does not need to be specified explicitly using 'hibernate.dialect' (remove the property setting and it will be selected by default)
+2026-12-24 18:58:55.799 [restartedMain] INFO  [] o.h.e.t.j.p.i.JtaPlatformInitiator - HHH000489: No JTA platform available (set 'hibernate.transaction.jta.platform' to enable JTA platform integration)
+2026-12-24 18:58:55.884 [restartedMain] INFO  [] o.s.o.j.LocalContainerEntityManagerFactoryBean - Initialized JPA EntityManagerFactory for persistence unit 'default'
+2026-12-24 18:58:57.025 [restartedMain] WARN  [] o.s.b.a.o.j.JpaBaseConfiguration$JpaWebConfiguration - spring.jpa.open-in-view is enabled by default. Therefore, database queries may be performed during view rendering. Explicitly configure spring.jpa.open-in-view to disable this warning
+2026-12-24 18:58:58.498 [restartedMain] INFO  [] o.s.b.d.a.OptionalLiveReloadServer - LiveReload server is running on port 35729
+2026-12-24 18:58:58.512 [restartedMain] INFO  [] o.s.b.a.e.web.EndpointLinksResolver - Exposing 16 endpoint(s) beneath base path '/actuator'
+2026-12-24 18:58:58.564 [restartedMain] INFO  [] o.s.b.w.e.tomcat.TomcatWebServer - Tomcat started on port 8082 (http) with context path ''
+2026-12-24 18:58:58.575 [restartedMain] INFO  [] c.sd.tech.DemoBooksListApplication - Started DemoBooksListApplication in 5.002 seconds (process running for 3161.324)
+2026-12-24 18:58:58.577 [restartedMain] INFO  [] o.s.b.d.a.ConditionEvaluationDeltaLoggingListener - Condition evaluation unchanged
+2026-12-24 18:59:02.500 [http-nio-8082-exec-1] INFO  [] o.a.c.c.C.[Tomcat].[localhost].[/] - Initializing Spring DispatcherServlet 'dispatcherServlet'
+2026-12-24 18:59:02.500 [http-nio-8082-exec-1] INFO  [] o.s.web.servlet.DispatcherServlet - Initializing Servlet 'dispatcherServlet'
+2026-12-24 18:59:02.502 [http-nio-8082-exec-1] INFO  [] o.s.web.servlet.DispatcherServlet - Completed initialization in 2 ms
+2026-12-24 19:01:20.504 [File Watcher] INFO  [] o.s.b.d.a.LocalDevToolsAutoConfiguration$RestartingClassPathChangeChangedEventListener - Restarting due to 1 class path change (0 additions, 0 deletions, 1 modification)
+2026-12-24 19:01:20.536 [Thread-19] INFO  [] o.s.o.j.LocalContainerEntityManagerFactoryBean - Closing JPA EntityManagerFactory for persistence unit 'default'
+2026-12-24 19:01:20.538 [Thread-19] INFO  [] com.zaxxer.hikari.HikariDataSource - StudentHikariPool - Shutdown initiated...
+2026-12-24 19:01:20.541 [Thread-19] INFO  [] com.zaxxer.hikari.HikariDataSource - StudentHikariPool - Shutdown completed.
+2026-12-24 19:01:20.684 [restartedMain] INFO  [] c.sd.tech.DemoBooksListApplication - Starting DemoBooksListApplication using Java 17.0.7 with PID 34996 (D:\SD-Works\demo-book-list\target\classes started by Lenovo in D:\SD-Works\demo-book-list)
+2026-12-24 19:01:20.685 [restartedMain] DEBUG [] c.sd.tech.DemoBooksListApplication - Running with Spring Boot v3.2.2, Spring v6.1.3
+2026-12-24 19:01:20.685 [restartedMain] INFO  [] c.sd.tech.DemoBooksListApplication - The following 1 profile is active: "sre-lab"
+2026-12-24 19:08:11.746 [main] INFO  [] c.s.t.DemoBooksListApplicationTests - Starting DemoBooksListApplicationTests using Java 17.0.7 with PID 15152 (started by Lenovo in D:\SD-Works\demo-book-list)
+2026-12-24 19:08:11.748 [main] DEBUG [] c.s.t.DemoBooksListApplicationTests - Running with Spring Boot v3.2.2, Spring v6.1.3
+2026-12-24 19:08:11.748 [main] INFO  [] c.s.t.DemoBooksListApplicationTests - The following 1 profile is active: "sre-lab"
+2026-12-24 19:08:13.443 [main] INFO  [] o.s.d.r.c.RepositoryConfigurationDelegate - Bootstrapping Spring Data JPA repositories in DEFAULT mode.
+2026-12-24 19:08:13.522 [main] INFO  [] o.s.d.r.c.RepositoryConfigurationDelegate - Finished Spring Data repository scanning in 67 ms. Found 1 JPA repository interface.
+2026-12-24 19:08:14.863 [main] INFO  [] o.h.jpa.internal.util.LogHelper - HHH000204: Processing PersistenceUnitInfo [name: default]
+2026-12-24 19:08:14.983 [main] INFO  [] org.hibernate.Version - HHH000412: Hibernate ORM core version 6.4.1.Final
+2026-12-24 19:08:15.048 [main] INFO  [] o.h.c.i.RegionFactoryInitiator - HHH000026: Second-level cache disabled
+2026-12-24 19:08:15.512 [main] INFO  [] o.s.o.j.p.SpringPersistenceUnitInfo - No LoadTimeWeaver setup: ignoring JPA class transformer
+2026-12-24 19:08:15.557 [main] INFO  [] com.zaxxer.hikari.HikariDataSource - StudentHikariPool - Starting...
+2026-12-24 19:08:16.090 [main] INFO  [] com.zaxxer.hikari.pool.HikariPool - StudentHikariPool - Added connection com.mysql.cj.jdbc.ConnectionImpl@25ee3caa
+2026-12-24 19:08:16.094 [main] INFO  [] com.zaxxer.hikari.HikariDataSource - StudentHikariPool - Start completed.
+2026-12-24 19:08:16.177 [main] WARN  [] org.hibernate.orm.deprecation - HHH90000025: MySQLDialect does not need to be specified explicitly using 'hibernate.dialect' (remove the property setting and it will be selected by default)
+2026-12-24 19:08:17.244 [main] INFO  [] o.h.e.t.j.p.i.JtaPlatformInitiator - HHH000489: No JTA platform available (set 'hibernate.transaction.jta.platform' to enable JTA platform integration)
+2026-12-24 19:08:17.349 [main] INFO  [] o.s.o.j.LocalContainerEntityManagerFactoryBean - Initialized JPA EntityManagerFactory for persistence unit 'default'
+2026-12-24 19:08:20.211 [main] WARN  [] o.s.b.a.o.j.JpaBaseConfiguration$JpaWebConfiguration - spring.jpa.open-in-view is enabled by default. Therefore, database queries may be performed during view rendering. Explicitly configure spring.jpa.open-in-view to disable this warning
+2026-12-24 19:08:21.746 [main] INFO  [] o.s.b.a.e.web.EndpointLinksResolver - Exposing 16 endpoint(s) beneath base path '/actuator'
+2026-12-24 19:08:21.916 [main] INFO  [] c.s.t.DemoBooksListApplicationTests - Started DemoBooksListApplicationTests in 10.63 seconds (process running for 12.144)
+2026-12-24 19:08:22.918 [SpringApplicationShutdownHook] INFO  [] o.s.o.j.LocalContainerEntityManagerFactoryBean - Closing JPA EntityManagerFactory for persistence unit 'default'
+2026-12-24 19:08:22.922 [SpringApplicationShutdownHook] INFO  [] com.zaxxer.hikari.HikariDataSource - StudentHikariPool - Shutdown initiated...
+2026-12-24 19:08:22.929 [SpringApplicationShutdownHook] INFO  [] com.zaxxer.hikari.HikariDataSource - StudentHikariPool - Shutdown completed.
+2026-12-24 19:11:04.088 [restartedMain] INFO  [] c.sd.tech.DemoBooksListApplication - Starting DemoBooksListApplication using Java 17.0.7 with PID 8420 (D:\SD-Works\demo-book-list\target\classes started by Lenovo in D:\SD-Works\demo-book-list)
+2026-12-24 19:11:04.090 [restartedMain] DEBUG [] c.sd.tech.DemoBooksListApplication - Running with Spring Boot v3.2.2, Spring v6.1.3
+2026-12-24 19:11:04.090 [restartedMain] INFO  [] c.sd.tech.DemoBooksListApplication - The following 1 profile is active: "sre-lab"
+2026-12-24 19:11:04.137 [restartedMain] INFO  [] o.s.b.d.e.DevToolsPropertyDefaultsPostProcessor - Devtools property defaults active! Set 'spring.devtools.add-properties' to 'false' to disable
+2026-12-24 19:11:04.138 [restartedMain] INFO  [] o.s.b.d.e.DevToolsPropertyDefaultsPostProcessor - For additional web related logging consider setting the 'logging.level.web' property to 'DEBUG'
+2026-12-24 19:11:05.423 [restartedMain] INFO  [] o.s.d.r.c.RepositoryConfigurationDelegate - Bootstrapping Spring Data JPA repositories in DEFAULT mode.
+2026-12-24 19:11:05.502 [restartedMain] INFO  [] o.s.d.r.c.RepositoryConfigurationDelegate - Finished Spring Data repository scanning in 67 ms. Found 1 JPA repository interface.
+2026-12-24 19:11:06.615 [restartedMain] INFO  [] o.s.b.w.e.tomcat.TomcatWebServer - Tomcat initialized with port 8082 (http)
+2026-12-24 19:11:06.628 [restartedMain] INFO  [] o.a.catalina.core.StandardService - Starting service [Tomcat]
+2026-12-24 19:11:06.628 [restartedMain] INFO  [] o.a.catalina.core.StandardEngine - Starting Servlet engine: [Apache Tomcat/10.1.18]
+2026-12-24 19:11:06.713 [restartedMain] INFO  [] o.a.c.c.C.[Tomcat].[localhost].[/] - Initializing Spring embedded WebApplicationContext
+2026-12-24 19:11:06.715 [restartedMain] INFO  [] o.s.b.w.s.c.ServletWebServerApplicationContext - Root WebApplicationContext: initialization completed in 2577 ms
+2026-12-24 19:11:07.483 [restartedMain] DEBUG [] c.s.t.controller.CorrelationIdFilter - Filter 'correlationIdFilter' configured for use
+2026-12-24 19:11:07.485 [restartedMain] DEBUG [] c.s.tech.controller.SloMetricsFilter - Filter 'sloMetricsFilter' configured for use
+2026-12-24 19:11:07.485 [restartedMain] DEBUG [] c.s.t.f.RequestCorrelationFilter - Filter 'requestCorrelationFilter' configured for use
+2026-12-24 19:11:07.680 [restartedMain] INFO  [] o.h.jpa.internal.util.LogHelper - HHH000204: Processing PersistenceUnitInfo [name: default]
+2026-12-24 19:11:07.782 [restartedMain] INFO  [] org.hibernate.Version - HHH000412: Hibernate ORM core version 6.4.1.Final
+2026-12-24 19:11:07.831 [restartedMain] INFO  [] o.h.c.i.RegionFactoryInitiator - HHH000026: Second-level cache disabled
+2026-12-24 19:11:08.163 [restartedMain] INFO  [] o.s.o.j.p.SpringPersistenceUnitInfo - No LoadTimeWeaver setup: ignoring JPA class transformer
+2026-12-24 19:11:08.203 [restartedMain] INFO  [] com.zaxxer.hikari.HikariDataSource - StudentHikariPool - Starting...
+2026-12-24 19:11:08.547 [restartedMain] INFO  [] com.zaxxer.hikari.pool.HikariPool - StudentHikariPool - Added connection com.mysql.cj.jdbc.ConnectionImpl@2bb11aba
+2026-12-24 19:11:08.549 [restartedMain] INFO  [] com.zaxxer.hikari.HikariDataSource - StudentHikariPool - Start completed.
+2026-12-24 19:11:08.595 [restartedMain] WARN  [] org.hibernate.orm.deprecation - HHH90000025: MySQLDialect does not need to be specified explicitly using 'hibernate.dialect' (remove the property setting and it will be selected by default)
+2026-12-24 19:11:09.583 [restartedMain] INFO  [] o.h.e.t.j.p.i.JtaPlatformInitiator - HHH000489: No JTA platform available (set 'hibernate.transaction.jta.platform' to enable JTA platform integration)
+2026-12-24 19:11:09.649 [restartedMain] INFO  [] o.s.o.j.LocalContainerEntityManagerFactoryBean - Initialized JPA EntityManagerFactory for persistence unit 'default'
+2026-12-24 19:11:11.156 [restartedMain] WARN  [] o.s.b.a.o.j.JpaBaseConfiguration$JpaWebConfiguration - spring.jpa.open-in-view is enabled by default. Therefore, database queries may be performed during view rendering. Explicitly configure spring.jpa.open-in-view to disable this warning
+2026-12-24 19:11:12.679 [restartedMain] INFO  [] o.s.b.d.a.OptionalLiveReloadServer - LiveReload server is running on port 35729
+2026-12-24 19:11:12.695 [restartedMain] INFO  [] o.s.b.a.e.web.EndpointLinksResolver - Exposing 16 endpoint(s) beneath base path '/actuator'
+2026-12-24 19:11:12.834 [restartedMain] INFO  [] o.s.b.w.e.tomcat.TomcatWebServer - Tomcat started on port 8082 (http) with context path ''
+2026-12-24 19:11:12.862 [restartedMain] INFO  [] c.sd.tech.DemoBooksListApplication - Started DemoBooksListApplication in 9.251 seconds (process running for 10.254)
+2026-12-24 19:11:13.343 [RMI TCP Connection(3)-127.0.0.1] INFO  [] o.a.c.c.C.[Tomcat].[localhost].[/] - Initializing Spring DispatcherServlet 'dispatcherServlet'
+2026-12-24 19:11:13.343 [RMI TCP Connection(3)-127.0.0.1] INFO  [] o.s.web.servlet.DispatcherServlet - Initializing Servlet 'dispatcherServlet'
+2026-12-24 19:11:13.346 [RMI TCP Connection(3)-127.0.0.1] INFO  [] o.s.web.servlet.DispatcherServlet - Completed initialization in 3 ms
+2026-12-24 19:11:40.697 [http-nio-8082-exec-3] INFO  [61f1b81a-c99a-4e75-8f28-baf53a48e7ce] c.s.t.d.c.DashboardController - HTTP_REQUEST_STARTED | method=GET | endpoint=/api/dashboard
+2026-12-24 19:11:40.699 [http-nio-8082-exec-3] INFO  [61f1b81a-c99a-4e75-8f28-baf53a48e7ce] c.s.t.d.service.DashboardService - DASHBOARD_REQUEST_STARTED | thread=http-nio-8082-exec-3
+2026-12-24 19:11:40.702 [dashboard-1] INFO  [] c.s.t.d.service.DashboardService - EXTERNAL_API_STARTED | api=WEATHER | thread=dashboard-1
+2026-12-24 19:11:40.702 [dashboard-2] INFO  [] c.s.t.d.service.DashboardService - EXTERNAL_API_STARTED | api=AIR_QUALITY | thread=dashboard-2
+2026-12-24 19:11:40.702 [http-nio-8082-exec-3] INFO  [61f1b81a-c99a-4e75-8f28-baf53a48e7ce] c.s.t.d.service.DashboardService - DASHBOARD_EXTERNAL_CALLS_SUBMITTED | count=4
+2026-12-24 19:11:40.702 [dashboard-3] INFO  [] c.s.t.d.service.DashboardService - EXTERNAL_API_STARTED | api=BITCOIN | thread=dashboard-3
+2026-12-24 19:11:40.702 [dashboard-4] INFO  [] c.s.t.d.service.DashboardService - EXTERNAL_API_STARTED | api=CURRENCY | thread=dashboard-4
+2026-12-24 19:11:41.196 [dashboard-3] INFO  [] c.s.t.d.service.DashboardService - EXTERNAL_API_COMPLETED | api=BITCOIN | status=SUCCESS | durationMs=493
+2026-12-24 19:11:41.597 [dashboard-1] INFO  [] c.s.t.d.service.DashboardService - EXTERNAL_API_COMPLETED | api=WEATHER | status=SUCCESS | durationMs=896
+2026-12-24 19:11:41.597 [dashboard-2] INFO  [] c.s.t.d.service.DashboardService - EXTERNAL_API_COMPLETED | api=AIR_QUALITY | status=SUCCESS | durationMs=896
+2026-12-24 19:11:41.599 [dashboard-4] INFO  [] c.s.t.d.service.DashboardService - EXTERNAL_API_COMPLETED | api=CURRENCY | status=SUCCESS | durationMs=898
+2026-12-24 19:11:41.601 [http-nio-8082-exec-3] INFO  [61f1b81a-c99a-4e75-8f28-baf53a48e7ce] c.s.t.d.service.DashboardService - DASHBOARD_REQUEST_COMPLETED | status=SUCCESS | durationMs=902
+2026-12-24 19:11:41.601 [http-nio-8082-exec-3] INFO  [61f1b81a-c99a-4e75-8f28-baf53a48e7ce] c.s.t.d.c.DashboardController - HTTP_REQUEST_COMPLETED | method=GET | endpoint=/api/dashboard | status=200 | durationMs=902
+2026-12-24 19:12:04.961 [http-nio-8082-exec-6] INFO  [9c4986a5-dd0e-4c91-9a32-4c49d31ae812] c.s.t.s.controller.StudentController - Received request to fetch all students
+2026-12-24 19:12:04.991 [http-nio-8082-exec-6] DEBUG [9c4986a5-dd0e-4c91-9a32-4c49d31ae812] c.s.t.student.service.StudentService - Fetching all students
+2026-12-24 19:12:05.511 [http-nio-8082-exec-6] INFO  [9c4986a5-dd0e-4c91-9a32-4c49d31ae812] c.s.t.student.service.StudentService - Retrieved 1000 student records
+2026-12-24 19:21:40.851 [http-nio-8082-exec-6] ERROR [19bdd821-61c2-4adf-816b-2a385511ecda] c.s.t.c.ErrorSimulationController - ERROR API HIT | Status: 500 | Message: Internal server error | Timestamp: 2026-12-24T19:21:40.851504800
+2026-12-24 19:21:40.854 [http-nio-8082-exec-6] WARN  [19bdd821-61c2-4adf-816b-2a385511ecda] c.s.t.e.GlobalExceptionHandler - HTTP error: status=500, reason=Internal server error
+2026-12-24 19:21:40.857 [http-nio-8082-exec-6] WARN  [19bdd821-61c2-4adf-816b-2a385511ecda] o.s.w.s.m.m.a.ExceptionHandlerExceptionResolver - Resolved [org.springframework.web.server.ResponseStatusException: 500 INTERNAL_SERVER_ERROR "Internal server error"]
+2026-12-24 19:21:44.012 [http-nio-8082-exec-7] ERROR [621f5e7b-394d-4567-b330-05e4dcb81467] c.s.t.c.ErrorSimulationController - ERROR API HIT | Status: 500 | Message: Internal server error | Timestamp: 2026-12-24T19:21:44.012113600
+2026-12-24 19:21:44.012 [http-nio-8082-exec-7] WARN  [621f5e7b-394d-4567-b330-05e4dcb81467] c.s.t.e.GlobalExceptionHandler - HTTP error: status=500, reason=Internal server error
+2026-12-24 19:21:44.012 [http-nio-8082-exec-7] WARN  [621f5e7b-394d-4567-b330-05e4dcb81467] o.s.w.s.m.m.a.ExceptionHandlerExceptionResolver - Resolved [org.springframework.web.server.ResponseStatusException: 500 INTERNAL_SERVER_ERROR "Internal server error"]
+2026-12-24 19:21:44.177 [http-nio-8082-exec-8] ERROR [ca936ba1-f2bd-45a9-a297-55a8a80a0c7d] c.s.t.c.ErrorSimulationController - ERROR API HIT | Status: 500 | Message: Internal server error | Timestamp: 2026-12-24T19:21:44.177445
+2026-12-24 19:21:44.178 [http-nio-8082-exec-8] WARN  [ca936ba1-f2bd-45a9-a297-55a8a80a0c7d] c.s.t.e.GlobalExceptionHandler - HTTP error: status=500, reason=Internal server error
+2026-12-24 19:21:44.178 [http-nio-8082-exec-8] WARN  [ca936ba1-f2bd-45a9-a297-55a8a80a0c7d] o.s.w.s.m.m.a.ExceptionHandlerExceptionResolver - Resolved [org.springframework.web.server.ResponseStatusException: 500 INTERNAL_SERVER_ERROR "Internal server error"]
+2026-12-24 19:21:44.347 [http-nio-8082-exec-9] ERROR [b6a04115-dbf4-44d7-ba16-08b304fbe295] c.s.t.c.ErrorSimulationController - ERROR API HIT | Status: 500 | Message: Internal server error | Timestamp: 2026-12-24T19:21:44.347953400
+2026-12-24 19:21:44.347 [http-nio-8082-exec-9] WARN  [b6a04115-dbf4-44d7-ba16-08b304fbe295] c.s.t.e.GlobalExceptionHandler - HTTP error: status=500, reason=Internal server error
+2026-12-24 19:21:44.350 [http-nio-8082-exec-9] WARN  [b6a04115-dbf4-44d7-ba16-08b304fbe295] o.s.w.s.m.m.a.ExceptionHandlerExceptionResolver - Resolved [org.springframework.web.server.ResponseStatusException: 500 INTERNAL_SERVER_ERROR "Internal server error"]
+2026-12-24 19:21:44.549 [http-nio-8082-exec-10] ERROR [02e9767e-6e2a-44e2-b6d0-3253e89194dd] c.s.t.c.ErrorSimulationController - ERROR API HIT | Status: 500 | Message: Internal server error | Timestamp: 2026-12-24T19:21:44.549547600
+2026-12-24 19:21:44.549 [http-nio-8082-exec-10] WARN  [02e9767e-6e2a-44e2-b6d0-3253e89194dd] c.s.t.e.GlobalExceptionHandler - HTTP error: status=500, reason=Internal server error
+2026-12-24 19:21:44.551 [http-nio-8082-exec-10] WARN  [02e9767e-6e2a-44e2-b6d0-3253e89194dd] o.s.w.s.m.m.a.ExceptionHandlerExceptionResolver - Resolved [org.springframework.web.server.ResponseStatusException: 500 INTERNAL_SERVER_ERROR "Internal server error"]
+2026-12-24 19:21:44.789 [http-nio-8082-exec-1] ERROR [1b3dbb1c-3cf2-4f82-9e2d-cef7b307d5e7] c.s.t.c.ErrorSimulationController - ERROR API HIT | Status: 500 | Message: Internal server error | Timestamp: 2026-12-24T19:21:44.789081800
+2026-12-24 19:21:44.789 [http-nio-8082-exec-1] WARN  [1b3dbb1c-3cf2-4f82-9e2d-cef7b307d5e7] c.s.t.e.GlobalExceptionHandler - HTTP error: status=500, reason=Internal server error
+2026-12-24 19:21:44.790 [http-nio-8082-exec-1] WARN  [1b3dbb1c-3cf2-4f82-9e2d-cef7b307d5e7] o.s.w.s.m.m.a.ExceptionHandlerExceptionResolver - Resolved [org.springframework.web.server.ResponseStatusException: 500 INTERNAL_SERVER_ERROR "Internal server error"]
+2026-12-24 19:30:13.525 [http-nio-8082-exec-6] INFO  [3b33a92d-a341-4895-ad67-7454cba3270c] com.sd.tech.service.UpstreamService - Calling upstream API: https://httpbin.org/delay/5
+2026-12-24 19:30:17.304 [http-nio-8082-exec-6] ERROR [3b33a92d-a341-4895-ad67-7454cba3270c] com.sd.tech.service.UpstreamService - Upstream failure: I/O error on GET request for "https://httpbin.org/delay/5": timeout
+2026-12-24 19:59:23.544 [StudentHikariPool housekeeper] WARN  [] com.zaxxer.hikari.pool.HikariPool - StudentHikariPool - Thread starvation or clock leap detected (housekeeper delta=2m14s387ms576µs400ns).
+2026-12-24 20:02:45.752 [RMI TCP Connection(54)-127.0.0.1] INFO  [] o.s.b.a.SpringApplicationAdminMXBeanRegistrar$SpringApplicationAdmin - Application shutdown requested.
+2026-12-24 20:02:45.880 [RMI TCP Connection(54)-127.0.0.1] INFO  [] o.s.o.j.LocalContainerEntityManagerFactoryBean - Closing JPA EntityManagerFactory for persistence unit 'default'
+2026-12-24 20:02:45.917 [RMI TCP Connection(54)-127.0.0.1] INFO  [] com.zaxxer.hikari.HikariDataSource - StudentHikariPool - Shutdown initiated...
+2026-12-24 20:02:45.921 [RMI TCP Connection(54)-127.0.0.1] INFO  [] com.zaxxer.hikari.HikariDataSource - StudentHikariPool - Shutdown completed.
