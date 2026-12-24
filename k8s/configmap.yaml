@@ -8,3 +8,6 @@ data:
   SPRING_PROFILES_ACTIVE: production
   SERVER_PORT: "8080"
   JAVA_TOOL_OPTIONS: "-XX:MaxRAMPercentage=70.0"
+  DB_HOST: "dbc:mysql://mysql.ckn6iy4mydlu.us-east-1.rds.amazonaws.com"
+  DB_PORT: "3306"
+  DB_NAME: "employee_db"
