@@ -4,4 +4,4 @@ server:
 
 spring:
   profiles:
-    active: aws
+    active: h2
