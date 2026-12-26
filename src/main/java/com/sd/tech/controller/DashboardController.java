@@ -1,4 +1,4 @@
-package com.sd.tech.dashboard.controller;
+package com.sd.tech.controller;
 
 import java.util.Map;
 

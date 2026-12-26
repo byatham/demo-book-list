@@ -1,4 +1,4 @@
-package com.sd.tech.student.controller;
+package com.sd.tech.controller;
 
 
 import jakarta.validation.Valid;

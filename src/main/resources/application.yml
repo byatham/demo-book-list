@@ -2,4 +2,6 @@ server:
   port: 8082
 
 spring:
-  profiles: h2
+  profiles:
+    active: h2
+
