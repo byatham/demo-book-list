@@ -1,0 +1,15 @@
+$jobs = 1..20 | ForEach-Object {
+    Start-Job -ArgumentList $_ -ScriptBlock {
+        param($id)
+
+        $url = "http://localhost:8082/api/sre/hikari/hold?seconds=20"
+
+        try {
+            $response = Invoke-WebRequest -Uri $url -TimeoutSec 30
+            "Request $id : HTTP $($response.StatusCode)"
+        }
+        catch {
+            "Request $id : FAILED - $($_.Exception.Message)"
+        }
+    }
+}

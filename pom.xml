@@ -94,11 +94,11 @@
 
 
 		<!-- PostgreSQL -->
-		<!--	<dependency>
+		<dependency>
 			<groupId>org.postgresql</groupId>
 			<artifactId>postgresql</artifactId>
 			<scope>runtime</scope>
-		</dependency>-->
+		</dependency>
 
 		<dependency>
 			<groupId>com.mysql</groupId>
@@ -121,7 +121,7 @@
 			<artifactId>h2</artifactId>
 			<scope>runtime</scope>
 		</dependency>
-		</dependencies>
+	</dependencies>
 
 	<build>
 		<plugins>

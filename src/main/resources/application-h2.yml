@@ -12,10 +12,10 @@ spring:
     hikari:
       pool-name: StudentHikariPool
       maximum-pool-size: 5
-      minimum-idle: 1
-      connection-timeout: 5000
+      minimum-idle: 2
+      connection-timeout: 3000
       validation-timeout: 3000
-      idle-timeout: 600000
+      idle-timeout: 10000
       max-lifetime: 1800000
       keepalive-time: 120000
       leak-detection-threshold: 10000

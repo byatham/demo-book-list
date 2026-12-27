@@ -73,9 +73,10 @@ public class StudentController {
 
     // Get all students
     @GetMapping
-    public ResponseEntity<List<StudentResponse>> getAllStudents() {
+    public ResponseEntity<List<StudentResponse>> getAllStudents() throws InterruptedException {
 
         log.info("Received request to fetch all students");
+        Thread.sleep(5000);
 
         return ResponseEntity.ok(
                 studentService.getAllStudents());

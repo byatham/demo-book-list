@@ -1,0 +1,29 @@
+
+if you want to trouble shoot db which is running in docker.
+
+
+docker exec -t container name  bash
+
+
+docker exec -it postgres-db psql -U postgres -d bookdb
+
+
+create DATABASE bookdb
+
+SELECT COUNT(*) FROM students;
+
+
+SELECT version();
+SELECT pg_sleep(2);
+
+
+
+
+Most useful commands:
+Command	Purpose
+\dt	Show tables
+\d tablename	Show table structure
+\l	Show databases
+\dn	Show schemas
+\c bookdb	Connect to database
+\q	Exit

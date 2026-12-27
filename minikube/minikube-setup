@@ -73,5 +73,80 @@ minikube start
 
 minikube deleteminikube profile list
 
+to access:
+
+kubectl port-forward service/book-api-service 8080:80
+
+http://localhost:8080
+
+kubectl run curl-test --image=curlimages/curl:latest --restart=Never -it --rm -- sh
+
+curl http://book-api-service
+
+Use Minikube service:
+
+minikube service book-api-service -n book-api-prod --url
+
+
+Check your namespace:
+
+kubectl config view --minify --output "jsonpath={..namespace}"
+
+
+minikube service book-api-service -n book-api-prod --url
+
+minikube tunnel
+
+kubectl get svc book-api-service -n book-api-prod -w
+
+http://<EXTERNAL-IP>/actuator/health
+
+Check Minikube resources:
+minikube status
+minikube config view
+minikube ssh -- df -h
+
+kubectl top nodes
+kubectl top pods -A
+
+minikube addons enable metrics-server
+
+to install helm:
+
+winget install Helm.Helm
+
+helm repo add prometheus-community https://prometheus-community.github.io/helm-charts
+helm repo update
+
+
+
+
+helm install prometheus prometheus-community/prometheus `
+  --namespace book-api-prod `
+  --set alertmanager.enabled=false `
+  --set prometheus-pushgateway.enabled=false `
+  --set server.resources.requests.cpu=250m `
+  --set server.resources.requests.memory=512Mi `
+  --set server.resources.limits.cpu=500m `
+  --set server.resources.limits.memory=1Gi `
+  --set server.persistentVolume.enabled=false
+
+
+helm repo add grafana https://grafana.github.io/helm-charts
+helm repo update
+
+
+helm install grafana grafana/grafana `
+  --namespace book-api-prod `
+  --set resources.requests.cpu=100m `
+  --set resources.requests.memory=128Mi `
+  --set resources.limits.cpu=300m `
+  --set resources.limits.memory=256Mi `
+  --set persistence.enabled=false `
+  --set service.type=ClusterIP
+  
+  
+  minikube delete --all --purge
+
 
 

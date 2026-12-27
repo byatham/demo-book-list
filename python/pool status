@@ -1,0 +1,9 @@
+while ($true) {
+    Clear-Host
+
+    Invoke-RestMethod `
+      http://localhost:8082/api/sre/hikari/status |
+      Format-List
+
+    Start-Sleep -Seconds 1
+}
