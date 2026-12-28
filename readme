@@ -12,3 +12,7 @@ PostgreSQL	localhost:5432	banking_user
 Redis	localhost:6379	default
 
 Passwords: GrafanaLocal@123, SplunkLocal@123, PostgresLocal@123, RedisLocal@123 respectively.
+
+vm arguments:
+
+-Duser.timezone=Asia/Kolkata

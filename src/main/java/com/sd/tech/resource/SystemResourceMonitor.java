@@ -48,7 +48,7 @@ public class SystemResourceMonitor {
                 .getThreadMXBean().getThreadCount();
 
         log.info(
-            "SYSTEM_MONITOR | CPU={} % | HEAP_USED={} MB | " +
+            " ******* SYSTEM_MONITOR ******** | CPU={} % | HEAP_USED={} MB | " +
             "HEAP_MAX={} MB | HEAP_COMMITTED={} MB | " +
             "NON_HEAP_USED={} MB | THREADS={}",
             String.format("%.2f", cpuUsage),
