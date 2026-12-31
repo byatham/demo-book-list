@@ -72,4 +72,23 @@ public class ThreadLeakController {
                 Thread.getAllStackTraces().size()
         );
     }
+    
+    @GetMapping("/thread-leak")
+    public String createThreads() {
+
+        for (int i = 0; i < 100; i++) {
+
+            new Thread(() -> {
+                try {
+                    Thread.sleep(Long.MAX_VALUE);
+                } catch (InterruptedException e) {
+                    Thread.currentThread().interrupt();
+                }
+            }).start();
+
+        }
+
+        return "100 threads created";
+    }
+
 }

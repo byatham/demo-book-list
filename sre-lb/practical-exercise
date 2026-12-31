@@ -1,0 +1,22 @@
+
+# 1. JVM heap information
+jcmd 68514 GC.heap_info
+
+# 2. JVM flags
+jcmd 68514 VM.flags
+
+# 3. GC statistics
+jstat -gcutil 68514 1000 10
+
+# 4. Thread count
+ps -o nlwp,pid,cmd -p 68514
+
+# 5. Thread dump
+jcmd 68514 Thread.print > thread-dump.txt
+
+# 6. Class loader statistics
+jcmd 68514 VM.classloader_stats
+
+# 7. Process memory
+cat /proc/68514/status | grep -E 'VmRSS|VmSize|VmSwap|Threads'
+

@@ -17,8 +17,11 @@ import com.sd.tech.entity.Book;
 public class BookController {
 	
 private List<Book> listOfBooks=new ArrayList<>();
+
+private static final List<Book> CACHE = new ArrayList<>();
+
 	
-	@PostMapping
+	@PostMapping("/save")
 	public Book addBook(@RequestBody Book book)
 	{
 		listOfBooks.add(book);
@@ -26,7 +29,7 @@ private List<Book> listOfBooks=new ArrayList<>();
 	}
 	
 
-	@GetMapping
+	@GetMapping("/all")
 	public List<Book> getBooks() 
 	{
 		
@@ -40,5 +43,23 @@ private List<Book> listOfBooks=new ArrayList<>();
 		
 		return listOfBooks.get(id-1);
 	}
+	
+	
+
+    @GetMapping("/add")
+    public String addBooks() {
+
+        for (int i = 0; i < 10000; i++) {
+            Book book = new Book();
+
+            book.setId(i);
+            book.setName("Book-" + i);
+
+            CACHE.add(book);
+        }
+
+        return "Books added";
+    }
+
 
 }
