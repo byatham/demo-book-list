@@ -1,0 +1,48 @@
+# NullPointerException
+grep -in "NullPointerException" book-api.log
+
+# OutOfMemoryError
+grep -in "OutOfMemoryError" book-api.log
+
+# StackOverflowError
+grep -in "StackOverflowError" book-api.log
+
+# Connection timeout
+grep -in "Connection timed out" book-api.log
+
+# Hibernate exceptions
+grep -in "ConstraintViolationException" book-api.log
+
+# All important exceptions
+grep -Ein "Exception|Error|Failed|Timeout" book-api.log
+
+
+**********
+
+demo-book-list/
+    logs/
+       book-api.log
+       application.log
+       gc.log
+       error.log
+       
+       ***********
+       
+       grep -in "ERROR" logs/*.log
+       
+       
+       **************
+       
+       Advanced grep commands for SRE engineers
+Requirement	Command
+Search exact word	"grep -w ""ERROR"" file.log"
+Search multiple files	"grep -n ""ERROR"" *.log"
+Search recursively	"grep -rn ""ERROR"" /app/logs/"
+Show only matched text	"grep -o ""ERROR"" file.log"
+Count occurrences	"grep -c ""ERROR"" file.log"
+Invert search	"grep -v ""INFO"" file.log"
+Search with regex	"grep -E ""5[0-9][0-9]"" file.log"
+Search HTTP 500	"grep '"" 500 ' file.log"
+Search timeout	"grep -i ""timeout"" file.log"
+Search last 20 error lines	"grep -i ""ERROR"" file.log \| tail -20"
+
