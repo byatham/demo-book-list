@@ -1,0 +1,14 @@
+# Health check
+curl http://localhost:8080/actuator/health
+
+# Get all books
+curl http://localhost:8080/api/books
+
+# CPU load simulation
+curl "http://localhost:8080/sre/cpu/load?seconds=30"
+
+# Memory allocation
+curl "http://localhost:8080/sre/gc/allocate?mb=60"
+
+# Check application response
+curl -i http://localhost:8080/api/books
