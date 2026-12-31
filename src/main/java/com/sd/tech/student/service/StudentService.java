@@ -45,7 +45,7 @@ public class StudentService {
             log.warn("Duplicate student email detected");
 
             throw new IllegalArgumentException(
-                    "Student email already exists");
+                    "Student email already exists *** ");
         }
 
         try {
