@@ -3,9 +3,9 @@ spring:
     name: book-api
 
   datasource:
-    url: jdbc:mysql://localhost:3306/bookdb?useSSL=false&allowPublicKeyRetrieval=true&serverTimezone=Asia/Kolkata
-    username: root
-    password: root
+    url: jdbc:mysql://localhost:3306/student_db?useSSL=false&allowPublicKeyRetrieval=true&serverTimezone=Asia/Kolkata
+    username: appuser
+    password: app123
     driver-class-name: com.mysql.cj.jdbc.Driver
     hikari:
       pool-name: MySQL-HikariCP

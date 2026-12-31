@@ -31,10 +31,12 @@ public class GcPressureController {
         // They become eligible for GC after this method returns.
         List<byte[]> allocations = new ArrayList<>();
 
-        for (int i = 0; i < mb; i++) {
-            byte[] block = new byte[1024 * 1024];
+        int blocks = mb * 8; // 8 blocks of 128 KB = 1 MB
 
-            // Touch allocated memory
+        for (int i = 0; i < blocks; i++) {
+
+            byte[] block = new byte[128 * 1024];
+
             block[0] = 1;
             block[block.length - 1] = 1;
 

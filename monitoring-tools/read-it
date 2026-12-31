@@ -2,3 +2,33 @@ first configure prometheos in grafana
 
 and import dashboard json in gafana.
 
+
+to find db pwd:
+
+docker inspect mysql-container --format "{{range .Config.Env}}{{println .}}{{end}}" | findstr MYSQL
+
+Java ps trouble shoot in windows:
+
+
+findstr /i "500" book-api.log
+
+jps -l
+
+jcmd 28180 GC.heap_info
+
+jstat -gcutil 28180 1000 10
+
+
+STS → Run Configurations → Spring Boot Application → Arguments → VM Arguments.
+
+Add:
+-Xms256m
+-Xmx1024m
+-Xlog:gc*,gc+cause=debug:file=logs/gc.log:time,uptime,level,tags
+
+
+
+
+
+
+
